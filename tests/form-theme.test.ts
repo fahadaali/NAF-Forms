@@ -43,3 +43,13 @@ test("لونٌ أساسيّ فاتح على البطاقة يُرفض، والد
   assert.equal(themeContrastErrors({ primary: "#ffe082" })[0].field, "primary");
   assert.deepEqual(themeContrastErrors({ primary: "#1c59f5" }), []);
 });
+
+test("أساسيٌّ فاتح يُرفض مرّتين: على البطاقة، ونصّ الأزرار عليه", () => {
+  const errors = themeContrastErrors({ primary: "#ffe082" });
+  assert.equal(errors.length, 2);
+  assert.equal(
+    errors[1].message,
+    "تباين نص الأزرار مع اللون الأساسي أقلّ من الحدّ المقبول. اختر لوناً أغمق.",
+  );
+  assert.equal(errors[1].field, "primary");
+});
