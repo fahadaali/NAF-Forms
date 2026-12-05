@@ -166,7 +166,7 @@ export async function POST(
     );
     if (valid.length < Math.min(wantCount, totalInputs))
       return NextResponse.json(
-        { error: "قائمة الأسئلة غير مكتملة" },
+        { error: "لم تصل قائمة الأسئلة المعروضة كاملة. أعد تحميل الصفحة ثم أعد الإرسال" },
         { status: 400 }
       );
     askedIds = new Set(valid);
