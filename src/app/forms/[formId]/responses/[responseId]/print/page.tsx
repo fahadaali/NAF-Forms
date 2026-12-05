@@ -27,6 +27,8 @@ export default async function PrintResponsePage({
   const questions = form.questions.filter((q) => isInputQuestion(q.type));
 
   return (
+    // ‎.naf-light‎: طباعة الردّ فاتحةٌ على الشاشة وفي الطباعة مهما كان وضع القارئ.
+    <div className="naf-light min-h-screen bg-card text-foreground">
     <div className="mx-auto max-w-2xl bg-card p-8 print:p-0">
       <PrintButton />
       <div className="mb-6 border-b border-border pb-4">
@@ -65,6 +67,7 @@ export default async function PrintResponsePage({
           </div>
         ))}
       </dl>
+    </div>
     </div>
   );
 }

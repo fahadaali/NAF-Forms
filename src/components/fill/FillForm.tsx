@@ -12,7 +12,7 @@ import {
 import type { FormDTO } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { NAF_PRIMARY } from "@/lib/brand";
+import { ownerTheme, bgStyle, fgStyle } from "@/lib/form-theme";
 
 type Phase = "intro" | "question" | "done";
 
@@ -60,8 +60,8 @@ function PasswordGate({
 }) {
   const [pwError, setPwError] = useState("");
   const [checking, setChecking] = useState(false);
-  const theme = form.settings.theme || {};
-  const accent = theme.primary || NAF_PRIMARY;
+  const theme = ownerTheme(form.settings.theme);
+  const accent = theme.primary;
 
   async function unlock() {
     setChecking(true);
@@ -84,12 +84,12 @@ function PasswordGate({
 
   return (
     <div
-      style={{ background: theme.background, color: theme.text, minHeight: "100vh" }}
-      className="grid place-items-center px-4"
+      style={{ ...bgStyle(theme.background), ...fgStyle(theme.text) }}
+      className="naf-light grid flex-1 place-items-center bg-background px-4 text-foreground"
     >
       <div
-        className="w-full max-w-sm rounded-lg p-8 text-center shadow-xl"
-        style={{ background: theme.cardBg }}
+        className="w-full max-w-sm rounded-lg bg-card p-8 text-center shadow-xl"
+        style={bgStyle(theme.cardBg)}
       >
         <div className="mb-3 flex justify-center text-muted-foreground">
           <Icon name="lock" className="h-12 w-12" />
@@ -115,8 +115,8 @@ function PasswordGate({
         <button
           onClick={unlock}
           disabled={checking || !password}
-          className="mt-4 w-full rounded-sm px-6 py-3 font-bold text-white shadow-lg disabled:opacity-50"
-          style={{ background: accent }}
+          className="mt-4 w-full rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground shadow-lg disabled:opacity-50"
+          style={bgStyle(accent)}
         >
           {checking ? "جارٍ التحقق…" : "دخول"}
         </button>
@@ -127,7 +127,7 @@ function PasswordGate({
 
 function FillBody({ form, password }: { form: FormDTO; password: string }) {
   const s = form.settings;
-  const theme = s.theme || {};
+  const theme = ownerTheme(s.theme);
   const behavior = s.behavior || {};
   const cardMode = behavior.oneQuestionPerCard !== false;
 
@@ -285,25 +285,14 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     return map;
   }, [questions]);
 
-  const pageStyle: React.CSSProperties = {
-    background: theme.background,
-    color: theme.text,
-    minHeight: "100vh",
-  };
-  /* ═══ سطح التعبئة خارج نظام الوضعين — وهذا مقصود ومحدود ═══
-
-     ألوان هذا السطح كلها من إعدادات النموذج نفسه (يختارها صاحبه وتُخزَّن
-     في D1)، فهو لا يتبع الفاتح والداكن ولا يعرف قيم الرموز.
-
-     فيبقى فيه ثلاثة استثناءات، وهي **وحدها** المسموحة هنا:
-       - `text-white` على خلفية التمييز: الرمز ينقلب مع الوضع والخلفية لا تنقلب.
-       - `bg-black/10` لمسار شريط التقدّم، و`bg-black/5` للوحات الثانوية
-         وتحويم زرّ الرجوع: تعتيمُ سطحٍ مجهولِ اللون لا يُكتب برمزٍ دلالي،
-         لأن الرمز يفترض خلفية يعرفها.
-
-     وربط هذا السطح بالسجلّ موقوف على قرار الألوان المخزَّنة
-     (audit/mapping.md §٥). وما عدا هذه الثلاثة في هذا الملف يلتزم الرموز. */
-  const accent = theme.primary || NAF_PRIMARY;
+  /* جذر الصفحة: فاتحٌ دائماً (‎.naf-light‎)، وألوانه من الرموز ما لم يختر صاحب
+     النموذج غيرها. */
+  const pageStyle = { ...bgStyle(theme.background), ...fgStyle(theme.text) };
+  const pageClass = "naf-light flex-1 bg-background text-foreground";
+  /* لون التمييز من صاحب النموذج إن اختاره (الاستثناء الخامس في CLAUDE.md §1)،
+     وإلا فـ‎--primary‎. والنصّ عليه ‎text-primary-foreground‎ في الحالتين:
+     التباين بينهما شرطٌ يُفحص عند الحفظ. */
+  const accent = theme.primary;
 
   // تحقق من بطاقة كاملة (قد تضم عدة أسئلة)
   function validateStep(stepQs: typeof questions): boolean {
@@ -474,10 +463,10 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
   if (phase === "done") {
     const after = s.afterSubmit || {};
     return (
-      <div style={pageStyle} className="grid place-items-center px-4">
+      <div style={pageStyle} className={`${pageClass} grid place-items-center px-4`}>
         <div
-          className="w-full max-w-lg rounded-lg p-10 text-center shadow-xl"
-          style={{ background: theme.cardBg }}
+          className="w-full max-w-lg rounded-lg bg-card p-10 text-center shadow-xl"
+          style={bgStyle(theme.cardBg)}
         >
           <div className="mb-4 flex justify-center text-success">
             <Icon name="check-circle" className="h-16 w-16" />
@@ -486,8 +475,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           <p className="mt-3 text-muted-foreground">{after.message}</p>
           {after.showScore && result?.total ? (
             <div
-              className="mx-auto mt-6 inline-block rounded-md px-8 py-4 text-white"
-              style={{ background: accent }}
+              className="mx-auto mt-6 inline-block rounded-md px-8 py-4 bg-primary text-primary-foreground"
+              style={bgStyle(accent)}
             >
               <div className="text-sm opacity-90">درجتك</div>
               <div className="text-3xl font-bold">
@@ -564,8 +553,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               <a
                 href={`/certificate/${result.responseId}`}
                 target="_blank"
-                className="mt-6 inline-flex items-center gap-2 rounded-sm px-6 py-3 font-bold text-white shadow-lg"
-                style={{ background: accent }}
+                className="mt-6 inline-flex items-center gap-2 rounded-sm px-6 py-3 font-bold bg-primary text-primary-foreground shadow-lg"
+                style={bgStyle(accent)}
               >
                 <Icon name="certificate" className="h-5 w-5" /> استلام الشهادة
               </a>
@@ -574,8 +563,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           {after.redirectUrl && (
             <a
               href={after.redirectUrl}
-              className="mt-6 inline-flex items-center gap-1 font-medium underline"
-              style={{ color: accent }}
+              className="mt-6 inline-flex items-center gap-1 font-medium text-primary underline"
+              style={fgStyle(accent)}
             >
               متابعة <Icon name="external-link" className="h-4 w-4" />
             </a>
@@ -591,9 +580,9 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     const content = s.content || {};
     const embed = youtubeEmbed(cover.youtubeUrl);
     return (
-      <div style={pageStyle} className="px-4 py-10">
+      <div style={pageStyle} className={`${pageClass} px-4 py-10`}>
         <div className="mx-auto max-w-2xl">
-          <div className="overflow-hidden rounded-lg shadow-xl" style={{ background: theme.cardBg }}>
+          <div className="overflow-hidden rounded-lg bg-card shadow-xl" style={bgStyle(theme.cardBg)}>
             {cover.imageUrl && (
               <img src={cover.imageUrl} alt="" className="h-48 w-full object-cover" />
             )}
@@ -617,8 +606,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                       key={i}
                       href={l.url}
                       target="_blank"
-                      className="chip inline-flex items-center gap-1.5 border"
-                      style={{ borderColor: accent, color: accent }}
+                      className="chip inline-flex items-center gap-1.5 border border-primary text-primary"
+                      style={accent ? { borderColor: accent, color: accent } : undefined}
                     >
                       <Icon name="link" className="h-4 w-4" />
                       {l.label || l.url}
@@ -639,11 +628,11 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                         {f.name}
                       </span>
                       <span className="flex gap-3">
-                        <a href={f.url} target="_blank" className="underline" style={{ color: accent }}>
+                        <a href={f.url} target="_blank" className="text-primary underline" style={fgStyle(accent)}>
                           عرض
                         </a>
                         {f.downloadable && (
-                          <a href={f.url} download className="underline" style={{ color: accent }}>
+                          <a href={f.url} download className="text-primary underline" style={fgStyle(accent)}>
                             تنزيل
                           </a>
                         )}
@@ -697,8 +686,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     })
                     .catch(() => {});
                 }}
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-lg font-bold text-white shadow-lg transition hover:opacity-90"
-                style={{ background: accent }}
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-lg font-bold bg-primary text-primary-foreground shadow-lg transition hover:opacity-90"
+                style={bgStyle(accent)}
               >
                 البدء
                 <Icon name="arrow-left" className="h-5 w-5" />
@@ -719,13 +708,13 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
   // ===== وضع كل الأسئلة في صفحة واحدة =====
   if (!cardMode) {
     return (
-      <div style={pageStyle} className="px-4 py-10">
+      <div style={pageStyle} className={`${pageClass} px-4 py-10`}>
         <div className="mx-auto max-w-2xl space-y-4">
           <h1 className="text-2xl font-bold">{form.title}</h1>
           {questions
             .filter((q) => q.type !== "PAGE_BREAK")
             .map((q) => (
-              <div key={q.id} className="rounded-lg p-6 shadow-sm" style={{ background: theme.cardBg }}>
+              <div key={q.id} className="rounded-lg bg-card p-6 shadow-sm" style={bgStyle(theme.cardBg)}>
                 <QuestionCard q={q} number={numberOf.get(q.id)} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} accent={accent} />
               </div>
             ))}
@@ -738,8 +727,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           <button
             onClick={submit}
             disabled={submitting}
-            className="w-full rounded-sm px-6 py-3.5 text-lg font-bold text-white shadow-lg"
-            style={{ background: accent }}
+            className="w-full rounded-sm px-6 py-3.5 text-lg font-bold bg-primary text-primary-foreground shadow-lg"
+            style={bgStyle(accent)}
           >
             {submitting ? "جارٍ الإرسال…" : "إرسال"}
           </button>
@@ -753,7 +742,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
   return (
     <div
       style={pageStyle}
-      className="flex flex-col px-4 py-6"
+      className={`${pageClass} flex flex-col px-4 py-6`}
       onKeyDown={(e) => {
         // في البطاقات متعددة الأسئلة لا ننتقل بمفتاح Enter تلقائيًا
         if (
@@ -781,14 +770,14 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
       {behavior.showProgress !== false && (
         <div className="mx-auto w-full max-w-2xl">
           <div
-            className="h-1.5 overflow-hidden rounded-full bg-black/10"
+            className="h-1.5 overflow-hidden rounded-full bg-muted"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
             aria-label={`التقدّم: ${safeStep + 1} من ${steps.length}`}
           >
-            <div className="h-full rounded-full transition-all" style={{ width: `${progress}%`, background: accent }} />
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%`, ...bgStyle(accent) }} />
           </div>
           <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
             <span>
@@ -809,7 +798,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
       )}
 
       <div className="flex flex-1 items-center justify-center py-6">
-        <div key={safeStep} className={`w-full max-w-2xl rounded-lg p-8 shadow-xl ${anim}`} style={{ background: theme.cardBg }}>
+        <div key={safeStep} className={`w-full max-w-2xl rounded-lg bg-card p-8 shadow-xl ${anim}`} style={bgStyle(theme.cardBg)}>
           <div className={multi ? "space-y-8 divide-y divide-border" : ""}>
             {currentStep.map((q, i) => (
               <div key={q.id} className={multi && i > 0 ? "pt-6" : ""}>
@@ -837,12 +826,12 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
 
           {/* حفظ ومتابعة لاحقًا */}
           {behavior.allowSaveResume && (
-            <div className="mt-6 rounded-md bg-black/5 p-3 text-sm">
+            <div className="mt-6 rounded-md bg-muted p-3 text-sm">
               <button
                 onClick={saveForLater}
                 disabled={savingDraft}
-                className="inline-flex items-center gap-1.5 font-medium disabled:opacity-60"
-                style={{ color: accent }}
+                className="inline-flex items-center gap-1.5 font-medium text-primary disabled:opacity-60"
+                style={fgStyle(accent)}
               >
                 <Icon name="save" className="h-4 w-4" />
                 {savingDraft ? "جارٍ الحفظ…" : "حفظ ومتابعة لاحقًا"}
@@ -868,7 +857,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             {behavior.allowBack !== false ? (
               <button
                 onClick={goBack}
-                className="inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-black/5"
+                className="inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted"
               >
                 <Icon name="arrow-right" className="h-4 w-4" /> السابق
               </button>
@@ -878,8 +867,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             <button
               onClick={goNext}
               disabled={submitting}
-              className="rounded-sm px-8 py-3 font-bold text-white shadow-lg transition hover:opacity-90"
-              style={{ background: accent }}
+              className="rounded-sm px-8 py-3 font-bold bg-primary text-primary-foreground shadow-lg transition hover:opacity-90"
+              style={bgStyle(accent)}
             >
               {submitting ? (
                 "جارٍ الإرسال…"
@@ -913,14 +902,14 @@ function QuestionCard({
   number?: number;
   value: any;
   onChange: (v: any) => void;
-  accent: string;
+  accent?: string;
   remaining?: Record<string, number>;
 }) {
   if (q.type === "SECTION") {
     return (
       <div>
         {q.label && (
-          <h2 className="text-2xl font-bold" style={{ color: accent }}>
+          <h2 className="text-2xl font-bold text-primary" style={fgStyle(accent)}>
             {q.label}
           </h2>
         )}
@@ -985,7 +974,7 @@ function QuestionCard({
   return (
     <div>
       {number !== undefined && (
-        <div className="mb-1 text-sm font-medium" style={{ color: accent }}>
+        <div className="mb-1 text-sm font-medium text-primary" style={fgStyle(accent)}>
           سؤال <bdi>{number}</bdi>
         </div>
       )}

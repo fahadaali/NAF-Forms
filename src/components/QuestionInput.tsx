@@ -7,7 +7,7 @@ import type { QuestionDTO } from "@/lib/types";
 import { bidi } from "@/lib/utils";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
-import { NAF_PRIMARY, NAF_FOREGROUND } from "@/lib/brand";
+import { NAF_FOREGROUND } from "@/lib/brand";
 
 const MapPicker = dynamic(() => import("./MapPicker"), {
   ssr: false,
@@ -22,7 +22,7 @@ export default function QuestionInput({
   question,
   value,
   onChange,
-  accent = NAF_PRIMARY,
+  accent,
   remaining,
 }: {
   question: QuestionDTO;
@@ -33,7 +33,8 @@ export default function QuestionInput({
   remaining?: Record<string, number>;
 }) {
   const cfg = question.config || {};
-  const style = { accentColor: accent } as React.CSSProperties;
+  // لون صاحب النموذج إن اختاره، وإلا فـ‎accent-primary‎ من الصنف.
+  const style = (accent ? { accentColor: accent } : {}) as React.CSSProperties;
 
   // هل الخيار مكتمل العدد؟ (لا يُعطَّل الخيار المُختار مسبقًا)
   const isFull = (option: string) =>
@@ -142,7 +143,7 @@ export default function QuestionInput({
                 <input
                   type="radio"
                   style={style}
-                  className="h-4 w-4"
+                  className="h-4 w-4 accent-primary"
                   disabled={full}
                   checked={value === o}
                   onChange={() => onChange(o)}
@@ -159,7 +160,7 @@ export default function QuestionInput({
               <input
                 type="radio"
                 style={style}
-                className="h-4 w-4"
+                className="h-4 w-4 accent-primary"
                 checked={!!isOther}
                 onChange={() => onChange("")}
               />
@@ -197,7 +198,7 @@ export default function QuestionInput({
                 <input
                   type="checkbox"
                   style={style}
-                  className="h-4 w-4 rounded-sm"
+                  className="h-4 w-4 rounded-sm accent-primary"
                   disabled={full}
                   checked={arr.includes(o)}
                   onChange={() => toggle(o)}
@@ -295,7 +296,7 @@ export default function QuestionInput({
                         type={multi ? "checkbox" : "radio"}
                         name={`grid-${question.id}-${r}`}
                         style={style}
-                        className="h-4 w-4"
+                        className="h-4 w-4 accent-primary"
                         checked={checked(r, c)}
                         onChange={() => setCell(r, c)}
                       />
@@ -428,7 +429,7 @@ export default function QuestionInput({
           <input
             type="checkbox"
             style={style}
-            className="mt-0.5 h-5 w-5 rounded-sm"
+            className="mt-0.5 h-5 w-5 rounded-sm accent-primary"
             checked={value === true}
             onChange={(e) => onChange(e.target.checked)}
           />
@@ -441,8 +442,8 @@ export default function QuestionInput({
                   href={cfg.linkUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium underline"
-                  style={{ color: accent }}
+                  className="font-medium text-primary underline"
+                  style={accent ? { color: accent } : undefined}
                   onClick={(e) => e.stopPropagation()}
                 >
                   {cfg.linkLabel || "التفاصيل"}
@@ -503,7 +504,7 @@ function SliderField({
         step={step}
         value={val}
         style={style}
-        className="w-full"
+        className="w-full accent-primary"
         onChange={(e) => onChange(Number(e.target.value))}
       />
       <div className="mt-1 flex justify-between text-xs text-muted-foreground">

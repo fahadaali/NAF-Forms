@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
-import { NAF_FOREGROUND } from "@/lib/brand";
+import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
+import { ownerTheme } from "@/lib/form-theme";
 import { apiFetch } from "@/lib/api-client";
 
 // ترويسة قسم بأيقونة منحنية
@@ -34,6 +35,7 @@ export default function DesignPanel({
 }) {
   const patch = (part: Partial<FormSettings>) => onChange({ ...settings, ...part });
   const theme = settings.theme || {};
+  const owner = ownerTheme(theme);
   const cover = settings.cover || {};
   const content = settings.content || {};
   const after = settings.afterSubmit || {};
@@ -55,10 +57,12 @@ export default function DesignPanel({
       <Card className="p-5">
         <SectionHead icon="palette">الألوان</SectionHead>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Color label="اللون الأساسي" value={theme.primary} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
-          <Color label="الخلفية" value={theme.background} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
-          <Color label="لون النص" value={theme.text} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
-          <Color label="خلفية البطاقة" value={theme.cardBg} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
+          {/* الحقل الفارغ يعني «لم يُختر»: تأخذ الصفحة العامة الرموز. والمنتقي
+              يعرض حينها مرآة الرمز الفاتح لأن ‎<input type="color">‎ لا يقبل إلا hex. */}
+          <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
+          <Color label="الخلفية" value={owner.background} fallback={NAF_BACKGROUND} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
+          <Color label="لون النص" value={owner.text} fallback={NAF_FOREGROUND} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
+          <Color label="خلفية البطاقة" value={owner.cardBg} fallback={NAF_CARD} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
         </div>
       </Card>
 
@@ -742,7 +746,17 @@ function IntegrationsPanel({
   );
 }
 
-function Color({ label, value, onChange }: { label: string; value?: string; onChange: (v: string) => void }) {
+function Color({
+  label,
+  value,
+  fallback,
+  onChange,
+}: {
+  label: string;
+  value?: string;
+  fallback: string;
+  onChange: (v: string) => void;
+}) {
   return (
     <div>
       <label className="label">{label}</label>
@@ -750,7 +764,7 @@ function Color({ label, value, onChange }: { label: string; value?: string; onCh
         <input
           type="color"
           className="h-9 w-12 cursor-pointer rounded-sm"
-          value={value || NAF_FOREGROUND}
+          value={value || fallback}
           onChange={(e) => onChange(e.target.value)}
         />
         <Input size="sm" dir="ltr" value={value || ""} onChange={(e) => onChange(e.target.value)} />
