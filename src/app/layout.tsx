@@ -47,8 +47,8 @@ export const viewport: Viewport = {
      والقيمتان مرآة `--background` في الوضعين، وتُحدَّثان معه. والمانيفست
      يحمل واحدة فقط (JSON لا يقبل استعلام وسائط)، فهذا الوسم هو ما يفرّق. */
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e8ebed" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c2433" },
+    { media: "(prefers-color-scheme: light)", color: "#e4e6e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1114" },
   ],
 };
 

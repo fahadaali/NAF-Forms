@@ -26,7 +26,7 @@ export const REVIEW_STATUS_CHIP: Record<string, string> = {
   NEW: "bg-muted text-muted-foreground",
   SCREENING: "bg-info-soft text-info-strong",
   INTERVIEW: "bg-warning-soft text-warning-strong",
-  OFFER: "bg-chart-4-soft text-chart-4-strong",
+  OFFER: "bg-muted text-muted-foreground",
   HIRED: "bg-success-soft text-success-strong",
   REJECTED: "bg-destructive-soft text-destructive-strong",
 };

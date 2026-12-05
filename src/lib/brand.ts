@@ -15,30 +15,30 @@
  * **التحويل من oklch إلى sRGB يدوي ومحسوب مرة واحدة.** عند رفع تثبيت
  * `naf-theme` يجب إعادة حسابه — لا تُعدَّل هذه القيم بالتخمين.
  *
- * القيم أدناه من `naf-theme#v1.18.0`، الوضع الفاتح. الوضع الداكن غير مذكور
+ * القيم أدناه من `naf-theme#v2.22.0`، الوضع الفاتح. الوضع الداكن غير مذكور
  * عمدًا: هذه القيم تُخزَّن أو تُرسم مرة واحدة ولا تنقلب مع الوضع.
  */
 
-/** `--primary` · oklch(0.5700 0.0904 80.9413) */
-export const NAF_PRIMARY = "#937133";
+/** `--primary` · oklch(0.3000 0.0350 255.0000) */
+export const NAF_PRIMARY = "#222f3f";
 
-/** `--background` · oklch(0.9383 0.0042 236.4993) */
-export const NAF_BACKGROUND = "#e8ebed";
+/** `--background` · oklch(0.9250 0.0040 250.0000) */
+export const NAF_BACKGROUND = "#e4e6e9";
 
 /**
- * `--background` في الوضع الداكن · oklch(0.2598 0.0306 262.6666)
+ * `--background` في الوضع الداكن · oklch(0.1750 0.0080 260.0000)
  *
  * لموضع واحد: `<meta name="theme-color">` في `app/layout.tsx` — الوسم
  * يأخذ لونًا حرفيًا ولا يحلّ `var()` (الاستثناء الرابع في القاعدة ١).
  * ولا يُستهلك في واجهة: الواجهة تأخذ `bg-background` فينقلب معها.
  */
-export const NAF_BACKGROUND_DARK = "#1c2433";
+export const NAF_BACKGROUND_DARK = "#0e1114";
 
-/** `--foreground` · oklch(0.3211 0 0) */
-export const NAF_FOREGROUND = "#333333";
+/** `--foreground` · oklch(0.2350 0.0120 260.0000) */
+export const NAF_FOREGROUND = "#1b1e24";
 
-/** `--card` · oklch(1.0000 0 0) */
-export const NAF_CARD = "#ffffff";
+/** `--card` · oklch(0.9950 0.0010 250.0000) */
+export const NAF_CARD = "#fdfdfe";
 
-/** `--muted-foreground` · oklch(0.5250 0.0234 264.3637) */
-export const NAF_MUTED_FOREGROUND = "#646a78";
+/** `--muted-foreground` · oklch(0.5000 0.0120 260.0000) */
+export const NAF_MUTED_FOREGROUND = "#5f636a";
