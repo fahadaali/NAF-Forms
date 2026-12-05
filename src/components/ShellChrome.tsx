@@ -260,7 +260,11 @@ function Body(props: ShellChromeProps) {
           children: (
             <PanelRecordList
               groups={groups}
-              empty={query.trim() ? "لا نتائج مطابقة لبحثك. جرّب كلمات أخرى." : undefined}
+              empty={
+                query.trim()
+                  ? "لا نتائج مطابقة لبحثك. جرّب كلمات أخرى."
+                  : "لم تُنشئ أي نموذج بعد. ابدأ بأول نموذج."
+              }
             />
           ),
         }}

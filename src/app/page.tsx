@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import { listProjects } from "@/lib/repo";
 import { currentSession, ownerFilter } from "@/lib/session";
-import { Icon } from "@/components/ui/Icon";
+import { FolderKanban } from "lucide-react";
 
 import { formatDateTime, formatCount, COUNT_FORMS } from "@/lib/naf-format";
 import AppChrome from "@/components/AppChrome";
@@ -31,8 +31,8 @@ export default async function HomePage() {
           />
           {projects.length === 0 ? (
             <Card className="grid place-items-center p-12 text-center text-muted-foreground">
-              <Icon name="folder" className="mb-2 h-10 w-10 text-muted-foreground" />
-              لم تُنشئ أي مشروع بعد. ابدأ بإنشاء أول مشروع لتنظيم نماذجك.
+              <FolderKanban size={40} aria-hidden="true" className="mb-2 text-muted-foreground" />
+              لم تُنشئ أي مشروع بعد. ابدأ بأول مشروع.
             </Card>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
