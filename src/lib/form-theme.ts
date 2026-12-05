@@ -84,6 +84,9 @@ const TEXT_PAIRS: [keyof OwnerTheme, keyof OwnerTheme][] = [
   ["primary", "cardBg"],
 ];
 
+/** ‎--primary-foreground‎ في الوضع الفاتح: oklch(1 0 0). */
+const PRIMARY_FOREGROUND = "#ffffff";
+
 export function contrastMessage(field: string, background: string): string {
   return `تباين ${field} مع ${background} أقلّ من الحدّ المقبول. اختر لوناً أفتح أو أغمق.`;
 }
@@ -104,6 +107,14 @@ export function themeContrastErrors(raw: unknown): ThemeContrastError[] {
     errors.push({
       field: chosen[fg] ? fg : bg,
       message: contrastMessage(THEME_FIELD_LABELS[fg], THEME_FIELD_LABELS[bg]),
+    });
+  }
+  // الزوج الرابع: نصّ الأزرار (‎--primary-foreground‎ بقيمته الفاتحة، أبيض ثابت)
+  // على اللون الأساسي. «أغمق» وحدها: الأساسيّ الأفتح لا يُصلح هذا الزوج أبداً.
+  if (chosen.primary && !meetsTextContrast(PRIMARY_FOREGROUND, chosen.primary)) {
+    errors.push({
+      field: "primary",
+      message: "تباين نص الأزرار مع اللون الأساسي أقلّ من الحدّ المقبول. اختر لوناً أغمق.",
     });
   }
   return errors;
