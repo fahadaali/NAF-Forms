@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isProjectColor } from "@/lib/project-color";
 import { createProject } from "@/lib/repo";
 import { currentSession } from "@/lib/session";
 
@@ -8,7 +9,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "لا تملك صلاحية الوصول" }, { status: 401 });
 
   const body = await req.json();
-  if (body.color !== undefined && !/^#[0-9a-fA-F]{6}$/.test(String(body.color)))
+  if (body.color !== undefined && !isProjectColor(body.color))
     return NextResponse.json({ error: "لون غير صالح" }, { status: 400 });
 
   const project = await createProject({

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import {
   listProjects,
   listTemplates,
@@ -76,8 +77,7 @@ export default async function HomePage() {
                   <Card className="p-5 transition hover:shadow-md">
                   <div className="mb-3 flex items-center gap-3">
                     <span
-                      className="h-10 w-10 rounded-md"
-                      style={{ background: p.color }}
+                      className={`h-10 w-10 rounded-md ${PROJECT_COLOR_CLASS[toProjectColor(p.color)]}`}
                     />
                     <div>
                       <h3 className="font-bold group-hover:text-primary">

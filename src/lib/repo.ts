@@ -3,7 +3,7 @@
 // حتى تبقى مواضع الاستدعاء في التطبيق كما هي تقريبًا.
 import { nanoid } from "nanoid";
 import { getDb, type Db } from "./db";
-import { NAF_PRIMARY } from "./brand";
+import { toProjectColor } from "./project-color";
 
 const now = () => new Date().toISOString();
 
@@ -38,7 +38,7 @@ function mapProject(r: any) {
     id: r.id,
     name: r.name,
     description: r.description,
-    color: r.color,
+    color: toProjectColor(r.color),
     ownerId: r.ownerId ?? "",
     createdAt: toDate(r.createdAt),
     updatedAt: toDate(r.updatedAt),
@@ -265,7 +265,7 @@ export async function createProject(data: {
       id,
       data.name,
       data.description ?? "",
-      data.color ?? NAF_PRIMARY,
+      toProjectColor(data.color),
       data.ownerId ?? "",
       ts,
       ts,
@@ -291,7 +291,7 @@ export async function updateProject(
   }
   if (data.color !== undefined) {
     sets.push(`"color" = ?`);
-    vals.push(data.color);
+    vals.push(toProjectColor(data.color));
   }
   sets.push(`"updatedAt" = ?`);
   vals.push(now());
@@ -322,7 +322,7 @@ export async function ensureProject(data: {
   const ts = now();
   await db.run(
     `INSERT INTO "Project" ("id","name","description","color","createdAt","updatedAt") VALUES (?,?,?,?,?,?)`,
-    [data.id, data.name, data.description ?? "", data.color ?? NAF_PRIMARY, ts, ts]
+    [data.id, data.name, data.description ?? "", toProjectColor(data.color), ts, ts]
   );
 }
 

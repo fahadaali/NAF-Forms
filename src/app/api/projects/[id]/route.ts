@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isProjectColor } from "@/lib/project-color";
 import { updateProject, deleteProject } from "@/lib/repo";
 import { authorizeProject } from "@/lib/session";
 
@@ -12,10 +13,9 @@ export async function PATCH(
 
   const body = await req.json();
 
-  /* اللون يُخزَّن في D1 نصًّا ثم يُوضع في `style={{ background }}` في
-     الصفحة الرئيسية وصفحة المشروع. فيُقيَّد بصيغة hex — وهي الصيغة
-     الوحيدة التي يُصدرها `<input type="color">` في شاشة الإعدادات. */
-  if (body.color !== undefined && !/^#[0-9a-fA-F]{6}$/.test(String(body.color)))
+  /* اللون مفتاحٌ من ‎chart-1‎ إلى ‎chart-5‎ لا قيمة hex (naf-terms «الاستبانات —
+     قرارات المنصة»)، ويُرسم بصنف الرمز. ما سواه يُردّ. */
+  if (body.color !== undefined && !isProjectColor(body.color))
     return NextResponse.json({ error: "لون غير صالح" }, { status: 400 });
 
   const project = await updateProject(id, {
