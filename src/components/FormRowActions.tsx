@@ -53,7 +53,7 @@ export default function FormRowActions({
       )}
       <button
         onClick={copyLink}
-        className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
+        className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
         title="نسخ رابط التقديم"
       >
         <Icon name={copied ? "check" : "link"} className="h-4 w-4" />
@@ -67,14 +67,14 @@ export default function FormRowActions({
         title="خيارات أخرى"
         aria-haspopup="menu"
         aria-expanded={menu}
-        className="rounded-lg px-2 py-1.5 text-muted-foreground hover:bg-muted"
+        className="rounded-sm px-2 py-1.5 text-muted-foreground hover:bg-muted"
       >
         <Icon name="more" className="h-4 w-4" />
       </button>
       {menu && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-          <div className="absolute end-0 top-9 z-20 w-44 overflow-hidden rounded-xl border border-border bg-card py-1 text-sm shadow-lg">
+          <div className="absolute end-0 top-9 z-20 w-44 overflow-hidden rounded-lg border border-border bg-card py-1 text-sm shadow-lg">
             <button
               onClick={duplicate}
               className="flex w-full items-center gap-2 px-4 py-2 text-start hover:bg-muted"

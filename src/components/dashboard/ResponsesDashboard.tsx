@@ -179,15 +179,15 @@ export default function ResponsesDashboard({
 
       {/* أزرار التصدير + التبويبات */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-xl bg-muted p-1 text-sm">
+        <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">
           <button
-            className={`rounded-lg px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
+            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             onClick={() => setTab("summary")}
           >
             ملخص وتحليلات
           </button>
           <button
-            className={`rounded-lg px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
+            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             onClick={() => setTab("individual")}
           >
             الردود الفردية
@@ -325,14 +325,14 @@ export default function ResponsesDashboard({
                   <a
                     href={`/forms/${formId}/responses/${r.id}/print`}
                     target="_blank"
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted"
                   >
                     <Icon name="printer" className="h-4 w-4" /> طباعة
                   </a>
                   <button
                     onClick={() => deleteResponse(r.id)}
                     disabled={busy === r.id}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50"
                   >
                     {busy === r.id ? (
                       "…"
@@ -345,13 +345,13 @@ export default function ResponsesDashboard({
                 </div>
               </div>
               {r.score && (
-                <div className="mb-2 inline-block rounded-lg bg-accent px-3 py-1 text-sm font-bold text-primary">
+                <div className="mb-2 inline-block rounded-sm bg-accent px-3 py-1 text-sm font-bold text-primary">
                   الدرجة: <bdi>{r.score}</bdi>
                 </div>
               )}
               <dl className="grid gap-2 sm:grid-cols-2">
                 {r.cells.map((c, j) => (
-                  <div key={j} className="rounded-lg bg-muted p-3">
+                  <div key={j} className="rounded-md bg-muted p-3">
                     <dt className="text-xs font-medium text-muted-foreground">{c.label}</dt>
                     <dd className="mt-0.5 text-sm">
                       {c.urls && c.urls.length ? (
@@ -403,7 +403,7 @@ export default function ResponsesDashboard({
 function StatCard({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <Card className="flex items-center gap-4 p-5">
-      <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-primary">
+      <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-primary">
         <Icon name={icon} className="h-6 w-6" />
       </span>
       <div>
@@ -459,7 +459,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
         <div className="space-y-1.5">
           {q.samples && q.samples.length > 0 ? (
             q.samples.map((s, i) => (
-              <div key={i} className="rounded-lg bg-muted px-3 py-2 text-sm">
+              <div key={i} className="rounded-md bg-muted px-3 py-2 text-sm">
                 {s.url ? (
                   <a href={s.url} target="_blank" className="text-primary underline">
                     {s.text}
@@ -874,7 +874,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted p-3">
+    <div className="rounded-md bg-muted p-3">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-lg font-bold">{value}</div>
     </div>

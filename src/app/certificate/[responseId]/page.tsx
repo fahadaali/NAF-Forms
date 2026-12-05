@@ -40,7 +40,7 @@ export default async function CertificatePage({
       <div className="mx-auto max-w-3xl">
         <PrintButton />
         <div
-          className="relative overflow-hidden rounded-xl bg-card p-12 text-center shadow-xl print:rounded-none print:shadow-none"
+          className="relative overflow-hidden rounded-lg bg-card p-12 text-center shadow-xl print:rounded-none print:shadow-none"
           style={{ borderTop: `8px solid ${accent}` }}
         >
           <NafLogo className="mx-auto mb-6 h-20 w-20" />
@@ -57,7 +57,7 @@ export default async function CertificatePage({
 
           {total > 0 && (
             <div
-              className="mx-auto mt-8 inline-block rounded-xl px-10 py-4 text-white"
+              className="mx-auto mt-8 inline-block rounded-md px-10 py-4 text-white"
               style={{ background: accent }}
             >
               <div className="text-sm opacity-90">الدرجة</div>

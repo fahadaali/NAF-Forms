@@ -13,7 +13,8 @@ export default function ShareTools({ url }: { url: string }) {
   const [copied, setCopied] = useState("");
 
   useEffect(() => {
-    QRCode.toDataURL(url, { width: 220, margin: 1 })
+    // 224 بكسل = ‎size-qr‎ في naf-theme: الصورة تُولَّد بمقاس عرضها فلا تُمطّ.
+    QRCode.toDataURL(url, { width: 224, margin: 1 })
       .then(setQr)
       .catch(() => setQr(""));
   }, [url]);
@@ -31,9 +32,9 @@ export default function ShareTools({ url }: { url: string }) {
       <Card className="p-6 text-center">
         <h3 className="mb-3 font-bold">رمز QR</h3>
         {qr ? (
-          <img src={qr} alt="QR" className="mx-auto rounded-xl border border-border" />
+          <img src={qr} alt="QR" className="mx-auto size-qr rounded-md border border-border" />
         ) : (
-          <div className="mx-auto grid h-[220px] w-[220px] place-items-center text-muted-foreground">
+          <div className="mx-auto grid size-qr place-items-center text-muted-foreground">
             جارٍ التوليد…
           </div>
         )}

@@ -88,7 +88,7 @@ function PasswordGate({
       className="grid place-items-center px-4"
     >
       <div
-        className="w-full max-w-sm rounded-xl p-8 text-center shadow-xl"
+        className="w-full max-w-sm rounded-lg p-8 text-center shadow-xl"
         style={{ background: theme.cardBg }}
       >
         <div className="mb-3 flex justify-center text-muted-foreground">
@@ -115,7 +115,7 @@ function PasswordGate({
         <button
           onClick={unlock}
           disabled={checking || !password}
-          className="mt-4 w-full rounded-xl px-6 py-3 font-bold text-white shadow-lg disabled:opacity-50"
+          className="mt-4 w-full rounded-sm px-6 py-3 font-bold text-white shadow-lg disabled:opacity-50"
           style={{ background: accent }}
         >
           {checking ? "جارٍ التحقق…" : "دخول"}
@@ -476,7 +476,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     return (
       <div style={pageStyle} className="grid place-items-center px-4">
         <div
-          className="w-full max-w-lg rounded-xl p-10 text-center shadow-xl"
+          className="w-full max-w-lg rounded-lg p-10 text-center shadow-xl"
           style={{ background: theme.cardBg }}
         >
           <div className="mb-4 flex justify-center text-success">
@@ -486,7 +486,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           <p className="mt-3 text-muted-foreground">{after.message}</p>
           {after.showScore && result?.total ? (
             <div
-              className="mx-auto mt-6 inline-block rounded-xl px-8 py-4 text-white"
+              className="mx-auto mt-6 inline-block rounded-md px-8 py-4 text-white"
               style={{ background: accent }}
             >
               <div className="text-sm opacity-90">درجتك</div>
@@ -520,7 +520,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               {result.review.map((r: any, i: number) => (
                 <div
                   key={i}
-                  className={`rounded-xl border p-3 text-sm ${
+                  className={`rounded-md border p-3 text-sm ${
                     r.correct
                       ? "border-success/30 bg-success-soft"
                       : "border-destructive/30 bg-destructive-soft"
@@ -564,7 +564,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               <a
                 href={`/certificate/${result.responseId}`}
                 target="_blank"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-bold text-white shadow-lg"
+                className="mt-6 inline-flex items-center gap-2 rounded-sm px-6 py-3 font-bold text-white shadow-lg"
                 style={{ background: accent }}
               >
                 <Icon name="certificate" className="h-5 w-5" /> استلام الشهادة
@@ -593,7 +593,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     return (
       <div style={pageStyle} className="px-4 py-10">
         <div className="mx-auto max-w-2xl">
-          <div className="overflow-hidden rounded-xl shadow-xl" style={{ background: theme.cardBg }}>
+          <div className="overflow-hidden rounded-lg shadow-xl" style={{ background: theme.cardBg }}>
             {cover.imageUrl && (
               <img src={cover.imageUrl} alt="" className="h-48 w-full object-cover" />
             )}
@@ -607,7 +607,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               )}
 
               {embed && (
-                <iframe className="mt-5 aspect-video w-full rounded-xl" src={embed} allowFullScreen />
+                <iframe className="mt-5 aspect-video w-full rounded-md" src={embed} allowFullScreen />
               )}
 
               {content.links && content.links.length > 0 && (
@@ -632,7 +632,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                   {content.files.map((f, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between rounded-xl border border-border px-4 py-2.5 text-sm"
+                      className="flex items-center justify-between rounded-md border border-border px-4 py-2.5 text-sm"
                     >
                       <span className="inline-flex items-center gap-1.5 truncate">
                         <Icon name="paperclip" className="h-4 w-4 shrink-0" />
@@ -697,7 +697,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     })
                     .catch(() => {});
                 }}
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-lg font-bold text-white shadow-lg transition hover:opacity-90"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-lg font-bold text-white shadow-lg transition hover:opacity-90"
                 style={{ background: accent }}
               >
                 البدء
@@ -725,7 +725,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           {questions
             .filter((q) => q.type !== "PAGE_BREAK")
             .map((q) => (
-              <div key={q.id} className="rounded-xl p-6 shadow-sm" style={{ background: theme.cardBg }}>
+              <div key={q.id} className="rounded-lg p-6 shadow-sm" style={{ background: theme.cardBg }}>
                 <QuestionCard q={q} number={numberOf.get(q.id)} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} accent={accent} />
               </div>
             ))}
@@ -738,7 +738,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           <button
             onClick={submit}
             disabled={submitting}
-            className="w-full rounded-xl px-6 py-3.5 text-lg font-bold text-white shadow-lg"
+            className="w-full rounded-sm px-6 py-3.5 text-lg font-bold text-white shadow-lg"
             style={{ background: accent }}
           >
             {submitting ? "جارٍ الإرسال…" : "إرسال"}
@@ -809,7 +809,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
       )}
 
       <div className="flex flex-1 items-center justify-center py-6">
-        <div key={safeStep} className={`w-full max-w-2xl rounded-xl p-8 shadow-xl ${anim}`} style={{ background: theme.cardBg }}>
+        <div key={safeStep} className={`w-full max-w-2xl rounded-lg p-8 shadow-xl ${anim}`} style={{ background: theme.cardBg }}>
           <div className={multi ? "space-y-8 divide-y divide-border" : ""}>
             {currentStep.map((q, i) => (
               <div key={q.id} className={multi && i > 0 ? "pt-6" : ""}>
@@ -837,7 +837,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
 
           {/* حفظ ومتابعة لاحقًا */}
           {behavior.allowSaveResume && (
-            <div className="mt-6 rounded-xl bg-black/5 p-3 text-sm">
+            <div className="mt-6 rounded-md bg-black/5 p-3 text-sm">
               <button
                 onClick={saveForLater}
                 disabled={savingDraft}
@@ -868,7 +868,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             {behavior.allowBack !== false ? (
               <button
                 onClick={goBack}
-                className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-black/5"
+                className="inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-black/5"
               >
                 <Icon name="arrow-right" className="h-4 w-4" /> السابق
               </button>
@@ -878,7 +878,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             <button
               onClick={goNext}
               disabled={submitting}
-              className="rounded-xl px-8 py-3 font-bold text-white shadow-lg transition hover:opacity-90"
+              className="rounded-sm px-8 py-3 font-bold text-white shadow-lg transition hover:opacity-90"
               style={{ background: accent }}
             >
               {submitting ? (
@@ -940,10 +940,10 @@ function QuestionCard({
           <img
             src={url}
             alt={q.config?.caption || ""}
-            className="mx-auto max-h-[420px] w-full rounded-xl object-contain"
+            className="mx-auto max-h-[420px] w-full rounded-md object-contain"
           />
         ) : (
-          <div className="grid h-48 place-items-center rounded-xl bg-muted text-muted-foreground">
+          <div className="grid h-48 place-items-center rounded-md bg-muted text-muted-foreground">
             <Icon name="image" className="h-10 w-10" />
           </div>
         )}
@@ -964,11 +964,11 @@ function QuestionCard({
       <div>
         {q.label && <h2 className="mb-3 text-xl font-bold">{q.label}</h2>}
         {embed ? (
-          <iframe className="aspect-video w-full rounded-xl" src={embed} allowFullScreen />
+          <iframe className="aspect-video w-full rounded-md" src={embed} allowFullScreen />
         ) : fileUrl ? (
-          <video src={fileUrl} controls className="w-full rounded-xl" />
+          <video src={fileUrl} controls className="w-full rounded-md" />
         ) : (
-          <div className="grid h-48 place-items-center rounded-xl bg-muted text-muted-foreground">
+          <div className="grid h-48 place-items-center rounded-md bg-muted text-muted-foreground">
             <Icon name="film" className="h-10 w-10" />
           </div>
         )}
