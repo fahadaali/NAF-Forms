@@ -7,12 +7,11 @@ import {
   REVIEW_STATUS_LABELS,
   REVIEW_STATUS_CHIP,
 } from "@/lib/review";
-import { bidi } from "@/lib/utils";
+import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
 import { buttonVariants } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
-import { formatNumber, formatTime } from "@/lib/naf-format";
 import {
   Table,
   TableBody,
@@ -291,7 +290,8 @@ export default function ResponsesDashboard({
           )}
           {(query || from || to) && (
             <p className="text-sm text-muted-foreground">
-              <bdi>{formatNumber(filteredRows.length)}</bdi> نتيجة من{" "}
+              {/* «‹الجمع›: ‹س› من ‹ص›» — naf-terms §5 «العدد والمعدود». */}
+              النتائج: <bdi>{formatNumber(filteredRows.length)}</bdi> من{" "}
               <bdi>{formatNumber(rows.length)}</bdi>
             </p>
           )}
@@ -430,7 +430,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
           <div className="flex-1 space-y-2">
             {q.average != null && (
               <p className="mb-2 text-sm text-muted-foreground">
-                المتوسط: <span className="font-bold text-primary">{q.average.toFixed(2)}</span>
+                المتوسط: <bdi className="font-bold text-primary">{formatDecimal(q.average)}</bdi>
               </p>
             )}
             {q.buckets.map((b) => (
@@ -505,7 +505,7 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
         gap: C - frac * C,
         offset: -offset * C,
         label: d.label,
-        pct: Math.round(frac * 100),
+        pct: frac * 100,
       };
       offset += frac;
       return seg;
@@ -532,7 +532,9 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
           <div key={i} className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
             <span className="max-w-[120px] truncate">{s.label}</span>
-            <span className="text-muted-foreground">{s.pct}%</span>
+            <span className="text-muted-foreground">
+              <bdi>{formatPercent(s.pct)}</bdi>
+            </span>
           </div>
         ))}
       </div>
@@ -810,13 +812,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
       </Card>
     );
 
-  const dur = (s: number | null) => {
-    if (s == null) return "—";
-    const m = Math.floor(s / 60);
-    return m > 0
-      ? `${bidi(m)} د ${bidi(s % 60)} ث`
-      : `${bidi(s)} ث`;
-  };
+  const dur = (s: number | null) => (s == null ? "—" : formatDuration(s));
   const maxDrop = Math.max(1, ...funnel.dropOff.map((d) => d.count));
 
   return (
@@ -829,7 +825,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
         <Metric label="أكملوا" value={formatNumber(funnel.completed)} />
         <Metric
           label="معدّل الإكمال"
-          value={funnel.rate == null ? "—" : `${funnel.rate}%`}
+          value={funnel.rate == null ? "—" : isolate(formatPercent(funnel.rate))}
         />
         <Metric label="متوسط زمن التعبئة" value={dur(funnel.avgSeconds)} />
       </div>
@@ -911,7 +907,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
       <div className="mb-0.5 flex justify-between text-xs">
         <span className="truncate">{label}</span>
         <span className="text-muted-foreground">
-          {count} ({pct}%)
+          <bdi>{formatNumber(count)}</bdi> (<bdi>{formatPercent(pct)}</bdi>)
         </span>
       </div>
       <div className="h-2.5 overflow-hidden rounded-full bg-muted">

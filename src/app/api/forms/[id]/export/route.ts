@@ -3,7 +3,8 @@ import { getFormWithResponses, getReviewsByForm } from "@/lib/repo";
 import { authorizeForm } from "@/lib/session";
 import { REVIEW_STATUS_LABELS } from "@/lib/review";
 import * as XLSX from "xlsx";
-import { safeParse, answerToText, formatDateTime, isInputQuestion } from "@/lib/utils";
+import { safeParse, answerToText, isInputQuestion } from "@/lib/utils";
+import { formatDateTime } from "@/lib/naf-format";
 
 export const runtime = "nodejs";
 

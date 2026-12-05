@@ -8,8 +8,8 @@ import {
 import { currentSession, ownerFilter } from "@/lib/session";
 import { FORM_TYPE_LABELS, FORM_TYPE_CHIP } from "@/lib/field-types";
 import { Icon } from "@/components/ui/Icon";
-import { formatDateTime } from "@/lib/utils";
-import { formatNumber } from "@/lib/naf-format";
+
+import { formatNumber, formatDateTime, formatCount, COUNT_FORMS } from "@/lib/naf-format";
 import AppChrome from "@/components/AppChrome";
 import CreateProjectButton from "@/components/CreateProjectButton";
 import { NafLogo } from "@/components/ui/naf-logo";
@@ -84,7 +84,7 @@ export default async function HomePage() {
                         {p.name}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        <bdi>{formatNumber(p._count.forms)}</bdi> نموذج
+                        {formatCount(p._count.forms, COUNT_FORMS.form)}
                       </p>
                     </div>
                   </div>
@@ -120,7 +120,7 @@ export default async function HomePage() {
                   {t.description}
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  <bdi>{formatNumber(t._count.questions)}</bdi> سؤال
+                  {formatCount(t._count.questions, COUNT_FORMS.question)}
                 </p>
               </Card>
             ))}

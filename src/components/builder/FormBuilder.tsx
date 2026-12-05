@@ -10,7 +10,7 @@ import AddQuestionPalette from "./AddQuestionPalette";
 import { Icon, IconTip } from "@/components/ui/Icon";
 import DesignPanel from "./DesignPanel";
 import ShareTools from "./ShareTools";
-import { bidi } from "@/lib/utils";
+import { isolate } from "@/lib/naf-format";
 import { Button } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
@@ -409,7 +409,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 ? "سيُحفظ تلقائيًا…"
                 : "تغييرات غير محفوظة"
               : savedAt
-              ? `حُفظ ${bidi(savedAt)}`
+              ? `حُفظ ${isolate(savedAt)}`
               : ""}
           </span>
           <IconTip label={autoSave ? "إيقاف الحفظ التلقائي" : "تفعيل الحفظ التلقائي"}>

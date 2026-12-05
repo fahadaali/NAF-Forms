@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getFormWithResponses, getVisitStats, getReviewsByForm } from "@/lib/repo";
 import { authorizeForm } from "@/lib/session";
 import { FORM_TYPE_LABELS, FORM_TYPE_CHIP } from "@/lib/field-types";
-import { safeParse, answerToText, formatDateTime, isInputQuestion } from "@/lib/utils";
+import { safeParse, answerToText, isInputQuestion } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import AppChrome from "@/components/AppChrome";
 import ResponsesDashboard, {
@@ -11,7 +11,7 @@ import ResponsesDashboard, {
   type ResponseRow,
 } from "@/components/dashboard/ResponsesDashboard";
 import { buttonVariants } from "@/components/ui/button";
-import { formatDate } from "@/lib/naf-format";
+import { formatDate, formatDateTime, formatPercent, isolate } from "@/lib/naf-format";
 
 export const dynamic = "force-dynamic";
 
@@ -236,7 +236,7 @@ export default async function ResponsesPage({
       sum += (Number(m.score ?? 0) / total) * 100;
       counted += 1;
     }
-    if (counted) examAvg = `${(sum / counted).toFixed(1)}%`;
+    if (counted) examAvg = isolate(formatPercent(sum / counted));
   }
 
   // تحليلات الإكمال: معدّل الإكمال، زمن التعبئة، ونقاط التسرّب بأسماء الأسئلة

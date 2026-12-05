@@ -8,7 +8,7 @@ import {
   FORM_TYPE_CHIP,
   FORM_STATUS_CHIP,
 } from "@/lib/field-types";
-import { formatDateTime } from "@/lib/utils";
+
 import { Icon } from "@/components/ui/Icon";
 import AppChrome from "@/components/AppChrome";
 import NewFormButton from "@/components/NewFormButton";
@@ -16,7 +16,7 @@ import FormRowActions from "@/components/FormRowActions";
 import ProjectSettings from "@/components/ProjectSettings";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { formatNumber } from "@/lib/naf-format";
+import { formatDateTime, formatCount, COUNT_FORMS } from "@/lib/naf-format";
 
 export const dynamic = "force-dynamic";
 
@@ -104,8 +104,8 @@ export default async function ProjectPage({
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    <bdi>{formatNumber(f._count.questions)}</bdi> سؤال ·{" "}
-                    <bdi>{formatNumber(f._count.responses)}</bdi> رد · آخر تحديث{" "}
+                    {formatCount(f._count.questions, COUNT_FORMS.question)} ·{" "}
+                    {formatCount(f._count.responses, COUNT_FORMS.response)} · آخر تحديث{" "}
                     <bdi>{formatDateTime(f.updatedAt)}</bdi>
                   </p>
                 </div>
