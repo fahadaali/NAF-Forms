@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { fieldType } from "@/lib/field-types";
 import type { QuestionDTO } from "@/lib/types";
 import OptionsEditor from "./OptionsEditor";
@@ -64,10 +65,10 @@ export default function QuestionEditor({
         </span>
         <div className="flex flex-1 items-center gap-2">
           <span className="h-px flex-1 border-t border-dashed border-border" />
-          <span className="chip inline-flex items-center gap-1.5 bg-accent text-primary">
+          <Badge variant="primary">
             <Icon name="page-break" className="h-4 w-4" />
             فاصل بطاقة — بداية بطاقة جديدة
-          </span>
+          </Badge>
           <span className="h-px flex-1 border-t border-dashed border-border" />
         </div>
         <ToolBtn label="نسخ" icon="copy" onClick={onDuplicate} />
@@ -141,10 +142,10 @@ export default function QuestionEditor({
       <div className="p-5">
         {/* نوع العنصر */}
         <div className="mb-2 flex items-center gap-2">
-          <span className="chip inline-flex items-center gap-1.5 bg-muted text-muted-foreground">
+          <Badge>
             <Icon name={fieldIcon(q.type)} className="h-4 w-4" />
             {def?.label}
-          </span>
+          </Badge>
           {!isLayout && (
             <span className="text-xs text-muted-foreground">سؤال {index + 1}</span>
           )}

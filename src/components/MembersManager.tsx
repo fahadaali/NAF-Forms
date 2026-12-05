@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { CircleCheck, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -89,7 +90,7 @@ export default function MembersManager({
                 {m.displayName && <span className="font-semibold">{m.displayName}</span>}
                 <bdi className="text-sm text-muted-foreground">{m.email}</bdi>
                 {m.userId === meId && (
-                  <span className="chip bg-accent text-primary">أنت</span>
+                  <Badge variant="primary">أنت</Badge>
                 )}
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-3 text-sm">
