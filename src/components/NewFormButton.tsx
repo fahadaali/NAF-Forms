@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { FORM_TYPE_LABELS } from "@/lib/field-types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { apiFetch } from "@/lib/api-client";
 import { Select } from "@/components/ui/select";
 
@@ -73,16 +73,13 @@ export default function NewFormButton({
           + نموذج جديد
         </Button>
       )}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-overlay p-4"
-          onClick={() => !busy && setOpen(false)}
-        >
-          <Card
-            className="w-full max-w-2xl p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="mb-4 text-lg font-bold">إنشاء نموذج</h3>
+      {/* نافذة السجلّ (Dialog): Esc والنقر خارجها يغلقانها، والتركيز داخلها. */}
+      <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>إنشاء نموذج</DialogTitle>
+          </DialogHeader>
+          <div>
             {!fixedProjectId && (
               <Select
                 className="mb-4"
@@ -175,9 +172,9 @@ export default function NewFormButton({
                 ))}
               </div>
             )}
-          </Card>
-        </div>
-      )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

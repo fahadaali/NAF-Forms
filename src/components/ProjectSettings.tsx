@@ -1,15 +1,26 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ProjectColorPicker } from "@/components/ProjectColorPicker";
 import { toProjectColor, type ProjectColor } from "@/lib/project-color";
-import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
-import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { apiFetch } from "@/lib/api-client";
 
+/* «إعدادات المشروع» في نافذة السجلّ. والحذف يُسأل عنه في نافذة المنصة لا في
+   مربّع المتصفح (naf-terms §٤ «التأكيدات»): عنوانٌ باسم الفعل، ووصفٌ بالأثر
+   الحقيقي، وزرّ التأكيد باسم الفعل لا «نعم». */
 export default function ProjectSettings({
   project,
 }: {
@@ -17,6 +28,7 @@ export default function ProjectSettings({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [name, setName] = useState(project.name);
   const [desc, setDesc] = useState(project.description);
   const [color, setColor] = useState<ProjectColor>(toProjectColor(project.color));
@@ -35,12 +47,7 @@ export default function ProjectSettings({
   }
 
   async function remove() {
-    if (
-      !confirm(
-        "حذف هذا المشروع وجميع نماذجه وردوده نهائيًا؟ لا يمكن التراجع."
-      )
-    )
-      return;
+    setBusy(true);
     await apiFetch(`/api/projects/${project.id}`, { method: "DELETE" });
     router.push("/");
     router.refresh();
@@ -48,55 +55,81 @@ export default function ProjectSettings({
 
   return (
     <>
-      <Button variant="outline"
-        className="gap-1.5 text-sm"
-        onClick={() => setOpen(true)}
-      >
-        <Icon name="gear" className="h-4 w-4" /> إعدادات المشروع
-      </Button>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-overlay p-4"
-          onClick={() => setOpen(false)}
-        >
-          <Card
-            className="w-full max-w-md p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="mb-4 text-lg font-bold">إعدادات المشروع</h3>
-            <label className="label">اسم المشروع</label>
+      <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
+        <DialogTrigger asChild>
+          <Button variant="outline" className="gap-1.5 text-sm">
+            <Icon name="gear" className="h-4 w-4" /> إعدادات المشروع
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>إعدادات المشروع</DialogTitle>
+          </DialogHeader>
+          <div>
+            <label htmlFor="project-name" className="label">
+              اسم المشروع
+            </label>
             <Input
+              id="project-name"
               className="mb-3"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
-            <label className="label">الوصف</label>
-            <textarea
-              className={cn(inputVariants(), "h-auto py-2 mb-3")}
+            <label htmlFor="project-desc" className="label">
+              الوصف
+            </label>
+            <Textarea
+              id="project-desc"
+              className="mb-3"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
             />
-            <p id="project-color-label" className="label">لون المشروع</p>
-            <ProjectColorPicker value={color} onChange={setColor} className="mb-5" />
-            <div className="flex items-center justify-between">
-              <Button variant="destructive"
-                className="gap-1.5"
-                onClick={remove}
-              >
-                <Icon name="trash" className="h-4 w-4" /> حذف المشروع
+            <p id="project-color-label" className="label">
+              لون المشروع
+            </p>
+            <ProjectColorPicker value={color} onChange={setColor} />
+          </div>
+          <DialogFooter className="sm:justify-between">
+            <Button
+              variant="destructive"
+              className="gap-1.5"
+              onClick={() => {
+                setOpen(false);
+                setConfirmOpen(true);
+              }}
+            >
+              <Icon name="trash" className="h-4 w-4" /> حذف المشروع
+            </Button>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                إلغاء
               </Button>
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={() => setOpen(false)}>
-                  إلغاء
-                </Button>
-                <Button disabled={busy} onClick={save}>
-                  {busy ? "جارٍ…" : "حفظ"}
-                </Button>
-              </div>
+              <Button disabled={busy} onClick={save}>
+                {busy ? "جارٍ…" : "حفظ"}
+              </Button>
             </div>
-          </Card>
-        </div>
-      )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>حذف المشروع</DialogTitle>
+            <DialogDescription>
+              سيُحذف المشروع وجميع نماذجه وردوده. لا يمكن التراجع عن هذا.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirmOpen(false)}>
+              إلغاء
+            </Button>
+            <Button variant="destructive" disabled={busy} onClick={remove}>
+              حذف
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

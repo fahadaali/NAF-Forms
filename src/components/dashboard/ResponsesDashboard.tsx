@@ -8,7 +8,7 @@ import {
   REVIEW_STATUS_CHIP,
 } from "@/lib/review";
 import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
@@ -19,6 +19,15 @@ import {
   TableHeader,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 
 export interface QuestionStat {
   id: string;
@@ -85,6 +94,8 @@ export default function ResponsesDashboard({
   const router = useRouter();
   const [tab, setTab] = useState<"summary" | "individual">("summary");
   const [busy, setBusy] = useState<string | null>(null);
+  // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -152,7 +163,7 @@ export default function ResponsesDashboard({
   }
 
   async function deleteResponse(id: string) {
-    if (!confirm("حذف هذا الرد نهائيًا؟")) return;
+    setPendingDelete(null);
     setBusy(id);
     await apiFetch(`/api/responses/${id}`, { method: "DELETE" });
     setBusy(null);
@@ -161,6 +172,22 @@ export default function ResponsesDashboard({
 
   return (
     <div>
+      <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>حذف الردّ</DialogTitle>
+            <DialogDescription>سيُحذف هذا الردّ وكل إجاباته. لا يمكن التراجع عن هذا.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setPendingDelete(null)}>
+              إلغاء
+            </Button>
+            <Button variant="destructive" onClick={() => pendingDelete && deleteResponse(pendingDelete)}>
+              حذف
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       {/* بطاقات إحصائية */}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard icon="chart" label="إجمالي الردود" value={formatNumber(total)} />
@@ -330,7 +357,7 @@ export default function ResponsesDashboard({
                     <Icon name="printer" className="h-4 w-4" /> طباعة
                   </a>
                   <button
-                    onClick={() => deleteResponse(r.id)}
+                    onClick={() => setPendingDelete(r.id)}
                     disabled={busy === r.id}
                     className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-destructive-strong hover:bg-destructive-soft disabled:opacity-50"
                   >
