@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { meetsTextContrast } from "./naf-contrast";
+import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "./brand";
 
 /* ألوان صاحب النموذج — الاستثناء الخامس في CLAUDE.md §1.
 
@@ -49,4 +51,60 @@ export function bgStyle(color?: string): CSSProperties | undefined {
 /** لون نصٍّ من لون صاحب النموذج، أو لا شيء فيبقى صنف الرمز. */
 export function fgStyle(color?: string): CSSProperties | undefined {
   return color ? { color } : undefined;
+}
+
+/* ═══ فحص التباين عند الحفظ ═══
+
+   الحفظ يُرفض إن قلّ تباين نصٍّ عن خلفيته عن 4.5:1، يُقاس بـcontrastRatio من
+   naf-contrast. والجانب الذي لم يختره صاحب النموذج يُقاس بقيمة رمزه الفاتحة
+   (مرايا lib/brand.ts): الصفحة فاتحة دائماً. وزوجٌ لم يختر صاحب النموذج
+   أيّ طرفيه لا يُفحص — الرموز مقيسة في السجلّ مرّة واحدة.
+
+   والنصّ من naf-terms «الاستبانات — قرارات المنصة»، والاسمان فيه تسميتا
+   الحقلين كما تظهران في تبويب «التخصيص». */
+
+/** تسميات حقول الألوان في تبويب «التخصيص» — بها يُكتب الخطأ. */
+export const THEME_FIELD_LABELS: Record<keyof OwnerTheme, string> = {
+  primary: "اللون الأساسي",
+  background: "الخلفية",
+  text: "لون النص",
+  cardBg: "خلفية البطاقة",
+};
+
+export interface ThemeContrastError {
+  /** الحقل الذي يظهر الخطأ تحته. */
+  field: keyof OwnerTheme;
+  message: string;
+}
+
+/** نصٌّ على خلفية: [حقل النص، حقل الخلفية]. */
+const TEXT_PAIRS: [keyof OwnerTheme, keyof OwnerTheme][] = [
+  ["text", "background"],
+  ["text", "cardBg"],
+  ["primary", "cardBg"],
+];
+
+export function contrastMessage(field: string, background: string): string {
+  return `تباين ${field} مع ${background} أقلّ من الحدّ المقبول. اختر لوناً أفتح أو أغمق.`;
+}
+
+/** أخطاء التباين في ثيم صاحب النموذج — فارغةٌ تعني أن الحفظ مقبول. */
+export function themeContrastErrors(raw: unknown): ThemeContrastError[] {
+  const chosen = ownerTheme(raw);
+  const effective: Record<keyof OwnerTheme, string> = {
+    primary: chosen.primary ?? NAF_PRIMARY,
+    background: chosen.background ?? NAF_BACKGROUND,
+    text: chosen.text ?? NAF_FOREGROUND,
+    cardBg: chosen.cardBg ?? NAF_CARD,
+  };
+  const errors: ThemeContrastError[] = [];
+  for (const [fg, bg] of TEXT_PAIRS) {
+    if (!chosen[fg] && !chosen[bg]) continue;
+    if (meetsTextContrast(effective[fg], effective[bg])) continue;
+    errors.push({
+      field: chosen[fg] ? fg : bg,
+      message: contrastMessage(THEME_FIELD_LABELS[fg], THEME_FIELD_LABELS[bg]),
+    });
+  }
+  return errors;
 }
