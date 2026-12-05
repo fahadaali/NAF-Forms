@@ -76,7 +76,7 @@ export default async function HomePage() {
                   <Card className="p-5 transition hover:shadow-md">
                   <div className="mb-3 flex items-center gap-3">
                     <span
-                      className="h-10 w-10 rounded-xl"
+                      className="h-10 w-10 rounded-md"
                       style={{ background: p.color }}
                     />
                     <div>

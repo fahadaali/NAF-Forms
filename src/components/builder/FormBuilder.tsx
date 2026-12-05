@@ -367,7 +367,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
             ناف
           </Link>
           <input
-            className="min-w-0 flex-1 rounded-lg border border-transparent px-2 py-1 text-lg font-bold hover:border-border focus:border-primary focus:outline-none"
+            className="min-w-0 flex-1 rounded-sm border border-transparent px-2 py-1 text-lg font-bold hover:border-border focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             value={title}
             onChange={(e) => {
               setTitle(e.target.value);
@@ -380,7 +380,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               onClick={undo}
               disabled={!canUndo}
               aria-label="تراجع"
-              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
             >
               <Icon name="undo" className="h-4 w-4" />
             </button>
@@ -390,7 +390,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               onClick={redo}
               disabled={!canRedo}
               aria-label="إعادة"
-              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
             >
               <Icon name="redo" className="h-4 w-4" />
             </button>
@@ -417,7 +417,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               onClick={() => setAutoSave((v) => !v)}
               aria-pressed={autoSave}
               aria-label="الحفظ التلقائي"
-              className={`rounded-lg p-1.5 hover:bg-muted ${
+              className={`rounded-sm p-1.5 hover:bg-muted ${
                 autoSave ? "text-primary" : "text-muted-foreground"
               }`}
             >

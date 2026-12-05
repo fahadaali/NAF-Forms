@@ -12,7 +12,7 @@ import { NAF_PRIMARY, NAF_FOREGROUND } from "@/lib/brand";
 const MapPicker = dynamic(() => import("./MapPicker"), {
   ssr: false,
   loading: () => (
-    <div className="grid h-64 place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground">
+    <div className="grid h-64 place-items-center rounded-md border border-border bg-muted text-sm text-muted-foreground">
       جارٍ تحميل الخريطة…
     </div>
   ),
@@ -133,7 +133,7 @@ export default function QuestionInput({
             return (
               <label
                 key={o}
-                className={`flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
+                className={`flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
                   full
                     ? "cursor-not-allowed opacity-50"
                     : "cursor-pointer hover:bg-muted"
@@ -155,7 +155,7 @@ export default function QuestionInput({
             );
           })}
           {cfg.allowOther && (
-            <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent">
+            <label className="flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent">
               <input
                 type="radio"
                 style={style}
@@ -188,7 +188,7 @@ export default function QuestionInput({
             return (
               <label
                 key={o}
-                className={`flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
+                className={`flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
                   full
                     ? "cursor-not-allowed opacity-50"
                     : "cursor-pointer hover:bg-muted"
@@ -364,7 +364,7 @@ export default function QuestionInput({
           {ordered.map((o, i) => (
             <div
               key={o}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
+              className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3"
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {i + 1}
@@ -403,7 +403,7 @@ export default function QuestionInput({
               key={o.label}
               type="button"
               onClick={() => onChange(o.label)}
-              className={`overflow-hidden rounded-xl border-2 text-center transition ${
+              className={`overflow-hidden rounded-md border-2 text-center transition ${
                 value === o.label ? "border-primary ring-2 ring-ring" : "border-border"
               }`}
             >
@@ -424,7 +424,7 @@ export default function QuestionInput({
     case "CONSENT": {
       const statement = cfg.statement || "أوافق على الشروط والأحكام";
       return (
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border px-4 py-3.5 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border px-4 py-3.5 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
           <input
             type="checkbox"
             style={style}
@@ -508,7 +508,7 @@ function SliderField({
       />
       <div className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>{min}</span>
-        <span className="rounded-lg bg-accent px-2 py-0.5 font-bold text-primary">{val}</span>
+        <span className="rounded-sm bg-accent px-2 py-0.5 font-bold text-primary">{val}</span>
         <span>{max}</span>
       </div>
     </div>
@@ -568,7 +568,7 @@ function SignaturePad({
         onPointerMove={draw}
         onPointerUp={end}
         onPointerLeave={end}
-        className="w-full touch-none rounded-xl border-2 border-dashed border-border bg-card"
+        className="w-full touch-none rounded-md border-2 border-dashed border-border bg-card"
         style={{ touchAction: "none" }}
       />
       <div className="mt-2 flex items-center justify-between">
@@ -658,7 +658,7 @@ function FileField({
 
   return (
     <div>
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted px-6 py-8 text-center hover:border-primary hover:bg-accent">
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-border bg-muted px-6 py-8 text-center hover:border-primary hover:bg-accent">
         <Icon name="paperclip" className="h-6 w-6 text-muted-foreground" />
         <span className="text-sm font-medium text-foreground">
           {busy
@@ -698,7 +698,7 @@ function FileField({
           {files.map((f, i) => (
             <div
               key={`${f.url}-${i}`}
-              className="flex items-center justify-between rounded-xl border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
+              className="flex items-center justify-between rounded-md border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
             >
               <span className="inline-flex items-center gap-1 truncate text-success-strong">
                 <Icon name="check" className="h-4 w-4 shrink-0" /> {f.name}

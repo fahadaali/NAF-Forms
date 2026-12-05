@@ -88,7 +88,7 @@ export default function QuestionEditor({
       }}
       onDragOver={(e) => e.preventDefault()}
       onDrop={onDropItem}
-      className={`group relative rounded-xl border bg-card transition ${
+      className={`group relative rounded-lg border bg-card transition ${
         selected
           ? "border-primary shadow-md ring-1 ring-ring"
           : "border-border hover:border-border hover:shadow-sm"
@@ -96,7 +96,7 @@ export default function QuestionEditor({
     >
       {/* شريط الأدوات (يظهر عند التحويم أو التحديد) */}
       <div
-        className={`absolute -top-3 end-3 flex items-center gap-1 rounded-full border border-border bg-card px-1 py-0.5 shadow-sm transition ${
+        className={`absolute -top-3 end-3 flex items-center gap-1 rounded-md border border-border bg-card px-1 py-0.5 shadow-sm transition ${
           selected ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
       >
@@ -153,7 +153,7 @@ export default function QuestionEditor({
         {/* عنوان العنصر */}
         <div className="flex items-start gap-1">
           <input
-            className="w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-base font-semibold hover:border-border focus:border-primary focus:bg-card focus:outline-none"
+            className="w-full rounded-sm border border-transparent bg-transparent px-1 py-1 text-base font-semibold hover:border-border focus:border-primary focus:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             placeholder={
               isSection
                 ? "عنوان القسم"
@@ -172,7 +172,7 @@ export default function QuestionEditor({
         {/* وصف/تعليمات */}
         {(selected || q.description) && (
           <input
-            className="mt-1 w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-sm text-muted-foreground hover:border-border focus:border-primary focus:bg-card focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-transparent bg-transparent px-1 py-1 text-sm text-muted-foreground hover:border-border focus:border-primary focus:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             placeholder="وصف أو تعليمات (اختياري)"
             value={q.description}
             onChange={(e) => onChange({ description: e.target.value })}
@@ -236,7 +236,7 @@ export default function QuestionEditor({
         {/* الإعدادات التفصيلية (مطويّة افتراضيًا) */}
         {settingsOpen && (
           <div
-            className="mt-3 space-y-4 rounded-xl bg-muted p-4"
+            className="mt-3 space-y-4 rounded-md bg-muted p-4"
             onClick={(e) => e.stopPropagation()}
           >
             {(q.type === "MULTIPLE_CHOICE" ||
@@ -447,7 +447,7 @@ export default function QuestionEditor({
 
             {/* إجابة صحيحة للاختبارات */}
             {formType === "EXAM" && def?.gradable && (
-              <div className="rounded-xl bg-warning-soft p-3">
+              <div className="rounded-md bg-warning-soft p-3">
                 <label className="label flex items-center gap-2 text-warning-strong">
                   <Icon name="check-circle" className="h-4 w-4" />
                   الإجابة الصحيحة (اختبار)
@@ -571,7 +571,7 @@ function QuotasEditor({
   );
   if (!labels.length) return null;
   return (
-    <div className="rounded-xl bg-card p-3">
+    <div className="rounded-md bg-card p-3">
       <label className="flex items-center gap-2 text-sm font-semibold">
         <input
           type="checkbox"
@@ -636,7 +636,7 @@ function ToolBtn({
           e.stopPropagation();
           onClick();
         }}
-        className={`rounded-full p-1.5 hover:bg-muted disabled:opacity-30 ${className}`}
+        className={`rounded-sm p-1.5 hover:bg-muted disabled:opacity-30 ${className}`}
       >
         <Icon name={icon} className="h-4 w-4" />
       </button>
@@ -648,7 +648,7 @@ function ToolBtn({
 function FieldPreview({ q }: { q: QuestionDTO }) {
   const cfg = q.config || {};
   const box =
-    "rounded-lg border border-border bg-muted px-3 py-2 text-sm text-muted-foreground";
+    "rounded-sm border border-border bg-muted px-3 py-2 text-sm text-muted-foreground";
   switch (q.type) {
     case "PARAGRAPH":
       return <div className={`${box} h-16`}>{cfg.placeholder || "إجابة نصية طويلة…"}</div>;
@@ -774,7 +774,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
           {opts.slice(0, 5).map((o, i) => (
             <div
               key={o}
-              className="flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm text-muted-foreground"
+              className="flex items-center gap-2 rounded-sm border border-border px-3 py-1.5 text-sm text-muted-foreground"
             >
               <span className="grid h-5 w-5 place-items-center rounded-full bg-accent text-xs">
                 {i + 1}
@@ -790,7 +790,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
       return (
         <div className="grid grid-cols-3 gap-2">
           {opts.slice(0, 6).map((o, i) => (
-            <div key={i} className="overflow-hidden rounded-lg border border-border">
+            <div key={i} className="overflow-hidden rounded-md border border-border">
               {o.url ? (
                 <img src={o.url} alt="" className="h-16 w-full object-cover" />
               ) : (
@@ -808,20 +808,20 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
     }
     case "LOCATION":
       return (
-        <div className="flex h-24 items-center justify-center gap-2 rounded-lg border border-border bg-muted text-sm text-muted-foreground">
+        <div className="flex h-24 items-center justify-center gap-2 rounded-md border border-border bg-muted text-sm text-muted-foreground">
           <Icon name="map-pin" className="h-5 w-5" /> خريطة لتحديد الموقع
         </div>
       );
     case "FILE":
       return (
-        <div className="flex h-20 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-muted text-sm text-muted-foreground">
+        <div className="flex h-20 items-center justify-center gap-2 rounded-md border-2 border-dashed border-border bg-muted text-sm text-muted-foreground">
           <Icon name="paperclip" className="h-5 w-5" /> رفع ملف (
           {cfg.accept || "أي صيغة"})
         </div>
       );
     case "SIGNATURE":
       return (
-        <div className="flex h-20 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-card text-sm text-muted-foreground">
+        <div className="flex h-20 items-center justify-center gap-2 rounded-md border-2 border-dashed border-border bg-card text-sm text-muted-foreground">
           <Icon name="pen" className="h-5 w-5" /> منطقة التوقيع
         </div>
       );
@@ -868,7 +868,7 @@ function LogicEditor({
 }) {
   const enabled = !!(logic && logic.whenQuestionId);
   return (
-    <div className="rounded-xl bg-info-soft p-3">
+    <div className="rounded-md bg-info-soft p-3">
       <label className="flex items-center gap-2 text-sm font-semibold text-info-strong">
         <input
           type="checkbox"
@@ -961,7 +961,7 @@ function MediaUploadButton({
 
   return (
     <div>
-      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-xs font-medium hover:border-primary hover:bg-accent">
+      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-border px-3 py-2 text-xs font-medium hover:border-primary hover:bg-accent">
         <Icon name={kind === "IMAGE" ? "image" : "film"} className="h-4 w-4" />
         <span>
           {busy
@@ -985,7 +985,7 @@ function MediaUploadButton({
         <img
           src={url}
           alt=""
-          className="mt-1.5 max-h-28 rounded-lg border border-border object-contain"
+          className="mt-1.5 max-h-28 rounded-md border border-border object-contain"
         />
       )}
       {url && kind === "VIDEO" && (

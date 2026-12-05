@@ -75,7 +75,7 @@ export default function DesignPanel({
               onChange={(e) => e.target.files?.[0] && uploadCover(e.target.files[0], "imageUrl")}
             />
             {cover.imageUrl && (
-              <img src={cover.imageUrl} alt="" className="mt-2 h-24 rounded-lg object-cover" />
+              <img src={cover.imageUrl} alt="" className="mt-2 h-24 rounded-md object-cover" />
             )}
           </div>
           <div>
@@ -87,7 +87,7 @@ export default function DesignPanel({
               onChange={(e) => e.target.files?.[0] && uploadCover(e.target.files[0], "logoUrl")}
             />
             {cover.logoUrl && (
-              <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-lg object-contain" />
+              <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-md object-contain" />
             )}
           </div>
           <div className="sm:col-span-2">
@@ -100,7 +100,7 @@ export default function DesignPanel({
             />
             {youtubeEmbed(cover.youtubeUrl) && (
               <iframe
-                className="mt-2 aspect-video w-full max-w-md rounded-lg"
+                className="mt-2 aspect-video w-full max-w-md rounded-md"
                 src={youtubeEmbed(cover.youtubeUrl)!}
                 allowFullScreen
               />
@@ -168,7 +168,7 @@ export default function DesignPanel({
         <label className="label mt-5">ملفات للعرض/التنزيل داخل الصفحة</label>
         <div className="space-y-2">
           {(content.files || []).map((f, i) => (
-            <div key={i} className="flex items-center gap-2 rounded-lg border border-border p-2 text-sm">
+            <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
               <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
                 <input
@@ -717,7 +717,7 @@ function IntegrationsPanel({
             {logs.map((l) => (
               <div
                 key={l.id}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-border p-2 text-xs"
+                className="flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-xs"
               >
                 <span className={`chip ${l.ok ? "bg-success-soft text-success-strong" : "bg-destructive-soft text-destructive-strong"}`}>
                   {l.ok ? "نجح" : "فشل"}
@@ -761,7 +761,7 @@ function Color({ label, value, onChange }: { label: string; value?: string; onCh
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between rounded-lg border border-border px-3 py-2">
+    <label className="flex cursor-pointer items-center justify-between rounded-sm border border-border px-3 py-2">
       <span>{label}</span>
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>

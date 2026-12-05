@@ -65,9 +65,9 @@ export default function NewFormButton({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="mb-4 text-lg font-bold">إنشاء نموذج</h3>
-            <div className="mb-5 flex gap-2 rounded-xl bg-muted p-1 text-sm">
+            <div className="mb-5 flex gap-2 rounded-md bg-muted p-1 text-sm">
               <button
-                className={`flex-1 rounded-lg py-2 font-medium ${
+                className={`flex-1 rounded-sm py-2 font-medium ${
                   tab === "blank" ? "bg-card shadow-sm" : "text-muted-foreground"
                 }`}
                 onClick={() => setTab("blank")}
@@ -75,7 +75,7 @@ export default function NewFormButton({
                 نموذج فارغ
               </button>
               <button
-                className={`flex-1 rounded-lg py-2 font-medium ${
+                className={`flex-1 rounded-sm py-2 font-medium ${
                   tab === "template" ? "bg-card shadow-sm" : "text-muted-foreground"
                 }`}
                 onClick={() => setTab("template")}
@@ -100,7 +100,7 @@ export default function NewFormButton({
                     <button
                       key={k}
                       onClick={() => setType(k)}
-                      className={`rounded-xl border px-3 py-3 text-sm font-medium ${
+                      className={`rounded-sm border px-3 py-3 text-sm font-medium ${
                         type === k
                           ? "border-primary bg-accent text-primary"
                           : "border-border"
@@ -129,7 +129,7 @@ export default function NewFormButton({
                     key={t.id}
                     disabled={busy}
                     onClick={() => createFromTemplate(t.id)}
-                    className="rounded-xl border border-border p-4 text-start transition hover:border-primary hover:bg-accent disabled:opacity-50"
+                    className="rounded-lg border border-border p-4 text-start transition hover:border-primary hover:bg-accent disabled:opacity-50"
                   >
                     <span className="chip bg-muted text-muted-foreground">
                       {FORM_TYPE_LABELS[t.type]}
