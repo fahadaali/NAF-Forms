@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { authenticate, wantsDocument } from "naf-auth";
-import { ssoConfig, H_SUB, H_ROLE, H_PERMS } from "@/lib/sso";
+import { ssoConfig, H_SUB, H_ROLE, H_PERMS, H_APPEARANCE } from "@/lib/sso";
 
 // الدخول الموحّد: القرار كلّه في `naf-auth` — التحويل إلى المركز، والحالة
 // العابرة، والتحقق من الرمز، وقراءة العضو. وهذا الملف يصل نتيجتها بـ Next.
@@ -17,6 +17,7 @@ function cleanHeaders(req: NextRequest): Headers {
   h.delete(H_SUB);
   h.delete(H_ROLE);
   h.delete(H_PERMS);
+  h.delete(H_APPEARANCE);
   return h;
 }
 
@@ -87,7 +88,8 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith("/members") ||
     pathname.startsWith("/api/members") ||
     pathname.startsWith("/users") ||
-    pathname.startsWith("/api/users")
+    pathname.startsWith("/api/users") ||
+    pathname.startsWith("/settings")
   ) {
     if (result.user.role !== "admin") {
       if (!wantsDocument(req, new URL(req.url), config))
@@ -105,6 +107,9 @@ export async function middleware(req: NextRequest) {
   headers.set(H_SUB, result.user.id);
   headers.set(H_ROLE, result.user.role);
   if (result.user.perms) headers.set(H_PERMS, JSON.stringify(result.user.perms));
+  const appearance = (result.claims as { appearance?: unknown } | undefined)?.appearance;
+  if (appearance && typeof appearance === "object")
+    headers.set(H_APPEARANCE, encodeURIComponent(JSON.stringify(appearance)));
 
   return NextResponse.next({ request: { headers } });
 }
