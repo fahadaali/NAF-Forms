@@ -136,7 +136,7 @@ export default function DesignPanel({
                 }}
               />
               <button
-                className="px-2 text-destructive"
+                className="px-2 text-destructive-strong"
                 onClick={() =>
                   patch({
                     content: {
@@ -183,7 +183,7 @@ export default function DesignPanel({
                 يمكن تنزيله
               </label>
               <button
-                className="px-2 text-destructive"
+                className="px-2 text-destructive-strong"
                 onClick={() =>
                   patch({
                     content: {
@@ -726,7 +726,7 @@ function IntegrationsPanel({
                 <span className="text-muted-foreground">HTTP {l.status || "—"}</span>
                 <span className="text-muted-foreground">محاولات: {l.attempts}</span>
                 {l.error && (
-                  <span className="inline-flex items-center gap-1 text-destructive">
+                  <span className="inline-flex items-center gap-1 text-destructive-strong">
                     <Icon name="alert" className="h-4 w-4" /> {l.error}
                   </span>
                 )}

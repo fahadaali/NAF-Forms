@@ -142,7 +142,7 @@ export default function MapPicker({
         </div>
       </div>
       {geoError && (
-        <p className="flex items-center gap-1.5 text-sm text-destructive">
+        <p className="flex items-center gap-1.5 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {geoError}
         </p>
       )}

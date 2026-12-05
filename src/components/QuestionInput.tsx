@@ -285,7 +285,7 @@ export default function QuestionInput({
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={r} className={i % 2 ? "bg-muted/60" : ""}>
+                <tr key={r} className={i % 2 ? "bg-muted/50" : ""}>
                   <td className="p-2 text-start text-sm font-medium text-foreground">
                     {r}
                   </td>
@@ -573,12 +573,12 @@ function SignaturePad({
       />
       <div className="mt-2 flex items-center justify-between">
         <span className="text-xs text-muted-foreground">وقّع بالماوس أو الإصبع داخل الإطار</span>
-        <button type="button" onClick={clear} className="text-sm text-destructive hover:underline">
+        <button type="button" onClick={clear} className="text-sm text-destructive-strong hover:underline">
           مسح
         </button>
       </div>
       {value && (
-        <p className="mt-1 inline-flex items-center gap-1 text-xs text-success">
+        <p className="mt-1 inline-flex items-center gap-1 text-xs text-success-strong">
           <Icon name="check" className="h-4 w-4" /> تم التوقيع
         </p>
       )}
@@ -689,7 +689,7 @@ function FileField({
         />
       </label>
       {error && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {error}
         </p>
       )}
@@ -700,7 +700,7 @@ function FileField({
               key={`${f.url}-${i}`}
               className="flex items-center justify-between rounded-xl border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
             >
-              <span className="inline-flex items-center gap-1 truncate text-success">
+              <span className="inline-flex items-center gap-1 truncate text-success-strong">
                 <Icon name="check" className="h-4 w-4 shrink-0" /> {f.name}
               </span>
               <span className="flex shrink-0 items-center gap-3">
@@ -710,7 +710,7 @@ function FileField({
                 <button
                   type="button"
                   onClick={() => removeAt(i)}
-                  className="text-destructive hover:underline"
+                  className="text-destructive-strong hover:underline"
                 >
                   إزالة
                 </button>

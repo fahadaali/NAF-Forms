@@ -332,7 +332,7 @@ export default function ResponsesDashboard({
                   <button
                     onClick={() => deleteResponse(r.id)}
                     disabled={busy === r.id}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-destructive-strong hover:bg-destructive-soft disabled:opacity-50"
                   >
                     {busy === r.id ? (
                       "…"
@@ -628,7 +628,7 @@ function CrossTab({
           </TableHeader>
           <TableBody>
             {aVals.map((av, i) => (
-              <tr key={av} className={i % 2 ? "bg-muted/60" : ""}>
+              <tr key={av} className={i % 2 ? "bg-muted/50" : ""}>
                 <th scope="row" className="p-2 text-start text-sm font-medium text-foreground">
                   {av}
                 </th>
@@ -775,7 +775,7 @@ function ReviewBar({
           <Icon name="edit" className="h-4 w-4" />
           {openNotes ? "إخفاء الملاحظات" : "ملاحظات داخلية"}
         </button>
-        {savedAt && <span className="text-xs text-success">حُفظ</span>}
+        {savedAt && <span className="text-xs text-success-strong">حُفظ</span>}
       </div>
 
       {openNotes && (

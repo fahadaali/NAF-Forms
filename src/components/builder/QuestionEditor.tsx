@@ -71,7 +71,7 @@ export default function QuestionEditor({
           <span className="h-px flex-1 border-t border-dashed border-border" />
         </div>
         <ToolBtn label="نسخ" icon="copy" onClick={onDuplicate} />
-        <ToolBtn label="حذف" icon="trash" onClick={onRemove} className="text-destructive" />
+        <ToolBtn label="حذف" icon="trash" onClick={onRemove} className="text-destructive-strong" />
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default function QuestionEditor({
             label={q.required ? "إلزامي (اضغط لجعله اختياري)" : "اجعله إلزاميًا"}
             icon="asterisk"
             onClick={() => onChange({ required: !q.required })}
-            className={q.required ? "text-destructive" : "text-muted-foreground"}
+            className={q.required ? "text-destructive-strong" : "text-muted-foreground"}
           />
         )}
         <ToolBtn
@@ -125,7 +125,7 @@ export default function QuestionEditor({
           label="حذف"
           icon="trash"
           onClick={onRemove}
-          className="text-destructive"
+          className="text-destructive-strong"
         />
         <IconTip label="اسحب لإعادة الترتيب">
           <span
@@ -165,7 +165,7 @@ export default function QuestionEditor({
             onChange={(e) => onChange({ label: e.target.value })}
           />
           {!isLayout && q.required && (
-            <span className="mt-2 text-lg text-destructive">*</span>
+            <span className="mt-2 text-lg text-destructive-strong">*</span>
           )}
         </div>
 
@@ -448,7 +448,7 @@ export default function QuestionEditor({
             {/* إجابة صحيحة للاختبارات */}
             {formType === "EXAM" && def?.gradable && (
               <div className="rounded-xl bg-warning-soft p-3">
-                <label className="label flex items-center gap-2 text-warning">
+                <label className="label flex items-center gap-2 text-warning-strong">
                   <Icon name="check-circle" className="h-4 w-4" />
                   الإجابة الصحيحة (اختبار)
                 </label>
@@ -869,7 +869,7 @@ function LogicEditor({
   const enabled = !!(logic && logic.whenQuestionId);
   return (
     <div className="rounded-xl bg-info-soft p-3">
-      <label className="flex items-center gap-2 text-sm font-semibold text-info">
+      <label className="flex items-center gap-2 text-sm font-semibold text-info-strong">
         <input
           type="checkbox"
           checked={enabled}
@@ -977,7 +977,7 @@ function MediaUploadButton({
         />
       </label>
       {error && (
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-destructive">
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {error}
         </p>
       )}
@@ -989,7 +989,7 @@ function MediaUploadButton({
         />
       )}
       {url && kind === "VIDEO" && (
-        <p className="mt-1.5 inline-flex items-center gap-1 truncate text-xs text-success">
+        <p className="mt-1.5 inline-flex items-center gap-1 truncate text-xs text-success-strong">
           <Icon name="check" className="h-4 w-4" /> فيديو مرفق
         </p>
       )}

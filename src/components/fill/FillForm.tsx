@@ -108,7 +108,7 @@ function PasswordGate({
           autoFocus
         />
         {pwError && (
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-destructive">
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-destructive-strong">
             <Icon name="alert" className="h-4 w-4" /> {pwError}
           </p>
         )}
@@ -529,7 +529,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                   <div className="flex items-center gap-1.5 font-semibold">
                     <Icon
                       name={r.correct ? "check-circle" : "x-circle"}
-                      className={`h-4 w-4 ${r.correct ? "text-success" : "text-destructive"}`}
+                      className={`h-4 w-4 ${r.correct ? "text-success-strong" : "text-destructive-strong"}`}
                     />
                     {r.label}
                   </div>
@@ -656,7 +656,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               {behavior.collectEmail && (
                 <div className="mt-6 text-start">
                   <label className="label">
-                    بريدك الإلكتروني <span className="text-destructive">*</span>
+                    بريدك الإلكتروني <span className="text-destructive-strong">*</span>
                   </label>
                   <Input
                     type="email"
@@ -670,7 +670,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     }}
                   />
                   {emailError && (
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-destructive">
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-destructive-strong">
                       <Icon name="alert" className="h-4 w-4" /> {emailError}
                     </p>
                   )}
@@ -796,7 +796,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             </span>
             {timeLimit && remaining !== null && (
               <span
-                className={`inline-flex items-center gap-1 font-bold ${remaining <= 30 ? "text-destructive" : ""}`}
+                className={`inline-flex items-center gap-1 font-bold ${remaining <= 30 ? "text-destructive-strong" : ""}`}
                 dir="ltr"
               >
                 <Icon name="clock" className="h-4 w-4" />
@@ -991,7 +991,7 @@ function QuestionCard({
       )}
       <h2 className="text-xl font-bold">
         {q.label}
-        {q.required && <span className="ms-1 text-destructive">*</span>}
+        {q.required && <span className="ms-1 text-destructive-strong">*</span>}
       </h2>
       {q.description && <p className="mt-1.5 text-sm text-muted-foreground">{q.description}</p>}
       <div className="mt-5">

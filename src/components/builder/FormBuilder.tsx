@@ -397,7 +397,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
           </IconTip>
 
           <span
-            className={`text-xs ${saveError ? "text-destructive" : "text-muted-foreground"}`}
+            className={`text-xs ${saveError ? "text-destructive-strong" : "text-muted-foreground"}`}
             aria-live="polite"
           >
             {saveError
@@ -626,7 +626,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               {slugMsg && (
                 <p
                   className={`mt-1 flex items-center gap-1.5 text-sm ${
-                    slugMsg.ok ? "text-success" : "text-destructive"
+                    slugMsg.ok ? "text-success-strong" : "text-destructive-strong"
                   }`}
                 >
                   <Icon

@@ -63,7 +63,7 @@ export default function ImageOptionsEditor({
               <button
                 type="button"
                 onClick={() => remove(i)}
-                className="inline-flex items-center gap-1 text-xs text-destructive hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-destructive-strong hover:underline"
                 disabled={options.length <= 1}
               >
                 <Icon name="trash" className="h-4 w-4" /> حذف
