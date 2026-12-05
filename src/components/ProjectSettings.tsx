@@ -117,7 +117,7 @@ export default function ProjectSettings({
           <DialogHeader>
             <DialogTitle>حذف المشروع</DialogTitle>
             <DialogDescription>
-              سيُحذف المشروع وجميع نماذجه وردوده. لا يمكن التراجع عن هذا.
+              سيُحذف المشروع وكل نماذجه وردودها. لا يمكن التراجع عن هذا.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

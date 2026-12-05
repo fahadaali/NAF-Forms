@@ -18,7 +18,7 @@ export default async function TemplatesPage() {
       <section className="flex flex-col gap-6">
         <PageHeader
           title="القوالب"
-          description="ابدأ سريعًا بنموذج مبني مسبقًا، ثم خصّصه كما تشاء."
+          description="ابدأ بنموذج جاهز، ثم خصّصه كما تشاء."
         />
         {templates.length === 0 ? (
           <Card className="p-12 text-center text-muted-foreground">

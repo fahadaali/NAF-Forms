@@ -9,7 +9,7 @@ import { ownerTheme, bgStyle, fgStyle } from "@/lib/form-theme";
 export const dynamic = "force-dynamic";
 
 // شهادة إتمام قابلة للطباعة للناجحين في الاختبار.
-// الوصول عبر معرّف الرد (عشوائي وغير قابل للتخمين) لأن المستفيد غير مسجّل دخول.
+// الوصول عبر معرّف الرد (عشوائي وغير قابل للتخمين) لأن المجيب غير مسجّل دخول.
 export default async function CertificatePage({
   params,
 }: {
@@ -51,7 +51,7 @@ export default async function CertificatePage({
           </h1>
           <p className="mt-6 text-muted-foreground">تشهد منصة ناف بأن</p>
           <p className="mt-2 text-2xl font-bold">
-            {meta.email || "المستفيد"}
+            {meta.email || "حامل الشهادة"}
           </p>
           <p className="mt-4 text-muted-foreground">
             قد أتمّ «<span className="font-semibold">{form.title}</span>»

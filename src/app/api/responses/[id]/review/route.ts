@@ -11,7 +11,7 @@ export async function PATCH(
   const id = (await params).id;
   const response = await getResponseWithAnswers(id);
   if (!response)
-    return NextResponse.json({ error: "الرد غير موجود" }, { status: 404 });
+    return NextResponse.json({ error: "الردّ غير موجود" }, { status: 404 });
   if (!(await authorizeForm(response.formId)))
     return NextResponse.json({ error: "لا تملك صلاحية الوصول" }, { status: 403 });
 
@@ -27,7 +27,7 @@ export async function PATCH(
     const n = Number(body.rating);
     if (!Number.isFinite(n) || n < 0 || n > 5)
       return NextResponse.json(
-        { error: "التقييم يجب أن يكون بين 0 و5" },
+        { error: "التقييم بين 0 و5 فقط" },
         { status: 400 }
       );
     data.rating = Math.round(n);

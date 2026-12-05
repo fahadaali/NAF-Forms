@@ -99,8 +99,8 @@ export const DEFAULT_SETTINGS: FormSettings = {
   cover: {},
   content: { links: [], files: [] },
   afterSubmit: {
-    title: "تم استلام ردك",
-    message: "شكرًا لك على وقتك. تم تسجيل إجابتك.",
+    title: "تم استلام ردّك",
+    message: "شكراً لوقتك. سُجّلت إجاباتك.",
     showScore: false,
   },
   behavior: {

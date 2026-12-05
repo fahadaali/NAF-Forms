@@ -74,7 +74,7 @@ export default async function ProjectPage({
         {project.forms.length === 0 ? (
           <Card className="grid place-items-center p-12 text-center text-muted-foreground">
             <Icon name="edit" className="mb-2 h-10 w-10 text-muted-foreground" />
-            لا توجد نماذج في هذا المشروع بعد.
+            لا نماذج في هذا المشروع بعد. ابدأ بأول نموذج.
           </Card>
         ) : (
           <Card className="divide-y divide-border">

@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const body = await req.json();
   const projectId: string = body.projectId;
   if (!projectId)
-    return NextResponse.json({ error: "projectId مطلوب" }, { status: 400 });
+    return NextResponse.json({ error: "اختر مشروعاً للنموذج" }, { status: 400 });
 
   // لا يُنشأ نموذج إلا داخل مشروع يملكه المستخدم (أو للمسؤول)
   const auth = await authorizeProject(projectId);
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "لا تملك صلاحية الوصول" }, { status: 403 });
   const ownerId = auth.session.uid;
 
-  const title = body.title?.trim() || "نموذج بدون عنوان";
+  const title = body.title?.trim() || "نموذج بلا عنوان";
   const slug = `${slugify(title)}-${nanoid(6)}`;
 
   /* ═══ المصدر يُحرَس كما تُحرَس الوجهة ═══

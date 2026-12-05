@@ -25,7 +25,7 @@ export async function deliverJson(
   let error = "";
 
   if (!isDeliverableUrl(url))
-    return { ok: false, status: 0, attempts: 0, error: "وجهة غير مسموح بها" };
+    return { ok: false, status: 0, attempts: 0, error: "الوجهة غير مسموح بها" };
 
   for (let attempt = 1; attempt <= BACKOFF_MS.length; attempt++) {
     if (BACKOFF_MS[attempt - 1] > 0)
@@ -47,7 +47,7 @@ export async function deliverJson(
       if (res.ok) return { ok: true, status, attempts: attempt, error: "" };
       error = `HTTP ${res.status}`;
     } catch (e: any) {
-      error = e?.name === "AbortError" ? "انتهت المهلة" : e?.message || "خطأ شبكة";
+      error = e?.name === "AbortError" ? "انتهت مهلة الاتصال بالوجهة" : "تعذّر الاتصال بالوجهة";
     }
   }
   return { ok: false, status, attempts: BACKOFF_MS.length, error };

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Plus } from "lucide-react";
 import { FORM_TYPE_LABELS } from "@/lib/field-types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -71,7 +72,8 @@ export default function NewFormButton({
     <>
       {!hideTrigger && (
         <Button onClick={() => setOpen(true)}>
-          + نموذج جديد
+          <Plus className="size-4" aria-hidden="true" />
+          نموذج جديد
         </Button>
       )}
       {/* نافذة السجلّ (Dialog): Esc والنقر خارجها يغلقانها، والتركيز داخلها. */}
@@ -111,7 +113,7 @@ export default function NewFormButton({
                 }`}
                 onClick={() => setTab("template")}
               >
-                من قالب جاهز
+                من قالب
               </button>
             </div>
 
@@ -122,7 +124,7 @@ export default function NewFormButton({
                   className="mb-4"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="مثال: استبيان رضا الموظفين"
+                  placeholder="مثال: استبانة رضا الموظفين"
                   autoFocus
                 />
                 <label className="label">نوع النموذج</label>
@@ -149,7 +151,7 @@ export default function NewFormButton({
                     disabled={busy || !projectId}
                     onClick={createBlank}
                   >
-                    {busy ? "جارٍ…" : "إنشاء وبدء البناء"}
+                    {busy ? "جارٍ…" : "إنشاء"}
                   </Button>
                 </div>
               </div>

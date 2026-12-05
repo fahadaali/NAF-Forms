@@ -58,7 +58,7 @@ export default async function HomePage() {
                     </p>
                   )}
                     <p className="mt-3 text-xs text-muted-foreground">
-                      آخر تحديث: <bdi>{formatDateTime(p.updatedAt)}</bdi>
+                      آخر تعديل: <bdi>{formatDateTime(p.updatedAt)}</bdi>
                     </p>
                   </Card>
                 </Link>

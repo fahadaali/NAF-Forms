@@ -73,7 +73,7 @@ export default function MapPicker({
     )
       return;
     if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-      setGeoError("إحداثيات خارج النطاق الصحيح");
+      setGeoError("الإحداثيات خارج النطاق. خط العرض بين ‎-90 و90، وخط الطول بين ‎-180 و180");
       return;
     }
     setGeoError("");
@@ -83,7 +83,7 @@ export default function MapPicker({
   function useMyLocation() {
     setGeoError("");
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setGeoError("المتصفح لا يدعم تحديد الموقع");
+      setGeoError("المتصفح لا يدعم تحديد الموقع. أدخل الإحداثيات يدوياً");
       return;
     }
     setGeoBusy(true);
@@ -96,8 +96,8 @@ export default function MapPicker({
         setGeoBusy(false);
         setGeoError(
           err.code === err.PERMISSION_DENIED
-            ? "تم رفض إذن تحديد الموقع"
-            : "تعذّر الحصول على موقعك الحالي"
+            ? "رُفض إذن تحديد الموقع. اسمح به من إعدادات المتصفح، أو أدخل الإحداثيات"
+            : "تعذّر تحديد موقعك. أعد المحاولة أو أدخل الإحداثيات"
         );
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -113,12 +113,12 @@ export default function MapPicker({
         className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm font-medium hover:border-primary hover:bg-accent disabled:opacity-60"
       >
         <Icon name="map-pin" className="h-4 w-4" />
-        {geoBusy ? "جارٍ تحديد موقعك…" : "استخدم موقعي الحالي"}
+        {geoBusy ? "جارٍ تحديد موقعك" : "استخدام موقعي الحالي"}
       </button>
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="label">خط العرض (Lat)</label>
+          <label className="label">خط العرض</label>
           <Input size="sm"
             dir="ltr"
             inputMode="decimal"
@@ -130,7 +130,7 @@ export default function MapPicker({
           />
         </div>
         <div>
-          <label className="label">خط الطول (Lng)</label>
+          <label className="label">خط الطول</label>
           <Input size="sm"
             dir="ltr"
             inputMode="decimal"

@@ -446,7 +446,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     });
     setSavingDraft(false);
     if (!res.ok) {
-      setError("تعذّر حفظ المسودّة");
+      setError("تعذّر حفظ المسودة");
       return;
     }
     const d = await res.json();
@@ -500,7 +500,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                   name={result.passed ? "check-circle" : "x-circle"}
                   className="h-4 w-4"
                 />
-                {result.passed ? "ناجح" : "لم تجتز"}
+                {result.passed ? "اجتزت" : "لم تجتز"}
               </span>
             </div>
           )}
@@ -675,7 +675,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     behavior.collectEmail &&
                     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
                   ) {
-                    setEmailError("أدخل بريدًا إلكترونيًا صحيحًا");
+                    setEmailError("أدخل بريداً إلكترونياً صحيحاً");
                     return;
                   }
                   setPhase("question");
@@ -836,12 +836,12 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                 style={fgStyle(accent)}
               >
                 <Icon name="save" className="h-4 w-4" />
-                {savingDraft ? "جارٍ الحفظ…" : "حفظ ومتابعة لاحقًا"}
+                {savingDraft ? "جارٍ الحفظ…" : "حفظ ومتابعة لاحقاً"}
               </button>
               {resumeUrl && (
                 <div className="mt-2">
                   <p className="text-xs text-muted-foreground">
-                    هذا الرابط يتيح متابعة التعبئة لاحقًا (نُسخ تلقائيًا):
+                    بهذا الرابط تتابع التعبئة لاحقاً، وقد نُسخ تلقائياً:
                   </p>
                   <Input size="sm"
                     readOnly

@@ -3,8 +3,8 @@ import "./globals.css";
 import { AppearanceBootScript } from "@/components/AppearanceBootScript";
 
 export const metadata: Metadata = {
-  title: "نظام استبانات ناف",
-  description: "منصة ناف لبناء الاختبارات والتقديم الوظيفي والاستبيانات والاستطلاعات",
+  title: "الاستبانات — ناف",
+  description: "منصة ناف لبناء النماذج: الاستبانات والاختبارات والتقديم الوظيفي",
 
   /* تطبيق الشاشة الرئيسية — الوثيقة في docs/naf-pwa.md.
 

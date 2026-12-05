@@ -67,7 +67,7 @@ export default function QuestionEditor({
           <span className="h-px flex-1 border-t border-dashed border-border" />
           <Badge variant="primary">
             <Icon name="page-break" className="h-4 w-4" />
-            فاصل بطاقة — بداية بطاقة جديدة
+            فاصل صفحة — بداية صفحة جديدة
           </Badge>
           <span className="h-px flex-1 border-t border-dashed border-border" />
         </div>
@@ -103,7 +103,8 @@ export default function QuestionEditor({
       >
         {!isLayout && (
           <ToolBtn
-            label={q.required ? "إلزامي (اضغط لجعله اختياري)" : "اجعله إلزاميًا"}
+            label="إلزامي"
+            pressed={!!q.required}
             icon="asterisk"
             onClick={() => onChange({ required: !q.required })}
             className={q.required ? "text-destructive-strong" : "text-muted-foreground"}
@@ -212,7 +213,7 @@ export default function QuestionEditor({
               onUploaded={(url) => setCfg({ url })}
             />
             <TextField
-              label="تعليق أسفل الوسيط (اختياري)"
+              label="تعليق أسفل الصورة أو الفيديو (اختياري)"
               value={cfg.caption || ""}
               onChange={(v) => setCfg({ caption: v })}
             />
@@ -266,12 +267,12 @@ export default function QuestionEditor({
                 <NumField label="من" value={cfg.min ?? 1} onChange={(v) => setCfg({ min: v })} />
                 <NumField label="إلى" value={cfg.max ?? 5} onChange={(v) => setCfg({ max: v })} />
                 <TextField
-                  label="تسمية الأدنى"
+                  label="تسمية الحدّ الأدنى"
                   value={cfg.minLabel || ""}
                   onChange={(v) => setCfg({ minLabel: v })}
                 />
                 <TextField
-                  label="تسمية الأعلى"
+                  label="تسمية الحدّ الأعلى"
                   value={cfg.maxLabel || ""}
                   onChange={(v) => setCfg({ maxLabel: v })}
                 />
@@ -344,12 +345,12 @@ export default function QuestionEditor({
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <TextField
-                    label="الصيغ المسموحة"
+                    label="الصيغ المقبولة"
                     value={cfg.accept || ""}
                     onChange={(v) => setCfg({ accept: v })}
                   />
                   <NumField
-                    label="الحد الأقصى للملف (MB)"
+                    label="الحدّ الأقصى لحجم الملف (ميغابايت)"
                     value={cfg.maxSizeMB ?? 10}
                     onChange={(v) => setCfg({ maxSizeMB: v })}
                   />
@@ -365,7 +366,7 @@ export default function QuestionEditor({
                 {cfg.multiple && (
                   <div className="w-40">
                     <NumField
-                      label="أقصى عدد ملفات"
+                      label="أقصى عدد للملفات"
                       value={cfg.maxFiles ?? 5}
                       onChange={(v) => setCfg({ maxFiles: v })}
                     />
@@ -423,7 +424,7 @@ export default function QuestionEditor({
                 />
                 <p className="text-xs text-muted-foreground">
                   إضافة <bdi>?{cfg.paramName || "source"}=value</bdi> إلى رابط
-                  النموذج تُسجّل القيمة مع الرد دون إظهارها.
+                  النموذج تُسجّل القيمة مع الردّ دون إظهارها.
                 </p>
               </div>
             )}
@@ -487,7 +488,7 @@ export default function QuestionEditor({
                       value={cfg.correctAnswer || ""}
                       onChange={(e) => setCfg({ correctAnswer: e.target.value })}
                     >
-                      <option value="">— لا شيء —</option>
+                      <option value="">بلا إجابة</option>
                       {opts.map((o: string) => (
                         <option key={o} value={o}>
                           {o}
@@ -606,7 +607,7 @@ function QuotasEditor({
             </div>
           ))}
           <p className="text-xs text-muted-foreground">
-            عند اكتمال العدد يُعطَّل الخيار تلقائيًا ويُرفض على الخادم.
+            إذا اكتمل العدد عُطّل الخيار تلقائياً، ولا يُقبل بعدها.
           </p>
         </div>
       )}
@@ -619,12 +620,15 @@ function ToolBtn({
   label,
   onClick,
   disabled,
+  pressed,
   className = "text-muted-foreground",
 }: {
   icon: string;
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  /** زرٌّ مفتاح: «إلزامي» واحدٌ في الحالتين، وحالته في `aria-pressed`. */
+  pressed?: boolean;
   className?: string;
 }) {
   return (
@@ -632,6 +636,7 @@ function ToolBtn({
       <button
         disabled={disabled}
         aria-label={label}
+        aria-pressed={pressed}
         title={label}
         onClick={(e) => {
           e.stopPropagation();
@@ -942,7 +947,7 @@ function MediaUploadButton({
   async function upload(file: File) {
     setError("");
     if (file.size > maxMB * 1024 * 1024) {
-      setError(`الحد الأقصى ${isolate(formatNumber(maxMB))} ميغابايت`);
+      setError(`حجم الملف يتجاوز الحدّ المسموح: ${isolate(formatNumber(maxMB))} ميغابايت`);
       return;
     }
     setBusy(true);

@@ -20,7 +20,7 @@ export default function ImageOptionsEditor({
     onChange(next);
   };
   const add = () =>
-    onChange([...options, { label: `خيار ${options.length + 1}`, url: "" }]);
+    onChange([...options, { label: `الخيار ${options.length + 1}`, url: "" }]);
   const remove = (i: number) => onChange(options.filter((_, x) => x !== i));
 
   async function upload(i: number, file: File) {

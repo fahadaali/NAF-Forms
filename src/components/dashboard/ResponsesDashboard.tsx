@@ -195,7 +195,7 @@ export default function ResponsesDashboard({
         <StatCard icon="chart" label="إجمالي الردود" value={formatNumber(total)} />
         <StatCard
           icon="clock"
-          label="آخر رد"
+          label="آخر ردّ"
           value={rows[0]?.submittedAt || "—"}
         />
         {formType === "EXAM" ? (
@@ -212,7 +212,7 @@ export default function ResponsesDashboard({
             className={`rounded-sm px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             onClick={() => setTab("summary")}
           >
-            ملخص وتحليلات
+            الملخّص والتحليلات
           </button>
           <button
             className={`rounded-sm px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
@@ -238,7 +238,7 @@ export default function ResponsesDashboard({
       {total === 0 && (
         <Card className="grid place-items-center p-12 text-center text-muted-foreground">
           <Icon name="mail" className="mb-2 h-10 w-10 text-muted-foreground" />
-          لم يصل أي رد بعد. ابدأ بمشاركة رابط النموذج.
+          لم يصل أي ردّ بعد. ابدأ بمشاركة رابط النموذج.
         </Card>
       )}
 
@@ -322,7 +322,7 @@ export default function ResponsesDashboard({
             <Card key={r.id} className="p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
                 <span className="flex items-center gap-2 font-bold">
-                  رد <bdi>#{rows.length - rows.indexOf(r)}</bdi>
+                  ردّ <bdi>#{rows.length - rows.indexOf(r)}</bdi>
                   <ReviewStatusBadge status={reviewOf(r.id).status} />
                   {/* التقييم «قيمة» في صفّ: الرقم معزولاً تليه نجمة واحدة ممتلئة
                       (naf-icons «نمط عرض التقييم»). */}
@@ -490,7 +490,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
               </div>
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">لا توجد إجابات</p>
+            <p className="text-sm text-muted-foreground">لم يُجب أحد عن هذا السؤال بعد.</p>
           )}
         </div>
       )}
@@ -804,7 +804,7 @@ function ReviewBar({
         <textarea
           className={cn(inputVariants(), "h-auto py-2 mt-2 text-sm")}
           rows={3}
-          placeholder="ملاحظات داخلية (لا تظهر للمستفيد)"
+          placeholder="ملاحظات داخلية (لا تظهر للمجيب)"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           onBlur={() => {
@@ -827,7 +827,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
         <h3 className="mb-1 flex items-center gap-2 font-bold text-foreground">
           <Icon name="gauge" className="h-5 w-5 text-primary" /> تحليلات الإكمال
         </h3>
-        لم تُسجَّل محاولات تعبئة بعد. تُحتسب من لحظة ضغط «البدء» في النماذج
+        لم تُسجَّل أي محاولة تعبئة بعد. تُحتسب من لحظة الضغط على «البدء» في النماذج
         المنشورة.
       </Card>
     );
@@ -862,7 +862,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
       {funnel.dropOff.length > 0 && (
         <div className="mt-5">
           <p className="mb-2 text-sm font-semibold text-foreground">
-            نقاط التسرّب — آخر سؤال وُصل إليه دون إكمال
+            نقاط التوقّف: آخر سؤال بلغه من لم يُكمل
           </p>
           <div className="space-y-1.5">
             {funnel.dropOff.map((d, i) => (

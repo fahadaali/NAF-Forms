@@ -18,15 +18,15 @@ export default function AddQuestionPalette({
   return (
     <aside className="sticky top-4 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-lg border border-border bg-card p-4">
       <h3 className="mb-1 font-bold">العناصر</h3>
-      <p className="mb-3 text-xs text-muted-foreground">اضغط عنصرًا لإضافته إلى النموذج.</p>
+      <p className="mb-3 text-xs text-muted-foreground">اضغط عنصراً لإضافته إلى النموذج.</p>
       <div className="relative mb-3">
         <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground">
           <Icon name="search" className="h-4 w-4" />
         </span>
         <Input size="sm"
           className="ps-9"
-          aria-label="بحث عن عنصر"
-          placeholder="بحث عن عنصر…"
+          aria-label="البحث في العناصر"
+          placeholder="البحث في العناصر"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

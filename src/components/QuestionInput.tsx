@@ -43,7 +43,7 @@ export default function QuestionInput({
     remaining && remaining[option] !== undefined
       ? remaining[option] <= 0
         ? " (اكتمل العدد)"
-        : ` (متبقٍ ${isolate(remaining[option])})`
+        : ` (المتبقي: ${isolate(formatNumber(remaining[option]))})`
       : "";
 
   switch (question.type) {
@@ -66,7 +66,7 @@ export default function QuestionInput({
           dir="ltr"
           inputMode="decimal"
           className="text-start"
-          placeholder={cfg.placeholder || "أدخل رقمًا"}
+          placeholder={cfg.placeholder || "أدخل رقماً"}
           value={value ?? ""}
           onChange={(e) => onChange(e.target.value)}
         />
@@ -573,7 +573,7 @@ function SignaturePad({
         style={{ touchAction: "none" }}
       />
       <div className="mt-2 flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">وقّع بالماوس أو الإصبع داخل الإطار</span>
+        <span className="text-xs text-muted-foreground">وقّع بالفأرة أو بالإصبع داخل الإطار</span>
         <button type="button" onClick={clear} className="text-sm text-destructive-strong hover:underline">
           مسح
         </button>
@@ -617,7 +617,7 @@ function FileField({
     setError("");
     const maxMB = Number(cfg.maxSizeMB ?? 10);
     if (multiple && files.length + list.length > maxFiles) {
-      setError(`الحد الأقصى ${formatCount(maxFiles, COUNT_FORMS.file)}`);
+      setError(`الحدّ الأقصى ${formatCount(maxFiles, COUNT_FORMS.file)}`);
       return;
     }
     setBusy(true);
@@ -625,7 +625,7 @@ function FileField({
       const uploaded: { name: string; url: string; size: number }[] = [];
       for (const file of list) {
         if (file.size > maxMB * 1024 * 1024) {
-          setError(`«${isolate(file.name)}» يتجاوز ${isolate(formatNumber(maxMB))} ميغابايت`);
+          setError(`«${isolate(file.name)}» يتجاوز الحدّ المسموح: ${isolate(formatNumber(maxMB))} ميغابايت`);
           continue;
         }
         const fd = new FormData();
@@ -669,10 +669,10 @@ function FileField({
             : "اضغط لرفع ملف"}
         </span>
         <span className="text-xs text-muted-foreground">
-          <bdi>{cfg.accept}</bdi> — الحد الأقصى <bdi>{formatNumber(cfg.maxSizeMB ?? 10)}</bdi> ميغابايت
+          <bdi>{cfg.accept}</bdi> — الحدّ الأقصى <bdi>{formatNumber(cfg.maxSizeMB ?? 10)}</bdi> ميغابايت
           {multiple && (
             <>
-              {" · "}الحد الأقصى {formatCount(maxFiles, COUNT_FORMS.file)}
+              {" · "}الحدّ الأقصى {formatCount(maxFiles, COUNT_FORMS.file)}
             </>
           )}
         </span>

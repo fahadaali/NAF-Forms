@@ -35,7 +35,7 @@ export async function POST(
     targets.push({ kind: "sheets", url: settings.integrations.sheetsUrl });
   if (!targets.length)
     return NextResponse.json(
-      { error: "لا توجد وجهة مضبوطة (Webhook أو Google Sheets)" },
+      { error: "لا وجهة مضبوطة. أضف رابط Webhook أو Google Sheets في «التكاملات الخارجية»" },
       { status: 400 }
     );
 
@@ -72,7 +72,7 @@ export async function POST(
       formSlug: auth.form.slug,
       formTitle: auth.form.title,
       test: true,
-      message: "حمولة اختبار من منصة ناف",
+      message: "ردّ تجريبي من الاستبانات",
     };
   }
 
