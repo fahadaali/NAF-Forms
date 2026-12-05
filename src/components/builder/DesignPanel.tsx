@@ -9,7 +9,8 @@ import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
 import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
-import { ownerTheme } from "@/lib/form-theme";
+import { CircleAlert } from "lucide-react";
+import { ownerTheme, themeContrastErrors, type OwnerTheme } from "@/lib/form-theme";
 import { apiFetch } from "@/lib/api-client";
 
 // ترويسة قسم بأيقونة منحنية
@@ -36,6 +37,9 @@ export default function DesignPanel({
   const patch = (part: Partial<FormSettings>) => onChange({ ...settings, ...part });
   const theme = settings.theme || {};
   const owner = ownerTheme(theme);
+  // الخطأ نفسه الذي يردّ به الخادم، تحت الحقل الذي يُصلحه.
+  const contrast = themeContrastErrors(theme);
+  const errorOf = (field: keyof OwnerTheme) => contrast.find((e) => e.field === field)?.message;
   const cover = settings.cover || {};
   const content = settings.content || {};
   const after = settings.afterSubmit || {};
@@ -59,10 +63,10 @@ export default function DesignPanel({
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {/* الحقل الفارغ يعني «لم يُختر»: تأخذ الصفحة العامة الرموز. والمنتقي
               يعرض حينها مرآة الرمز الفاتح لأن ‎<input type="color">‎ لا يقبل إلا hex. */}
-          <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
-          <Color label="الخلفية" value={owner.background} fallback={NAF_BACKGROUND} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
-          <Color label="لون النص" value={owner.text} fallback={NAF_FOREGROUND} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
-          <Color label="خلفية البطاقة" value={owner.cardBg} fallback={NAF_CARD} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
+          <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} error={errorOf("primary")} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
+          <Color label="الخلفية" value={owner.background} fallback={NAF_BACKGROUND} error={errorOf("background")} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
+          <Color label="لون النص" value={owner.text} fallback={NAF_FOREGROUND} error={errorOf("text")} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
+          <Color label="خلفية البطاقة" value={owner.cardBg} fallback={NAF_CARD} error={errorOf("cardBg")} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
         </div>
       </Card>
 
@@ -750,11 +754,13 @@ function Color({
   label,
   value,
   fallback,
+  error,
   onChange,
 }: {
   label: string;
   value?: string;
   fallback: string;
+  error?: string;
   onChange: (v: string) => void;
 }) {
   return (
@@ -769,6 +775,12 @@ function Color({
         />
         <Input size="sm" dir="ltr" value={value || ""} onChange={(e) => onChange(e.target.value)} />
       </div>
+      {error && (
+        <p className="mt-1 flex items-start gap-1.5 text-xs text-destructive-strong">
+          <CircleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          {error}
+        </p>
+      )}
     </div>
   );
 }

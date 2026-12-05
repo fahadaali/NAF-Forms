@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { themeContrastErrors } from "@/lib/form-theme";
 import {
   updateForm,
   getQuestionIds,
@@ -57,8 +58,13 @@ export async function PATCH(
       return NextResponse.json({ error: "حالة غير معروفة" }, { status: 400 });
     data.status = body.status;
   }
-  if (body.settings !== undefined)
+  if (body.settings !== undefined) {
+    // ألوان صاحب النموذج تُحفظ بشرط التباين (CLAUDE.md §1، الاستثناء الخامس).
+    const [contrast] = themeContrastErrors(body.settings?.theme);
+    if (contrast)
+      return NextResponse.json({ error: contrast.message, field: contrast.field }, { status: 400 });
     data.settings = JSON.stringify(body.settings);
+  }
 
   await updateForm(formId, data);
 

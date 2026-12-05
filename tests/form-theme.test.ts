@@ -20,3 +20,26 @@ test("اختيار صاحب النموذج يبقى، وما ليس hex يُسق
   assert.deepEqual(ownerTheme({ primary: "#1c59f5", background: "red", text: "" }), { primary: "#1c59f5" });
   assert.deepEqual(bgStyle("#1c59f5"), { background: "#1c59f5" });
 });
+
+import { themeContrastErrors } from "../src/lib/form-theme";
+
+test("ثيمٌ لم يُختر منه شيء لا خطأ فيه", () => {
+  assert.deepEqual(themeContrastErrors({}), []);
+  assert.deepEqual(themeContrastErrors({ primary: "#937133", cardBg: "#ffffff" }), []);
+});
+
+test("نصٌّ فاتح على خلفية فاتحة يُرفض باسمَي الحقلين", () => {
+  const errors = themeContrastErrors({ text: "#dddddd" });
+  assert.equal(errors.length, 2);
+  assert.equal(errors[0].field, "text");
+  assert.equal(
+    errors[0].message,
+    "تباين لون النص مع الخلفية أقلّ من الحدّ المقبول. اختر لوناً أفتح أو أغمق.",
+  );
+  assert.match(errors[1].message, /مع خلفية البطاقة/);
+});
+
+test("لونٌ أساسيّ فاتح على البطاقة يُرفض، والداكن يُقبل", () => {
+  assert.equal(themeContrastErrors({ primary: "#ffe082" })[0].field, "primary");
+  assert.deepEqual(themeContrastErrors({ primary: "#1c59f5" }), []);
+});
