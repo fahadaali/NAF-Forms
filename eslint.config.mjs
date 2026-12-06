@@ -27,6 +27,16 @@ const config = [
     ],
   },
   {
+    /* نسخة app-shell من السجلّ (v2.27.0) تعيد ضبط حالة الصورة في effect عند
+       تغيّر المصدر (السطر 738)، وقاعدة set-state-in-effect تردّها خطأً فيتوقّف
+       النشر. النسخ من السجلّ لا تُعدَّل هنا؛ التنبيه مرفوع إليه، ويُزال هذا
+       الاستثناء حين يصل إصلاحه. */
+    files: ["src/naf/ui/app-shell.tsx"],
+    rules: {
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
+  {
     rules: {
       // الطبقة فوق D1 تتعامل مع صفوف بلا أنواع مولّدة، و`any` فيها مقصود
       "@typescript-eslint/no-explicit-any": "off",
