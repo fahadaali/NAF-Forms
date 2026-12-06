@@ -22,11 +22,11 @@ import {
   Bell,
   ChevronDown,
   CircleCheck,
-  CircleX,
-  Users,
   ArrowRight,
   ArrowLeft,
-  LogOut,
+  ArrowUp,
+  ArrowDown,
+  Medal,
   // §٢ متوسطة الثقة — المعنى واضح والمقابل اجتهاد بين خيارين
   Mail,
   Lock,
@@ -37,31 +37,33 @@ import {
   GripVertical,
   ChartColumn,
   Gauge,
-  Folder,
   Link as LinkIcon,
-  Film,
   Image as ImageIcon,
   Signature,
-  ClipboardCheck,
-  Award,
   MapPin,
+  // أنواع الأسئلة — جدول «الاستبانات — خاصة بناف» في naf-icons.md
+  TextCursorInput,
+  CalendarDays,
+  Clock4,
+  SquareChevronDown,
+  RulerDimensionLine,
+  Grid2x2,
+  Upload,
+  MoveHorizontal,
+  ArrowDownUp,
+  GalleryThumbnails,
+  CircleCheckBig,
+  Heading2,
+  Video,
   // §٣ منخفضة الثقة — لا مقابل في naf-icons.md، مطبَّقة مؤقتًا وتحتاج تسجيلًا
-  Type,
   Pilcrow,
   Phone,
   Hash,
   CircleDot,
   SquareCheck,
-  Ruler,
-  SlidersHorizontal,
-  Grid3x3,
   Table,
-  ListOrdered,
-  ListChecks,
-  Heading,
   SeparatorHorizontal,
   MapPinHouse,
-  Target,
   TrendingUp,
   ClipboardList,
   Plug,
@@ -70,11 +72,8 @@ import {
   Share2,
   Undo2,
   Redo2,
-  ChevronUp,
   Check,
   TriangleAlert,
-  Sun,
-  Moon,
   GitBranch,
   Square,
   type LucideIcon,
@@ -112,12 +111,9 @@ const ICONS: Record<string, LucideIcon> = {
   "arrow-right": ArrowRight, // رجوع
   "arrow-left": ArrowLeft, // التالي
   "chevron-down": ChevronDown,
-  "chevron-up": ChevronUp,
-  logout: LogOut,
 
   // ===== حالات =====
   "check-circle": CircleCheck,
-  "x-circle": CircleX,
   clock: Clock,
   lock: Lock,
   alert: TriangleAlert, // «تحذير» مسجَّلة في naf-icons.md
@@ -125,7 +121,6 @@ const ICONS: Record<string, LucideIcon> = {
   // ===== كيانات وأدوات =====
   gear: Settings,
   bell: Bell,
-  users: Users, // قائمة مستخدمين، لا مستخدم واحد بإعدادات
   mail: Mail,
   eye: Eye,
   "eye-off": EyeOff,
@@ -135,44 +130,50 @@ const ICONS: Record<string, LucideIcon> = {
   grip: GripVertical,
   chart: ChartColumn,
   gauge: Gauge, // نسبة/معدّل — تحليلات الإكمال
-  folder: Folder,
   link: LinkIcon,
-  film: Film,
   image: ImageIcon,
   pen: Signature, // خطّ يد لا قلم متجهات: الحقل توقيع مكتوب
   // ليست BadgeCheck: شكلها دائرة بعلامة صح، فتلتبس بـ CircleCheck («نشر»)
   // في شاشة البنّاء نفسها. لوح بعلامة صح = إقرار على مستند، شكل مميّز.
-  consent: ClipboardCheck,
-  certificate: Award, // شهادة إتمام — وسام لا علامة صح
+  certificate: Medal, // شهادة إتمام — naf-icons «المحرّر والمشاركة والنتائج»
   "map-pin": MapPin,
   paperclip: Paperclip,
   calendar: Calendar,
-  target: Target,
   "trend-up": TrendingUp,
   "clipboard-list": ClipboardList, // تبويب الأسئلة — نموذج لا طبقات
   plug: Plug, // التكاملات الخارجية
   palette: Palette,
   share: Share2, // النشر والمشاركة
   branch: GitBranch,
-  sun: Sun,
-  moon: Moon,
 
   // ===== أنواع حقول النماذج (§٣ — تحتاج تسجيلًا) =====
-  type: Type,
   paragraph: Pilcrow,
   phone: Phone,
   hash: Hash,
   radio: CircleDot,
   checkbox: SquareCheck,
-  scale: Ruler, // ليست Scale: المسجَّلة تعني «جلسة قضائية» — تعارض معنى
-  slider: SlidersHorizontal,
-  grid: Grid3x3, // حقل الشبكة: مصفوفة اختيارات
   table: Table, // جدول بيانات — الجدول التقاطعي
-  list: ListOrdered, // حقل الترتيب
-  "list-checks": ListChecks, // عدد أسئلة النموذج
-  heading: Heading,
   "page-break": SeparatorHorizontal, // فاصل بطاقة: خطّ فاصل لا صفوف
   home: MapPinHouse, // ليست House: المسجَّلة تعني «الرئيسية» — معنى مختلف
+  /* أنواع الأسئلة بمفاتيح خاصة بها (q-…): بعض أيقوناتها تشترك في الاسم مع معانٍ
+     أخرى في الواجهة (الساعة لوقت الإرسال، والمشبك للمرفق)، فلا تُبدَّل تلك. */
+  "q-short-text": TextCursorInput,
+  "q-date": CalendarDays,
+  "q-time": Clock4,
+  "q-dropdown": SquareChevronDown,
+  "q-scale": RulerDimensionLine,
+  "q-grid": Grid2x2,
+  "q-file": Upload,
+  "q-slider": MoveHorizontal,
+  "q-ranking": ArrowDownUp,
+  "q-image-choice": GalleryThumbnails,
+  "q-consent": CircleCheckBig,
+  "q-section": Heading2,
+  "q-image": ImageIcon,
+  "q-video": Video,
+  // نقل سؤال أو خيار — «نقل لأعلى» و«نقل لأسفل» في naf-icons، لا Chevron.
+  "arrow-up": ArrowUp,
+  "arrow-down": ArrowDown,
 };
 
 /**
@@ -215,33 +216,34 @@ export function Icon({
   return <Cmp className={`${className}${mirror}`} aria-hidden />;
 }
 
-// خريطة نوع الحقل → اسم الأيقونة
+// خريطة نوع الحقل → اسم الأيقونة. كل نوعٍ بأيقونته المسجّلة في naf-icons.md
+// «الاستبانات — خاصة بناف»؛ ونوعٌ يُضاف يُسجَّل هناك أولاً.
 const FIELD_ICON: Record<string, string> = {
-  SHORT_TEXT: "type",
+  SHORT_TEXT: "q-short-text",
   PARAGRAPH: "paragraph",
   PHONE: "phone",
   EMAIL: "mail",
   NUMBER: "hash",
-  DATE: "calendar",
-  TIME: "clock",
+  DATE: "q-date",
+  TIME: "q-time",
   MULTIPLE_CHOICE: "radio",
   CHECKBOXES: "checkbox",
-  DROPDOWN: "chevron-down",
-  LINEAR_SCALE: "scale",
-  GRID: "grid",
+  DROPDOWN: "q-dropdown",
+  LINEAR_SCALE: "q-scale",
+  GRID: "q-grid",
   RATING: "star",
   LOCATION: "map-pin",
   ADDRESS: "home",
-  FILE: "paperclip",
-  SLIDER: "slider",
-  RANKING: "list",
-  IMAGE_CHOICE: "image",
+  FILE: "q-file",
+  SLIDER: "q-slider",
+  RANKING: "q-ranking",
+  IMAGE_CHOICE: "q-image-choice",
   SIGNATURE: "pen",
-  CONSENT: "consent",
+  CONSENT: "q-consent",
   HIDDEN: "eye-off",
-  SECTION: "heading",
-  IMAGE: "image",
-  VIDEO: "film",
+  SECTION: "q-section",
+  IMAGE: "q-image",
+  VIDEO: "q-video",
   PAGE_BREAK: "page-break",
 };
 

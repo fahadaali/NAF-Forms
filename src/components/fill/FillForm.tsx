@@ -959,7 +959,7 @@ function QuestionCard({
           <video src={fileUrl} controls className="w-full rounded-md" />
         ) : (
           <div className="grid h-48 place-items-center rounded-md bg-muted text-muted-foreground">
-            <Icon name="film" className="h-10 w-10" />
+            <Icon name="q-video" className="h-10 w-10" />
           </div>
         )}
         {q.config?.caption && (
