@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { parseAppearance, type AppearancePrefs } from "@/lib/appearance";
 import type { RailPlatform } from "@/naf/ui/app-shell";
 
 import { ssoConfig } from "@/lib/sso";
@@ -53,10 +54,8 @@ export async function fetchRailPlatforms(sub: string): Promise<RailPlatform[]> {
   }
 }
 
-/** سجلّ المظهر من الحساب كما أرسله المركز، أو null إن تعذّر — فيبقى ما في
-    الصفحة. يُحلَّل في المتصفح بـ`parseAppearance`: وحدتها `"use client"`، ولا
-    تُنادى من الخادم. */
-export async function fetchAppearance(sub: string): Promise<unknown | null> {
+/** سجلّ المظهر من الحساب، أو null إن تعذّر — فيبقى ما في الصفحة. */
+export async function fetchAppearance(sub: string): Promise<AppearancePrefs | null> {
   const c = await client();
   if (!c || !sub) return null;
   try {
@@ -65,7 +64,7 @@ export async function fetchAppearance(sub: string): Promise<unknown | null> {
       cache: "no-store",
     });
     if (!res.ok) return null;
-    return await res.json();
+    return parseAppearance(await res.json());
   } catch {
     return null;
   }

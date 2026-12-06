@@ -32,7 +32,7 @@ export default async function FillPage({
       <div className="naf-light grid min-h-screen place-items-center bg-muted px-4 text-center text-foreground">
         <div>
           <div className="mb-3 flex justify-center text-muted-foreground">
-            <Icon name="lock" className="h-14 w-14" />
+            <Icon name="status-closed" className="h-14 w-14" />
           </div>
           <h1 className="text-xl font-bold">
             {full ? "اكتمل العدد الأقصى للردود" : timeUp ? "انتهى وقت استقبال الردود" : "هذا النموذج مغلق"}

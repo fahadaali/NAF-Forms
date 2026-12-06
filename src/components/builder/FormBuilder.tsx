@@ -462,7 +462,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
       >
         <TabsList aria-label={title}>
           <TabsTrigger value="build">
-            <Icon name="clipboard-list" className="h-4 w-4" /> الأسئلة
+            <Icon name="questions-tab" className="h-4 w-4" /> الأسئلة
           </TabsTrigger>
           <TabsTrigger value="design">
             <Icon name="palette" className="h-4 w-4" /> التخصيص
@@ -572,19 +572,19 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                   variant={status === "PUBLISHED" ? "default" : "outline"}
                   onClick={() => save("PUBLISHED")}
                 >
-                  <Icon name="check-circle" className="h-4 w-4" /> نشر
+                  <Icon name="status-published" className="h-4 w-4" /> نشر
                 </Button>
                 <Button
                   variant={status === "DRAFT" ? "default" : "outline"}
                   onClick={() => save("DRAFT")}
                 >
-                  <Icon name="edit" className="h-4 w-4" /> مسودة
+                  <Icon name="status-draft" className="h-4 w-4" /> مسودة
                 </Button>
                 <Button
                   variant={status === "CLOSED" ? "destructive" : "outline"}
                   onClick={() => save("CLOSED")}
                 >
-                  <Icon name="lock" className="h-4 w-4" /> إغلاق
+                  <Icon name="status-closed" className="h-4 w-4" /> إغلاق
                 </Button>
               </div>
             </Card>

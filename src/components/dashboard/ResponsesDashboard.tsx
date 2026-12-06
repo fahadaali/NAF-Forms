@@ -341,9 +341,8 @@ export default function ResponsesDashboard({
                       <Icon name="mail" className="h-4 w-4" /> <bdi>{r.email}</bdi>
                     </Badge>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <Icon name="clock" className="h-4 w-4" /> {r.submittedAt}
-                  </span>
+                  {/* وقت وصول الردّ بلا أيقونة — naf-icons «المحرّر والمشاركة والنتائج». */}
+                  <bdi className="text-xs text-muted-foreground">{r.submittedAt}</bdi>
                   <a
                     href={`/forms/${formId}/responses/${r.id}/print`}
                     target="_blank"
@@ -692,7 +691,7 @@ function CrossHead({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <h3 className="flex items-center gap-2 font-bold">
-        <Icon name="table" className="h-5 w-5 text-primary" /> جدول تقاطعي
+        <Icon name="crosstab" className="h-5 w-5 text-primary" /> جدول تقاطعي
       </h3>
       <div className="ms-auto flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor="crosstab-a">
@@ -813,7 +812,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
     return (
       <Card className="p-5 text-sm text-muted-foreground">
         <h3 className="mb-1 flex items-center gap-2 font-bold text-foreground">
-          <Icon name="gauge" className="h-5 w-5 text-primary" /> تحليلات الإكمال
+          <Icon name="completion" className="h-5 w-5 text-primary" /> تحليلات الإكمال
         </h3>
         لم تُسجَّل أي محاولة تعبئة بعد. تُحتسب من لحظة الضغط على «البدء» في النماذج
         المنشورة.
@@ -826,7 +825,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
   return (
     <Card className="p-5">
       <h3 className="mb-4 flex items-center gap-2 font-bold">
-        <Icon name="gauge" className="h-5 w-5 text-primary" /> تحليلات الإكمال
+        <Icon name="completion" className="h-5 w-5 text-primary" /> تحليلات الإكمال
       </h3>
       <div className="grid gap-4 sm:grid-cols-4">
         <Metric label="بدأوا التعبئة" value={formatNumber(funnel.started)} />

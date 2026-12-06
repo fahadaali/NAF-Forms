@@ -1,7 +1,8 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.22.1 — العنصر «naf-section-panel».
+"use client"
+
+/* من سجلّ ناف: fahadaali/naf-ui#v2.27.0 — العنصر «naf-section-panel».
    منقول كما هو عدا مسارات الاستيراد. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات. */
-"use client"
 
 import * as React from "react"
 import { Search, type LucideIcon } from "lucide-react"

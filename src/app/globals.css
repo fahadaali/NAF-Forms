@@ -5,6 +5,7 @@
 
 /* هيكل ناف — الشريط والترويسة وقائمة الحساب والدرج. عنصر naf-app-shell */
 @import "./naf-app-shell.css";
+@import "./naf-platform-switch.css";
 @import "./naf-safe-area.css";
 
 /* الاستكشاف التلقائي في Tailwind 4 يمسح كل ملفات المستودع، ومنها تقارير

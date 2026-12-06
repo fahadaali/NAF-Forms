@@ -41,8 +41,8 @@ import {
   parseAppearance,
   readCachedAppearance,
   type AppearancePrefs,
-} from "@/naf/ui/appearance-settings";
-import type { ThemeChoice } from "@/naf/ui/theme-toggle";
+} from "@/lib/appearance";
+import type { ThemeChoice } from "@/lib/appearance";
 import { NafLogo } from "@/components/ui/naf-logo";
 import NewFormButton from "@/components/NewFormButton";
 import { formatDayHeading, formatTime } from "@/lib/naf-format";
@@ -146,7 +146,7 @@ function Body(props: ShellChromeProps) {
     email,
     center,
     platforms,
-    appearanceClaim,
+    appearance,
     recentForms,
     projects,
     templates,
@@ -155,7 +155,6 @@ function Body(props: ShellChromeProps) {
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [newOpen, setNewOpen] = useState(false);
-  const [appearance] = useState(() => (appearanceClaim ? parseAppearance(appearanceClaim) : null));
   const { theme, changeTheme } = useAccountAppearance(appearance);
 
   // تنقّلٌ كامل بالمتصفح لا router.push: بعد الخروج يحوّل الوسيط إلى أصل
@@ -322,8 +321,7 @@ interface ShellChromeProps {
   /** شبكة المنصات في المركز. فارغةٌ تعني ألّا تُعرض «كل المنصات». */
   center?: string | null;
   platforms: RailPlatform[];
-  /** ادّعاء `appearance` من الرمز كما هو — يُحلَّل هنا لا في الخادم. */
-  appearanceClaim: unknown;
+  appearance: AppearancePrefs | null;
   recentForms: RecentForm[];
   projects: { id: string; name: string }[];
   templates: Template[];
