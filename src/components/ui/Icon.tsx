@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import {
   // §١ عالية الثقة — معناها مسجَّل نصًّا في naf-icons.md
   Search,
+  SearchX,
   Pencil,
   Trash2,
   Save,
@@ -97,6 +98,7 @@ import {
 const ICONS: Record<string, LucideIcon> = {
   // ===== إجراءات =====
   search: Search,
+  "search-x": SearchX, // الصفحة غير موجودة (404) — naf-icons «الصفحة غير موجودة»
   edit: Pencil,
   trash: Trash2,
   save: Save,

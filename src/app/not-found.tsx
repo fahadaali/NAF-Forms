@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="grid min-h-screen place-items-center bg-muted px-4 text-center">
       <div>
         <div className="mb-4 flex justify-center text-muted-foreground">
-          <Icon name="search" className="h-16 w-16" />
+          <Icon name="search-x" className="h-16 w-16" />
         </div>
         <h1 className="text-2xl font-bold">الصفحة غير موجودة</h1>
         <p className="mt-2 text-muted-foreground">
