@@ -22,6 +22,8 @@ export default async function FillPage({
   const s = parseSettings(form.settings);
   const closeAt = s.limits?.closeAt;
   const maxResponses = s.limits?.maxResponses;
+  // مكوّن خادم يُرسم مع كل طلب، فـ«الآن» هنا وقت الطلب وهو المقصود.
+  // eslint-disable-next-line react-hooks/purity
   const timeUp = !!closeAt && new Date(closeAt).getTime() < Date.now();
   const full = !!maxResponses && maxResponses > 0 && form._count.responses >= maxResponses;
 

@@ -32,15 +32,6 @@ const config = [
       "@typescript-eslint/no-explicit-any": "off",
       "react-hooks/exhaustive-deps": "warn",
 
-      /* قواعد React Compiler الجديدة في eslint-config-next 16
-         (eslint-plugin-react-hooks 7). وجدت 14 موضعاً كانت تمرّ في الإصدار 15:
-         setState داخل effect، وقراءة ref أثناء الرسم، وDate.now وMath.random
-         داخل الرسم. هذه أنماط قائمة لا أخطاء جاءت بها الترقية، فهي تحذيرات
-         هنا حتى تُعالج في دفعة مستقلة، ولا تعطّل النشر. */
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/immutability": "warn",
 
       /* `<img>` مقصود في هذه المنصة.
          الصور هنا مصدرها ثلاثة: مرفقات R2 يرفعها معبّئ النموذج، وروابط

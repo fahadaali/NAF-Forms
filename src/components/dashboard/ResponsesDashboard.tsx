@@ -502,22 +502,21 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
   if (total === 0) return null;
   const R = 42;
   const C = 2 * Math.PI * R;
-  let offset = 0;
-  const segments = data
-    .filter((d) => d.count > 0)
-    .map((d, i) => {
-      const frac = d.count / total;
-      const seg = {
-        color: PIE_COLORS[i % PIE_COLORS.length],
-        dash: frac * C,
-        gap: C - frac * C,
-        offset: -offset * C,
-        label: d.label,
-        pct: frac * 100,
-      };
-      offset += frac;
-      return seg;
-    });
+  // بداية كل قطعة مجموعُ نسب ما قبلها — تُحسب بلا متغيّرٍ يُعدَّل داخل map.
+  const shown = data.filter((d) => d.count > 0);
+  const fracs = shown.map((d) => d.count / total);
+  const segments = shown.map((d, i) => {
+    const frac = fracs[i];
+    const before = fracs.slice(0, i).reduce((a, b) => a + b, 0);
+    return {
+      color: PIE_COLORS[i % PIE_COLORS.length],
+      dash: frac * C,
+      gap: C - frac * C,
+      offset: -before * C,
+      label: d.label,
+      pct: frac * 100,
+    };
+  });
   return (
     <div className="flex items-center gap-3">
       <svg viewBox="0 0 100 100" className="h-28 w-28 -rotate-90">
