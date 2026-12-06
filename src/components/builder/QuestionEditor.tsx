@@ -5,7 +5,7 @@ import type { QuestionDTO } from "@/lib/types";
 import OptionsEditor from "./OptionsEditor";
 import ImageOptionsEditor from "./ImageOptionsEditor";
 import { Icon, IconTip, fieldIcon } from "@/components/ui/Icon";
-import { bidi } from "@/lib/utils";
+import { isolate, formatNumber } from "@/lib/naf-format";
 import { Input, inputVariants } from "@/components/ui/input";
 
 export default function QuestionEditor({
@@ -941,7 +941,7 @@ function MediaUploadButton({
   async function upload(file: File) {
     setError("");
     if (file.size > maxMB * 1024 * 1024) {
-      setError(`الحد الأقصى ${bidi(maxMB)} ميجابايت`);
+      setError(`الحد الأقصى ${isolate(formatNumber(maxMB))} ميغابايت`);
       return;
     }
     setBusy(true);

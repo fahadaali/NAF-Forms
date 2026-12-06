@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { ProjectColorPicker } from "@/components/ProjectColorPicker";
+import { toProjectColor, type ProjectColor } from "@/lib/project-color";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
@@ -17,7 +19,7 @@ export default function ProjectSettings({
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(project.name);
   const [desc, setDesc] = useState(project.description);
-  const [color, setColor] = useState(project.color);
+  const [color, setColor] = useState<ProjectColor>(toProjectColor(project.color));
   const [busy, setBusy] = useState(false);
 
   async function save() {
@@ -74,13 +76,8 @@ export default function ProjectSettings({
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
             />
-            <label className="label">اللون</label>
-            <input
-              type="color"
-              className="mb-5 h-10 w-20 cursor-pointer rounded-sm"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-            />
+            <p id="project-color-label" className="label">لون المشروع</p>
+            <ProjectColorPicker value={color} onChange={setColor} className="mb-5" />
             <div className="flex items-center justify-between">
               <Button variant="destructive"
                 className="gap-1.5"
