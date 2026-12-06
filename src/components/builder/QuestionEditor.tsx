@@ -1,4 +1,5 @@
 "use client";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { fieldType } from "@/lib/field-types";
@@ -251,8 +252,7 @@ export default function QuestionEditor({
                 />
                 {q.type !== "DROPDOWN" && (
                   <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={!!cfg.allowOther}
                       onChange={(e) => setCfg({ allowOther: e.target.checked })}
                     />
@@ -323,8 +323,7 @@ export default function QuestionEditor({
                   onChange={(cols) => setCfg({ cols })}
                 />
                 <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={!!cfg.multi}
                     onChange={(e) => setCfg({ multi: e.target.checked })}
                   />
@@ -356,8 +355,7 @@ export default function QuestionEditor({
                   />
                 </div>
                 <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={!!cfg.multiple}
                     onChange={(e) => setCfg({ multiple: e.target.checked })}
                   />
@@ -466,8 +464,7 @@ export default function QuestionEditor({
                           : [];
                         return (
                           <label key={o} className="flex items-center gap-2 text-sm">
-                            <input
-                              type="checkbox"
+                            <Checkbox
                               checked={arr.includes(o)}
                               onChange={(e) =>
                                 setCfg({
@@ -575,8 +572,7 @@ function QuotasEditor({
   return (
     <div className="rounded-md bg-card p-3">
       <label className="flex items-center gap-2 text-sm font-semibold">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={open}
           onChange={(e) => {
             setOpen(e.target.checked);
@@ -637,7 +633,6 @@ function ToolBtn({
         disabled={disabled}
         aria-label={label}
         aria-pressed={pressed}
-        title={label}
         onClick={(e) => {
           e.stopPropagation();
           onClick();
@@ -876,8 +871,7 @@ function LogicEditor({
   return (
     <div className="rounded-md bg-info-soft p-3">
       <label className="flex items-center gap-2 text-sm font-semibold text-info-strong">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={enabled}
           onChange={(e) =>
             onChange(

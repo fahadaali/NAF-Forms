@@ -1,4 +1,5 @@
 "use client";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { FormSettings } from "@/lib/types";
@@ -180,8 +181,7 @@ export default function DesignPanel({
             <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
               <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={f.downloadable}
                   onChange={(e) => {
                     const files = [...(content.files || [])];
@@ -249,8 +249,7 @@ export default function DesignPanel({
           onChange={(e) => patch({ afterSubmit: { ...after, message: e.target.value } })}
         />
         <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={!!after.showScore}
             onChange={(e) => patch({ afterSubmit: { ...after, showScore: e.target.checked } })}
           />
@@ -535,8 +534,7 @@ export default function DesignPanel({
           {/* الشهادة */}
           <div className="mt-4 border-t border-border pt-4">
             <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={!!exam.certificate}
                 onChange={(e) =>
                   patch({ exam: { ...exam, certificate: e.target.checked } })
@@ -792,7 +790,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   return (
     <label className="flex cursor-pointer items-center justify-between rounded-sm border border-border px-3 py-2">
       <span>{label}</span>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <Checkbox checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>
   );
 }

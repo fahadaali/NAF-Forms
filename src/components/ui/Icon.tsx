@@ -1,5 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/cn";
 import {
   // §١ عالية الثقة — معناها مسجَّل نصًّا في naf-icons.md
   Search,
@@ -247,33 +249,23 @@ export function fieldIcon(type: string): string {
   return FIELD_ICON[type] || "square";
 }
 
-// تلميح عائم منحني الأطراف يظهر عند التحويم
+/* تلميح زرّ الأيقونة — من `tooltip` في السجلّ (naf-ui). يظهر بالتحويم والتركيز،
+   ويُغلق بـ Esc، ويبقى داخل الشاشة. والاسم يبقى في `aria-label` الزرّ نفسه. */
 export function IconTip({
   label,
   children,
-  className = "",
+  className,
 }: {
   label: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    // `focus-within` مع `hover`: كان التلميح يظهر بالتحويم وحده، فلا يراه
-    // من يتنقّل بلوحة المفاتيح — وهو من يحتاجه أكثر.
-    <span className={`group/tip relative inline-flex ${className}`}>
-      {children}
-      {/* التوسيط منطقيّ الاتجاه: `start-1/2` يضع حافة البداية في المنتصف،
-          والإزاحة تنقلب معه بـ`rtl:` — فيبقى التلميح وسطاً في الاتجاهين.
-
-          ومخفيٌّ بالعرض لا بالشفافية: تلميحٌ شفّافٌ ما زال في التخطيط، فإن
-          وقع زرّه قرب حافة الشاشة امتدّ نصفه خارجها ومرّرها أفقياً على 375
-          وهو لا يُرى. وعرضه محدود فيلتفّ نصّه الطويل بدل أن يمتدّ. */}
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute bottom-full start-1/2 z-50 mb-2 hidden w-max max-w-40 -translate-x-1/2 rounded-xl border border-border bg-popover px-2.5 py-1 text-center text-xs font-medium text-popover-foreground shadow-lg rtl:translate-x-1/2 group-hover/tip:block group-focus-within/tip:block"
-      >
-        {label}
-      </span>
-    </span>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className={cn("inline-flex", className)}>{children}</span>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
