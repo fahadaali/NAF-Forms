@@ -719,7 +719,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
       return (
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground">{cfg.min ?? 0}</span>
-          <div className="h-2 flex-1 rounded-full bg-accent">
+          <div className="h-2 flex-1 rounded-full bg-muted">
             <div className="h-full w-1/2 rounded-full bg-primary" />
           </div>
           <span className="text-xs text-muted-foreground">{cfg.max ?? 100}</span>
@@ -778,7 +778,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
               key={o}
               className="flex items-center gap-2 rounded-sm border border-border px-3 py-2 text-sm text-muted-foreground"
             >
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-accent text-xs">
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-muted text-xs text-muted-foreground">
                 {i + 1}
               </span>
               {o}

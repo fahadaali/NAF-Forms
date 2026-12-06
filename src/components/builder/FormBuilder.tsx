@@ -163,7 +163,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
        تنبيه المغادرة عاملاً. */
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
-      setSaveError(d.error || "تعذّر الحفظ. أعد المحاولة");
+      setSaveError(d.error || "تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة");
       setSaving(false);
       return;
     }
