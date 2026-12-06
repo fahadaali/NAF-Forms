@@ -5,6 +5,8 @@ import { toLockedForm, toPublicForm } from "@/lib/public-form";
 import type { FormDTO } from "@/lib/types";
 import { Icon } from "@/components/ui/Icon";
 import FillForm from "@/components/fill/FillForm";
+import { NafLogo } from "@/components/ui/naf-logo";
+import { ownerTheme, bgStyle } from "@/lib/form-theme";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,7 @@ export default async function FillPage({
 
   if (form.status === "CLOSED" || timeUp || full) {
     return (
-      <div className="grid min-h-screen place-items-center bg-muted px-4 text-center">
+      <div className="naf-light grid min-h-screen place-items-center bg-muted px-4 text-center text-foreground">
         <div>
           <div className="mb-3 flex justify-center text-muted-foreground">
             <Icon name="lock" className="h-14 w-14" />
@@ -49,15 +51,26 @@ export default async function FillPage({
   const locked = !!s.access?.password;
   const dto: FormDTO = locked ? toLockedForm(form) : toPublicForm(form);
 
+  /* الصفحة العامة فاتحةٌ دائماً (‎.naf-light‎): بلا زجاج ولا خلفية متحركة ولا
+     زرّ مظهر، فلا حساب يُقرأ منه شيء من ذلك. وشعار ناف صغيرٌ في ذيلها.
+     naf-terms «الاستبانات — قرارات المنصة». */
   return (
-    <>
+    <div
+      className="naf-light flex min-h-screen flex-col bg-background text-foreground"
+      style={bgStyle(ownerTheme(s.theme).background)}
+    >
       {form.status === "DRAFT" && (
         <div className="flex items-center justify-center gap-2 bg-warning py-1.5 text-center text-sm font-medium text-warning-foreground">
           <Icon name="alert" className="h-4 w-4" />
           وضع المعاينة — هذا النموذج لم يُنشر بعد، ولن تُسجَّل الردود
         </div>
       )}
-      <FillForm form={dto} locked={locked} />
-    </>
+      <div className="flex flex-1 flex-col">
+        <FillForm form={dto} locked={locked} />
+      </div>
+      <footer className="flex justify-center py-6">
+        <NafLogo className="h-8" />
+      </footer>
+    </div>
   );
 }

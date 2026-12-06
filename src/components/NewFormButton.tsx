@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { apiFetch } from "@/lib/api-client";
+import { Select } from "@/components/ui/select";
 
 interface Template {
   id: string;
@@ -14,15 +15,30 @@ interface Template {
   description: string;
 }
 
+/* «نموذج جديد» — من صفحة المشروع بمشروعها، ومن الإجراء الرئيسي في لوحة الأقسام
+   بلا مشروع: فيُختار المشروع أولاً بنمط «اختيار سجلّ في نموذج» (naf-terms §٢)،
+   ونائب القائمة «اختر مشروعاً». */
 export default function NewFormButton({
-  projectId,
+  projectId: fixedProjectId,
+  projects,
   templates,
+  open: openProp,
+  onOpenChange,
+  hideTrigger = false,
 }: {
-  projectId: string;
+  projectId?: string;
+  projects?: { id: string; name: string }[];
   templates: Template[];
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
 }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (v: boolean) => (onOpenChange ? onOpenChange(v) : setOpenState(v));
+  const [pickedProject, setPickedProject] = useState("");
+  const projectId = fixedProjectId ?? pickedProject;
   const [tab, setTab] = useState<"blank" | "template">("blank");
   const [title, setTitle] = useState("");
   const [type, setType] = useState("SURVEY");
@@ -52,9 +68,11 @@ export default function NewFormButton({
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>
-        + نموذج جديد
-      </Button>
+      {!hideTrigger && (
+        <Button onClick={() => setOpen(true)}>
+          + نموذج جديد
+        </Button>
+      )}
       {open && (
         <div
           className="fixed inset-0 z-50 grid place-items-center bg-overlay p-4"
@@ -65,9 +83,24 @@ export default function NewFormButton({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="mb-4 text-lg font-bold">إنشاء نموذج</h3>
-            <div className="mb-5 flex gap-2 rounded-xl bg-muted p-1 text-sm">
+            {!fixedProjectId && (
+              <Select
+                className="mb-4"
+                aria-label="المشروع"
+                value={pickedProject}
+                onChange={(e) => setPickedProject(e.target.value)}
+              >
+                <option value="">اختر مشروعاً</option>
+                {(projects ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </Select>
+            )}
+            <div className="mb-5 flex gap-2 rounded-md bg-muted p-1 text-sm">
               <button
-                className={`flex-1 rounded-lg py-2 font-medium ${
+                className={`flex-1 rounded-sm py-2 font-medium ${
                   tab === "blank" ? "bg-card shadow-sm" : "text-muted-foreground"
                 }`}
                 onClick={() => setTab("blank")}
@@ -75,7 +108,7 @@ export default function NewFormButton({
                 نموذج فارغ
               </button>
               <button
-                className={`flex-1 rounded-lg py-2 font-medium ${
+                className={`flex-1 rounded-sm py-2 font-medium ${
                   tab === "template" ? "bg-card shadow-sm" : "text-muted-foreground"
                 }`}
                 onClick={() => setTab("template")}
@@ -100,7 +133,7 @@ export default function NewFormButton({
                     <button
                       key={k}
                       onClick={() => setType(k)}
-                      className={`rounded-xl border px-3 py-3 text-sm font-medium ${
+                      className={`rounded-sm border px-3 py-3 text-sm font-medium ${
                         type === k
                           ? "border-primary bg-accent text-primary"
                           : "border-border"
@@ -115,7 +148,7 @@ export default function NewFormButton({
                     إلغاء
                   </Button>
                   <Button
-                    disabled={busy}
+                    disabled={busy || !projectId}
                     onClick={createBlank}
                   >
                     {busy ? "جارٍ…" : "إنشاء وبدء البناء"}
@@ -127,9 +160,9 @@ export default function NewFormButton({
                 {templates.map((t) => (
                   <button
                     key={t.id}
-                    disabled={busy}
+                    disabled={busy || !projectId}
                     onClick={() => createFromTemplate(t.id)}
-                    className="rounded-xl border border-border p-4 text-start transition hover:border-primary hover:bg-accent disabled:opacity-50"
+                    className="rounded-lg border border-border p-4 text-start transition hover:border-primary hover:bg-accent disabled:opacity-50"
                   >
                     <span className="chip bg-muted text-muted-foreground">
                       {FORM_TYPE_LABELS[t.type]}

@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { Icon } from "@/components/ui/Icon";
 import { Input } from "@/components/ui/input";
 import { NAF_PRIMARY, NAF_CARD } from "@/lib/brand";
+import { formatCoordinates } from "@/lib/naf-format";
 
 // إصلاح أيقونة العلامة الافتراضية في Leaflet مع الحزم
 const icon = L.icon({
@@ -109,7 +110,7 @@ export default function MapPicker({
         type="button"
         onClick={useMyLocation}
         disabled={geoBusy}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-medium hover:border-primary hover:bg-accent disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm font-medium hover:border-primary hover:bg-accent disabled:opacity-60"
       >
         <Icon name="map-pin" className="h-4 w-4" />
         {geoBusy ? "جارٍ تحديد موقعك…" : "استخدم موقعي الحالي"}
@@ -142,12 +143,12 @@ export default function MapPicker({
         </div>
       </div>
       {geoError && (
-        <p className="flex items-center gap-1.5 text-sm text-destructive">
+        <p className="flex items-center gap-1.5 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {geoError}
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border">
+      <div className="overflow-hidden rounded-md border border-border">
         <MapContainer
           center={[center.lat, center.lng]}
           zoom={value ? 13 : zoom}
@@ -165,8 +166,7 @@ export default function MapPicker({
         <div className="bg-muted px-3 py-2 text-xs text-muted-foreground">
           {value ? (
             <>
-              الإحداثيات: <bdi>{value.lat.toFixed(5)}</bdi> ,{" "}
-              <bdi>{value.lng.toFixed(5)}</bdi>
+              الإحداثيات: <bdi>{formatCoordinates(value.lat, value.lng)}</bdi>
             </>
           ) : (
             "انقر على الخريطة، أو أدخل الإحداثيات، أو استخدم موقعك الحالي"

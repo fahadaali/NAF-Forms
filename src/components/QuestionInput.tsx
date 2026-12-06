@@ -4,15 +4,15 @@ import { useState, useRef, useEffect } from "react";
 import StarRating from "./StarRating";
 import { Icon } from "@/components/ui/Icon";
 import type { QuestionDTO } from "@/lib/types";
-import { bidi } from "@/lib/utils";
+import { isolate, formatCount, formatNumber, COUNT_FORMS } from "@/lib/naf-format";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
-import { NAF_PRIMARY, NAF_FOREGROUND } from "@/lib/brand";
+import { NAF_FOREGROUND } from "@/lib/brand";
 
 const MapPicker = dynamic(() => import("./MapPicker"), {
   ssr: false,
   loading: () => (
-    <div className="grid h-64 place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground">
+    <div className="grid h-64 place-items-center rounded-md border border-border bg-muted text-sm text-muted-foreground">
       جارٍ تحميل الخريطة…
     </div>
   ),
@@ -22,7 +22,7 @@ export default function QuestionInput({
   question,
   value,
   onChange,
-  accent = NAF_PRIMARY,
+  accent,
   remaining,
 }: {
   question: QuestionDTO;
@@ -33,7 +33,8 @@ export default function QuestionInput({
   remaining?: Record<string, number>;
 }) {
   const cfg = question.config || {};
-  const style = { accentColor: accent } as React.CSSProperties;
+  // لون صاحب النموذج إن اختاره، وإلا فـ‎accent-primary‎ من الصنف.
+  const style = (accent ? { accentColor: accent } : {}) as React.CSSProperties;
 
   // هل الخيار مكتمل العدد؟ (لا يُعطَّل الخيار المُختار مسبقًا)
   const isFull = (option: string) =>
@@ -42,7 +43,7 @@ export default function QuestionInput({
     remaining && remaining[option] !== undefined
       ? remaining[option] <= 0
         ? " (اكتمل العدد)"
-        : ` (متبقٍ ${bidi(remaining[option])})`
+        : ` (متبقٍ ${isolate(remaining[option])})`
       : "";
 
   switch (question.type) {
@@ -133,7 +134,7 @@ export default function QuestionInput({
             return (
               <label
                 key={o}
-                className={`flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
+                className={`flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
                   full
                     ? "cursor-not-allowed opacity-50"
                     : "cursor-pointer hover:bg-muted"
@@ -142,7 +143,7 @@ export default function QuestionInput({
                 <input
                   type="radio"
                   style={style}
-                  className="h-4 w-4"
+                  className="h-4 w-4 accent-primary"
                   disabled={full}
                   checked={value === o}
                   onChange={() => onChange(o)}
@@ -155,11 +156,11 @@ export default function QuestionInput({
             );
           })}
           {cfg.allowOther && (
-            <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent">
+            <label className="flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent">
               <input
                 type="radio"
                 style={style}
-                className="h-4 w-4"
+                className="h-4 w-4 accent-primary"
                 checked={!!isOther}
                 onChange={() => onChange("")}
               />
@@ -188,7 +189,7 @@ export default function QuestionInput({
             return (
               <label
                 key={o}
-                className={`flex items-center gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
+                className={`flex items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-accent ${
                   full
                     ? "cursor-not-allowed opacity-50"
                     : "cursor-pointer hover:bg-muted"
@@ -197,7 +198,7 @@ export default function QuestionInput({
                 <input
                   type="checkbox"
                   style={style}
-                  className="h-4 w-4 rounded-sm"
+                  className="h-4 w-4 rounded-sm accent-primary"
                   disabled={full}
                   checked={arr.includes(o)}
                   onChange={() => toggle(o)}
@@ -285,7 +286,7 @@ export default function QuestionInput({
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={r} className={i % 2 ? "bg-muted/60" : ""}>
+                <tr key={r} className={i % 2 ? "bg-muted/50" : ""}>
                   <td className="p-2 text-start text-sm font-medium text-foreground">
                     {r}
                   </td>
@@ -295,7 +296,7 @@ export default function QuestionInput({
                         type={multi ? "checkbox" : "radio"}
                         name={`grid-${question.id}-${r}`}
                         style={style}
-                        className="h-4 w-4"
+                        className="h-4 w-4 accent-primary"
                         checked={checked(r, c)}
                         onChange={() => setCell(r, c)}
                       />
@@ -364,7 +365,7 @@ export default function QuestionInput({
           {ordered.map((o, i) => (
             <div
               key={o}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
+              className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3"
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {i + 1}
@@ -403,7 +404,7 @@ export default function QuestionInput({
               key={o.label}
               type="button"
               onClick={() => onChange(o.label)}
-              className={`overflow-hidden rounded-xl border-2 text-center transition ${
+              className={`overflow-hidden rounded-md border-2 text-center transition ${
                 value === o.label ? "border-primary ring-2 ring-ring" : "border-border"
               }`}
             >
@@ -424,11 +425,11 @@ export default function QuestionInput({
     case "CONSENT": {
       const statement = cfg.statement || "أوافق على الشروط والأحكام";
       return (
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border px-4 py-3.5 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border px-4 py-3.5 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
           <input
             type="checkbox"
             style={style}
-            className="mt-0.5 h-5 w-5 rounded-sm"
+            className="mt-0.5 h-5 w-5 rounded-sm accent-primary"
             checked={value === true}
             onChange={(e) => onChange(e.target.checked)}
           />
@@ -441,8 +442,8 @@ export default function QuestionInput({
                   href={cfg.linkUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium underline"
-                  style={{ color: accent }}
+                  className="font-medium text-primary underline"
+                  style={accent ? { color: accent } : undefined}
                   onClick={(e) => e.stopPropagation()}
                 >
                   {cfg.linkLabel || "التفاصيل"}
@@ -503,12 +504,12 @@ function SliderField({
         step={step}
         value={val}
         style={style}
-        className="w-full"
+        className="w-full accent-primary"
         onChange={(e) => onChange(Number(e.target.value))}
       />
       <div className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>{min}</span>
-        <span className="rounded-lg bg-accent px-2 py-0.5 font-bold text-primary">{val}</span>
+        <span className="rounded-sm bg-accent px-2 py-0.5 font-bold text-primary">{val}</span>
         <span>{max}</span>
       </div>
     </div>
@@ -568,17 +569,17 @@ function SignaturePad({
         onPointerMove={draw}
         onPointerUp={end}
         onPointerLeave={end}
-        className="w-full touch-none rounded-xl border-2 border-dashed border-border bg-card"
+        className="w-full touch-none rounded-md border-2 border-dashed border-border bg-card"
         style={{ touchAction: "none" }}
       />
       <div className="mt-2 flex items-center justify-between">
         <span className="text-xs text-muted-foreground">وقّع بالماوس أو الإصبع داخل الإطار</span>
-        <button type="button" onClick={clear} className="text-sm text-destructive hover:underline">
+        <button type="button" onClick={clear} className="text-sm text-destructive-strong hover:underline">
           مسح
         </button>
       </div>
       {value && (
-        <p className="mt-1 inline-flex items-center gap-1 text-xs text-success">
+        <p className="mt-1 inline-flex items-center gap-1 text-xs text-success-strong">
           <Icon name="check" className="h-4 w-4" /> تم التوقيع
         </p>
       )}
@@ -616,7 +617,7 @@ function FileField({
     setError("");
     const maxMB = Number(cfg.maxSizeMB ?? 10);
     if (multiple && files.length + list.length > maxFiles) {
-      setError(`يمكن رفع ${bidi(maxFiles)} ملفات كحدّ أقصى`);
+      setError(`الحد الأقصى ${formatCount(maxFiles, COUNT_FORMS.file)}`);
       return;
     }
     setBusy(true);
@@ -624,7 +625,7 @@ function FileField({
       const uploaded: { name: string; url: string; size: number }[] = [];
       for (const file of list) {
         if (file.size > maxMB * 1024 * 1024) {
-          setError(`«${bidi(file.name)}» يتجاوز ${bidi(maxMB)} ميجابايت`);
+          setError(`«${isolate(file.name)}» يتجاوز ${isolate(formatNumber(maxMB))} ميغابايت`);
           continue;
         }
         const fd = new FormData();
@@ -658,7 +659,7 @@ function FileField({
 
   return (
     <div>
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted px-6 py-8 text-center hover:border-primary hover:bg-accent">
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-border bg-muted px-6 py-8 text-center hover:border-primary hover:bg-accent">
         <Icon name="paperclip" className="h-6 w-6 text-muted-foreground" />
         <span className="text-sm font-medium text-foreground">
           {busy
@@ -668,10 +669,10 @@ function FileField({
             : "اضغط لرفع ملف"}
         </span>
         <span className="text-xs text-muted-foreground">
-          <bdi>{cfg.accept}</bdi> — حتى <bdi>{cfg.maxSizeMB ?? 10}MB</bdi>
+          <bdi>{cfg.accept}</bdi> — الحد الأقصى <bdi>{formatNumber(cfg.maxSizeMB ?? 10)}</bdi> ميغابايت
           {multiple && (
             <>
-              {" · "}حتى <bdi>{maxFiles}</bdi> ملفات
+              {" · "}الحد الأقصى {formatCount(maxFiles, COUNT_FORMS.file)}
             </>
           )}
         </span>
@@ -689,7 +690,7 @@ function FileField({
         />
       </label>
       {error && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {error}
         </p>
       )}
@@ -698,9 +699,9 @@ function FileField({
           {files.map((f, i) => (
             <div
               key={`${f.url}-${i}`}
-              className="flex items-center justify-between rounded-xl border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
+              className="flex items-center justify-between rounded-md border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
             >
-              <span className="inline-flex items-center gap-1 truncate text-success">
+              <span className="inline-flex items-center gap-1 truncate text-success-strong">
                 <Icon name="check" className="h-4 w-4 shrink-0" /> {f.name}
               </span>
               <span className="flex shrink-0 items-center gap-3">
@@ -710,7 +711,7 @@ function FileField({
                 <button
                   type="button"
                   onClick={() => removeAt(i)}
-                  className="text-destructive hover:underline"
+                  className="text-destructive-strong hover:underline"
                 >
                   إزالة
                 </button>

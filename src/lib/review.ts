@@ -19,15 +19,15 @@ export const REVIEW_STATUS_LABELS: Record<string, string> = {
   REJECTED: "مرفوض",
 };
 
-// أصناف الألوان لكل حالة (تُستخدم مع chip).
-// `‎-soft` للخلفية و`‎-strong` للنصّ — القاعدة ٦: اللون الأساس على سطحه
-// الناعم دون AA بحجم الوسم، والتخفيف بـ`‎/15` قيمةٌ منتقاة باليد.
+// أصناف الوسم لكل مرحلة (تُستخدم مع chip). المراحل وسمٌ محايد بلا لون ولا
+// أيقونة، عدا «مرفوض» فلها حالتها المسجّلة — naf-terms «الاستبانات — قرارات
+// المنصة». والترتيب يقول موضع المرحلة، فلا يحمله اللون.
 export const REVIEW_STATUS_CHIP: Record<string, string> = {
   NEW: "bg-muted text-muted-foreground",
-  SCREENING: "bg-info-soft text-info-strong",
-  INTERVIEW: "bg-warning-soft text-warning-strong",
+  SCREENING: "bg-muted text-muted-foreground",
+  INTERVIEW: "bg-muted text-muted-foreground",
   OFFER: "bg-muted text-muted-foreground",
-  HIRED: "bg-success-soft text-success-strong",
+  HIRED: "bg-muted text-muted-foreground",
   REJECTED: "bg-destructive-soft text-destructive-strong",
 };
 
