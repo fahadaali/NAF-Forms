@@ -3,7 +3,9 @@ import { Select } from "@/components/ui/select";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
-import { CircleCheck, CircleSlash } from "lucide-react";
+import { CircleCheck, CircleSlash, TriangleAlert } from "lucide-react";
+import { useNotice } from "@/components/ui/notice";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -22,12 +24,15 @@ export default function MembersManager({
 }) {
   const router = useRouter();
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  // ما وقع هنا ولم يبلغ المركز تحذيرٌ ثابت حتى يزول سببه؛ والنجاح رسالةٌ عابرة
+  // (naf-terms §٤ «والعابرةُ نبرتان»).
+  const [unreported, setUnreported] = useState("");
+  const notice = useNotice();
   const [busy, setBusy] = useState("");
 
   async function patch(userId: string, body: Record<string, unknown>) {
     setError("");
-    setNotice("");
+    setUnreported("");
     setBusy(userId);
     const res = await apiFetch(`/api/members/${encodeURIComponent(userId)}`, {
       method: "PATCH",
@@ -48,15 +53,42 @@ export default function MembersManager({
        لم يصل، وهذا فعلٌ وصل ونُفِّذ ولم يُبلَّغ به طرفٌ ثانٍ — والفرق أن
        الأولى تدفع المسؤول إلى إعادة منحٍ قائم. `naf-terms.md` §١٠. */
     if (data.reported === false) {
-      setNotice(
+      setUnreported(
         body.isActive === false
           ? "سُحب الوصول في هذه المنصة، ولم يبلغ السحبُ المركزَ. أعد المحاولة"
           : "مُنح الوصول في هذه المنصة، ولم يبلغ المنحُ المركزَ. أعد المحاولة"
       );
-    } else {
-      setNotice(data.message);
+    } else if (data.message) {
+      notice.show(data.message, "success");
     }
     router.refresh();
+  }
+
+  /* «سحب» و«منح» لا يقعان بنقرة واحدة (naf-terms §٤ «نوافذ عامة»)، وبلفظهما
+     المسجّل للاستبانات لا بـ«تعطيل» و«تفعيل». */
+  async function toggleAccess(m: MemberRow) {
+    const name = m.displayName || m.email;
+    const ok = m.isActive
+      ? await confirmDialog({
+          title: "سحب الوصول",
+          description: (
+            <>
+              يسري سحب وصول «<bdi>{name}</bdi>» في طلبه التالي، وبياناتُه تبقى.
+            </>
+          ),
+          confirmLabel: "سحب",
+          destructive: true,
+        })
+      : await confirmDialog({
+          title: "منح الوصول",
+          description: (
+            <>
+              يعود وصول «<bdi>{name}</bdi>» إلى المنصة.
+            </>
+          ),
+          confirmLabel: "منح",
+        });
+    if (ok) patch(m.userId, { isActive: !m.isActive });
   }
 
   return (
@@ -66,11 +98,13 @@ export default function MembersManager({
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
-      {notice && (
-        <Alert variant="success">
-          <AlertDescription>{notice}</AlertDescription>
+      {unreported && (
+        <Alert variant="warning">
+          <TriangleAlert aria-hidden="true" />
+          <AlertDescription>{unreported}</AlertDescription>
         </Alert>
       )}
+      {notice.view}
 
       {/* الشاشة الفارغة تقول متى يظهر العضو ولا تدعو إلى إضافته: لا
           يُضاف الأعضاء من المنصة — يصلون من المركز. */}
@@ -138,7 +172,7 @@ export default function MembersManager({
                 variant="outline"
                 size="sm"
                 disabled={busy === m.userId}
-                onClick={() => patch(m.userId, { isActive: !m.isActive })}
+                onClick={() => toggleAccess(m)}
               >
                 {m.isActive ? "سحب" : "منح"}
               </Button>
