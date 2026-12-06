@@ -44,13 +44,13 @@ export default function ShareTools({ url }: { url: string }) {
             download="naf-form-qr.png"
             className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-4")}
           >
-            <Icon name="download" className="h-4 w-4" /> تنزيل الرمز
+            <Icon name="download" className="h-4 w-4" /> تنزيل رمز الاستجابة السريعة
           </a>
         )}
       </Card>
 
       <Card className="p-6">
-        <h3 className="mb-2 font-bold">كود التضمين (Embed)</h3>
+        <h3 className="mb-2 font-bold">كود التضمين</h3>
         <p className="mb-2 text-sm text-muted-foreground">
           ألصق هذا الكود في موقعك لعرض النموذج داخله.
         </p>

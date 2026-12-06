@@ -51,7 +51,7 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   },
   {
     id: "PARAGRAPH",
-    label: "فقرة",
+    label: "نص طويل",
     hint: "إجابة نصية طويلة",
     group: "text",
     defaultConfig: { placeholder: "" },
@@ -59,15 +59,15 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   },
   {
     id: "PHONE",
-    label: "رقم جوال",
-    hint: "رقم هاتف مع التحقق",
+    label: "رقم الجوال",
+    hint: "رقم جوال يُتحقَّق من صيغته",
     group: "text",
     defaultConfig: { placeholder: "05xxxxxxxx", pattern: "phone" },
     gradable: false,
   },
   {
     id: "EMAIL",
-    label: "بريد إلكتروني",
+    label: "البريد الإلكتروني",
     hint: "عنوان بريد إلكتروني",
     group: "text",
     defaultConfig: { placeholder: "name@example.com" },
@@ -91,16 +91,16 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   },
   {
     id: "MULTIPLE_CHOICE",
-    label: "اختيار من متعدد",
-    hint: "اختيار إجابة واحدة",
+    label: "اختيار واحد",
+    hint: "إجابة واحدة من عدة خيارات",
     group: "choice",
     defaultConfig: { options: ["الخيار 1", "الخيار 2"], allowOther: false },
     gradable: true,
   },
   {
     id: "CHECKBOXES",
-    label: "مربعات اختيار",
-    hint: "اختيار عدة إجابات",
+    label: "اختيار متعدد",
+    hint: "إجابة أو أكثر من عدة خيارات",
     group: "choice",
     defaultConfig: { options: ["الخيار 1", "الخيار 2"], allowOther: false },
     gradable: true,
@@ -123,7 +123,7 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   },
   {
     id: "GRID",
-    label: "تقييم شبكي",
+    label: "شبكة اختيارات",
     hint: "شبكة صفوف وأعمدة",
     group: "scale",
     defaultConfig: {
@@ -135,8 +135,8 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   },
   {
     id: "RATING",
-    label: "تقييم بالنجوم",
-    hint: "تقييم من ٥ نجوم",
+    label: "تقييم",
+    hint: "تقييم من 5 نجوم",
     group: "scale",
     defaultConfig: { max: 5, icon: "star" },
     gradable: false,
@@ -144,14 +144,14 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   {
     id: "LOCATION",
     label: "موقع على الخريطة",
-    hint: "تحديد لوكيشن على الخريطة",
+    hint: "تحديد موقع على الخريطة",
     group: "special",
     defaultConfig: { lat: 24.7136, lng: 46.6753, zoom: 5 },
     gradable: false,
   },
   {
     id: "ADDRESS",
-    label: "عنوان سكن",
+    label: "العنوان",
     hint: "حقول عنوان تفصيلية",
     group: "special",
     defaultConfig: {
@@ -170,22 +170,22 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   {
     id: "TIME",
     label: "وقت",
-    hint: "اختيار وقت (ساعة/دقيقة)",
+    hint: "اختيار وقت بالساعة والدقيقة",
     group: "text",
     defaultConfig: {},
     gradable: false,
   },
   {
     id: "SLIDER",
-    label: "شريط تمرير",
-    hint: "قيمة رقمية عبر سحب المؤشر",
+    label: "شريط قيمة",
+    hint: "قيمة رقمية بسحب المؤشر",
     group: "scale",
     defaultConfig: { min: 0, max: 100, step: 5 },
     gradable: false,
   },
   {
     id: "RANKING",
-    label: "ترتيب / تفضيل",
+    label: "ترتيب",
     hint: "ترتيب الخيارات حسب الأفضلية",
     group: "choice",
     defaultConfig: { options: ["العنصر 1", "العنصر 2", "العنصر 3"] },
@@ -198,23 +198,23 @@ export const FIELD_TYPES: FieldTypeDef[] = [
     group: "choice",
     defaultConfig: {
       options: [
-        { label: "خيار 1", url: "" },
-        { label: "خيار 2", url: "" },
+        { label: "الخيار 1", url: "" },
+        { label: "الخيار 2", url: "" },
       ],
     },
     gradable: true,
   },
   {
     id: "SIGNATURE",
-    label: "توقيع إلكتروني",
-    hint: "رسم توقيع باليد",
+    label: "توقيع",
+    hint: "رسم التوقيع باليد",
     group: "special",
     defaultConfig: {},
     gradable: false,
   },
   {
     id: "CONSENT",
-    label: "موافقة (صندوق اختيار)",
+    label: "موافقة",
     hint: "الموافقة على الشروط أو الإقرار",
     group: "choice",
     defaultConfig: {
@@ -227,14 +227,14 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   {
     id: "HIDDEN",
     label: "حقل مخفي",
-    hint: "يُسجَّل دون إظهاره — لالتقاط المصدر أو رقم مرجعي من الرابط",
+    hint: "يُسجَّل دون أن يظهر، لالتقاط المصدر أو رقم مرجعي من الرابط",
     group: "special",
     defaultConfig: { paramName: "source", defaultValue: "" },
     gradable: false,
   },
   {
     id: "SECTION",
-    label: "عنوان / نص",
+    label: "عنوان ونص",
     hint: "عنوان أو نص توضيحي بين الأسئلة",
     group: "layout",
     defaultConfig: {},
@@ -243,7 +243,7 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   {
     id: "IMAGE",
     label: "صورة",
-    hint: "عرض صورة بين الأسئلة (بدون إجابة)",
+    hint: "صورة تُعرض بين الأسئلة، بلا إجابة",
     group: "layout",
     defaultConfig: { url: "", caption: "" },
     gradable: false,
@@ -251,15 +251,15 @@ export const FIELD_TYPES: FieldTypeDef[] = [
   {
     id: "VIDEO",
     label: "فيديو",
-    hint: "عرض مقطع فيديو أو يوتيوب (بدون إجابة)",
+    hint: "فيديو أو مقطع يوتيوب يُعرض بين الأسئلة، بلا إجابة",
     group: "layout",
     defaultConfig: { url: "", youtubeUrl: "", caption: "" },
     gradable: false,
   },
   {
     id: "PAGE_BREAK",
-    label: "فاصل بطاقة",
-    hint: "يبدأ بطاقة جديدة — لعرض عدة أسئلة معًا في بطاقة",
+    label: "فاصل صفحة",
+    hint: "يبدأ صفحة جديدة، لعرض عدة أسئلة معاً في صفحة",
     group: "layout",
     defaultConfig: {},
     gradable: false,
@@ -271,11 +271,11 @@ export const FIELD_TYPE_MAP: Record<string, FieldTypeDef> = Object.fromEntries(
 );
 
 export const FIELD_GROUPS: { id: FieldTypeDef["group"]; label: string }[] = [
-  { id: "text", label: "نصوص وأرقام" },
-  { id: "choice", label: "اختيارات" },
-  { id: "scale", label: "مقاييس وتقييم" },
+  { id: "text", label: "إدخال نصي" },
+  { id: "choice", label: "اختيار" },
+  { id: "scale", label: "مقاييس" },
   { id: "special", label: "حقول خاصة" },
-  { id: "layout", label: "عناوين ونصوص ووسائط" },
+  { id: "layout", label: "عرض" },
 ];
 
 export function fieldType(id: string): FieldTypeDef | undefined {

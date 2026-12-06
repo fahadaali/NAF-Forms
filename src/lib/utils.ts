@@ -130,7 +130,7 @@ export function answerToText(
         ? value.map((v, i) => `${i + 1}. ${v}`).join("، ")
         : String(value);
     case "SIGNATURE":
-      return value ? "[توقيع]" : "";
+      return value ? "موقَّع" : "";
     case "CONSENT":
       return value === true || value === "true" ? "موافق" : "غير موافق";
     case "FILE":
@@ -189,7 +189,7 @@ export function validateAnswer(
 ): string | null {
   const empty = isEmptyAnswer(value);
   if (empty) {
-    if (type === "CONSENT" && required) return "يجب الموافقة للمتابعة";
+    if (type === "CONSENT" && required) return "الموافقة مطلوبة للمتابعة";
     return required ? "هذا الحقل مطلوب" : null;
   }
 
@@ -199,7 +199,7 @@ export function validateAnswer(
     if (allowed.length) {
       const picked = Array.isArray(value) ? value : [value];
       const multi = type === "CHECKBOXES";
-      if (!multi && picked.length > 1) return "اختر خيارًا واحدًا";
+      if (!multi && picked.length > 1) return "اختر خياراً واحداً";
       for (const v of picked) {
         const str = String(v ?? "");
         // «خيار آخر» يُقبل نصًّا حرًّا حين يُفعّله صاحب النموذج
@@ -209,7 +209,7 @@ export function validateAnswer(
       }
       const max = Number(config?.maxSelect ?? 0);
       if (multi && max > 0 && picked.length > max)
-        return `الحد الأقصى ${formatCount(max, COUNT_FORMS.option)}`;
+        return `الحدّ الأقصى ${formatCount(max, COUNT_FORMS.option)}`;
     }
     return null;
   }
@@ -220,20 +220,20 @@ export function validateAnswer(
       const max = Number(config?.maxLength ?? 0);
       const len = String(value).length;
       if (max > 0 && len > max)
-        return `الحد الأقصى ${formatCount(max, COUNT_FORMS.character)}`;
+        return `الحدّ الأقصى ${formatCount(max, COUNT_FORMS.character)}`;
       // سقف مطلق يمنع تخزين حمولة ضخمة في إجابة نصّية
-      if (len > 20_000) return `الحد الأقصى ${formatCount(20_000, COUNT_FORMS.character)}`;
+      if (len > 20_000) return `الحدّ الأقصى ${formatCount(20_000, COUNT_FORMS.character)}`;
       return null;
     }
     case "NUMBER": {
       const raw = String(value).trim();
       const n = Number(raw);
       if (raw === "" || Number.isNaN(n))
-        return "هذه القيمة ليست رقمًا صحيحًا";
+        return "أدخل رقماً صالحاً";
       if (config?.min != null && config.min !== "" && n < Number(config.min))
-        return `القيمة يجب ألا تقل عن ${isolate(config.min)}`;
+        return `أدخل قيمة لا تقلّ عن ${isolate(config.min)}`;
       if (config?.max != null && config.max !== "" && n > Number(config.max))
-        return `القيمة يجب ألا تزيد عن ${isolate(config.max)}`;
+        return `أدخل قيمة لا تزيد على ${isolate(config.max)}`;
       return null;
     }
     case "LINEAR_SCALE":
@@ -242,14 +242,14 @@ export function validateAnswer(
       const min = Number(config?.min ?? (type === "SLIDER" ? 0 : 1));
       const max = Number(config?.max ?? (type === "SLIDER" ? 100 : 5));
       if (!Number.isFinite(n) || n < min || n > max)
-        return `القيمة يجب أن تكون بين ${isolate(min)} و${isolate(max)}`;
+        return `أدخل قيمة بين ${isolate(min)} و${isolate(max)}`;
       return null;
     }
     case "RATING": {
       const n = Number(value);
       const max = Number(config?.max ?? 5);
       if (!Number.isFinite(n) || n < 0 || n > max)
-        return `القيمة يجب أن تكون بين ${isolate(0)} و${isolate(max)}`;
+        return `أدخل قيمة بين ${isolate(0)} و${isolate(max)}`;
       return null;
     }
     case "GRID": {
@@ -260,7 +260,7 @@ export function validateAnswer(
       for (const [row, cell] of Object.entries(value as Record<string, any>)) {
         if (rows.length && !rows.includes(row)) return "هذا الخيار غير متاح";
         const chosen = Array.isArray(cell) ? cell : [cell];
-        if (!config?.multi && chosen.length > 1) return "اختر خيارًا واحدًا";
+        if (!config?.multi && chosen.length > 1) return "اختر خياراً واحداً";
         for (const c of chosen)
           if (cols.length && !cols.includes(String(c)))
             return "هذا الخيار غير متاح";
@@ -284,31 +284,31 @@ export function validateAnswer(
     case "EMAIL":
       return EMAIL_RE.test(String(value).trim())
         ? null
-        : "أدخل بريدًا إلكترونيًا صحيحًا";
+        : "أدخل بريداً إلكترونياً صحيحاً";
     case "PHONE": {
       const digits = String(value).replace(/[\s()-]/g, "");
       return PHONE_RE.test(digits)
         ? null
-        : "أدخل رقم جوال صحيحًا (مثال: 05xxxxxxxx)";
+        : "أدخل رقم جوال صحيحاً، مثل 05XXXXXXXX";
     }
     case "DATE":
       return Number.isNaN(new Date(String(value)).getTime())
-        ? "هذه القيمة ليست تاريخًا صحيحًا"
+        ? "أدخل تاريخاً صالحاً"
         : null;
     case "TIME":
       return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value))
         ? null
-        : "هذه القيمة ليست وقتًا صحيحًا";
+        : "أدخل وقتاً صالحاً";
     case "LOCATION": {
       const v: any = value;
       const okLoc =
         v && typeof v === "object" &&
         Number.isFinite(Number(v.lat)) && Number.isFinite(Number(v.lng)) &&
         Math.abs(Number(v.lat)) <= 90 && Math.abs(Number(v.lng)) <= 180;
-      return okLoc ? null : "حدّد موقعًا على الخريطة";
+      return okLoc ? null : "حدّد موقعاً على الخريطة";
     }
     case "CONSENT":
-      return value === true || !required ? null : "يجب الموافقة للمتابعة";
+      return value === true || !required ? null : "الموافقة مطلوبة للمتابعة";
     default:
       return null;
   }

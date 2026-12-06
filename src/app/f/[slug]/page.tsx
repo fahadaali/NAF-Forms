@@ -33,9 +33,9 @@ export default async function FillPage({
             <Icon name="lock" className="h-14 w-14" />
           </div>
           <h1 className="text-xl font-bold">
-            {full ? "اكتمل العدد الأقصى للردود" : timeUp ? "انتهى وقت استقبال الردود" : "هذا النموذج مغلق حاليًا"}
+            {full ? "اكتمل العدد الأقصى للردود" : timeUp ? "انتهى وقت استقبال الردود" : "هذا النموذج مغلق"}
           </h1>
-          <p className="mt-2 text-muted-foreground">لم يعد بالإمكان استقبال ردود جديدة.</p>
+          <p className="mt-2 text-muted-foreground">لا يستقبل النموذج ردوداً جديدة.</p>
         </div>
       </div>
     );
@@ -62,7 +62,7 @@ export default async function FillPage({
       {form.status === "DRAFT" && (
         <div className="flex items-center justify-center gap-2 bg-warning py-1.5 text-center text-sm font-medium text-warning-foreground">
           <Icon name="alert" className="h-4 w-4" />
-          وضع المعاينة — هذا النموذج لم يُنشر بعد، ولن تُسجَّل الردود
+          وضع المعاينة: لم يُنشر النموذج بعد، فلن تُسجَّل الردود
         </div>
       )}
       <div className="flex flex-1 flex-col">

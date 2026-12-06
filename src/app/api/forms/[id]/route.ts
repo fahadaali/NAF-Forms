@@ -32,12 +32,12 @@ export async function PATCH(
     const clean = slugify(String(body.slug));
     if (clean !== String(body.slug).trim().toLowerCase())
       return NextResponse.json(
-        { error: "الرابط يجب أن يحتوي حروفًا إنجليزية وأرقامًا وشرطات فقط" },
+        { error: "يقبل الرابط حروفاً إنجليزية وأرقاماً وشرطات فقط" },
         { status: 400 }
       );
     if (!(await isSlugAvailable(clean, formId)))
       return NextResponse.json(
-        { error: "هذا الرابط مستخدم في نموذج آخر" },
+        { error: "هذا الرابط مستخدم في نموذج آخر. اختر رابطاً آخر" },
         { status: 409 }
       );
     data.slug = clean;

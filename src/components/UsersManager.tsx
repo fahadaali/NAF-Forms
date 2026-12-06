@@ -1,4 +1,5 @@
 "use client";
+import { Clock, Plus } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
@@ -134,7 +135,8 @@ export default function UsersManager({
             </select>
           </div>
           <Button disabled={busy || !email} onClick={add}>
-            + إضافة
+            <Plus className="size-4" aria-hidden="true" />
+            إضافة
           </Button>
         </div>
         {error && (
@@ -162,7 +164,10 @@ export default function UsersManager({
                 {u.id === meId && (
                   <Badge variant="primary">أنت</Badge>
                 )}
-                <Badge>بانتظار أول دخول</Badge>
+                <Badge className="gap-1">
+                  <Clock className="size-3.5" aria-hidden="true" />
+                  بانتظار أول دخول
+                </Badge>
               </div>
             </div>
             <div className="flex items-center gap-2">

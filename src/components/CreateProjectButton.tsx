@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,7 +45,10 @@ export default function CreateProjectButton() {
   return (
     <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
       <DialogTrigger asChild>
-        <Button>+ مشروع جديد</Button>
+        <Button>
+          <Plus className="size-4" aria-hidden="true" />
+          مشروع جديد
+        </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>

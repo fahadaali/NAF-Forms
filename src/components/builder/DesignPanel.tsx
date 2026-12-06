@@ -11,7 +11,7 @@ import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
 import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { CircleAlert, CircleCheck, Plus } from "lucide-react";
 import { ownerTheme, themeContrastErrors, type OwnerTheme } from "@/lib/form-theme";
 import { apiFetch } from "@/lib/api-client";
 
@@ -101,7 +101,7 @@ export default function DesignPanel({
             )}
           </div>
           <div className="sm:col-span-2">
-            <label className="label">رابط مقطع يوتيوب (يُعرض داخل صفحة التقديم)</label>
+            <label className="label">رابط مقطع يوتيوب (يُعرض داخل صفحة النموذج)</label>
             <Input
               dir="ltr"
               placeholder="https://youtube.com/watch?v=..."
@@ -172,10 +172,10 @@ export default function DesignPanel({
             })
           }
         >
-          + إضافة رابط
+          <Plus className="inline size-4" aria-hidden="true" /> إضافة رابط
         </button>
 
-        <label className="label mt-5">ملفات للعرض/التنزيل داخل الصفحة</label>
+        <label className="label mt-5">ملفات تُعرض أو تُنزَّل من الصفحة</label>
         <div className="space-y-2">
           {(content.files || []).map((f, i) => (
             <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
@@ -189,7 +189,7 @@ export default function DesignPanel({
                     patch({ content: { ...content, files } });
                   }}
                 />
-                يمكن تنزيله
+                قابل للتنزيل
               </label>
               <button
                 className="px-2 text-destructive-strong"
@@ -208,7 +208,7 @@ export default function DesignPanel({
           ))}
         </div>
         <label className="mt-2 inline-block cursor-pointer text-sm font-medium text-primary hover:underline">
-          + رفع ملف
+          <Plus className="inline size-4" aria-hidden="true" /> رفع ملف
           <input
             type="file"
             className="hidden"
@@ -253,7 +253,7 @@ export default function DesignPanel({
             checked={!!after.showScore}
             onChange={(e) => patch({ afterSubmit: { ...after, showScore: e.target.checked } })}
           />
-          إظهار الدرجة بعد التسليم (للاختبارات)
+          إظهار الدرجة بعد الإرسال (للاختبارات)
         </label>
         <label className="label mt-4">رابط إعادة التوجيه بعد الإرسال (اختياري)</label>
         <Input
@@ -268,20 +268,20 @@ export default function DesignPanel({
 
       {/* السلوك */}
       <Card className="p-5">
-        <SectionHead icon="gear">سلوك صفحة التقديم</SectionHead>
+        <SectionHead icon="gear">سلوك صفحة النموذج</SectionHead>
         <div className="space-y-2 text-sm">
           <Toggle
-            label="عرض سؤال واحد في كل بطاقة"
+            label="عرض سؤال واحد في كل صفحة"
             checked={behavior.oneQuestionPerCard !== false}
             onChange={(v) => patch({ behavior: { ...behavior, oneQuestionPerCard: v } })}
           />
           <Toggle
-            label="السماح بالرجوع للسؤال السابق"
+            label="السماح بالرجوع إلى السؤال السابق"
             checked={behavior.allowBack !== false}
             onChange={(v) => patch({ behavior: { ...behavior, allowBack: v } })}
           />
           <Toggle
-            label="إظهار شريط التقدم"
+            label="إظهار شريط التقدّم"
             checked={behavior.showProgress !== false}
             onChange={(v) => patch({ behavior: { ...behavior, showProgress: v } })}
           />
@@ -291,14 +291,14 @@ export default function DesignPanel({
             onChange={(v) => patch({ behavior: { ...behavior, autoAdvance: v } })}
           />
           <Toggle
-            label="السماح بحفظ الإجابات ومتابعتها لاحقًا برابط"
+            label="السماح بحفظ الإجابات ومتابعتها لاحقاً برابط"
             checked={!!behavior.allowSaveResume}
             onChange={(v) =>
               patch({ behavior: { ...behavior, allowSaveResume: v } })
             }
           />
           <Toggle
-            label="طلب بريد المستفيد قبل البدء"
+            label="طلب بريد المجيب قبل البدء"
             checked={!!behavior.collectEmail}
             onChange={(v) => patch({ behavior: { ...behavior, collectEmail: v } })}
           />
@@ -309,12 +309,12 @@ export default function DesignPanel({
       <Card className="p-5">
         <SectionHead icon="lock">الوصول والخصوصية</SectionHead>
         <p className="mb-3 text-sm text-muted-foreground">
-          اترك الحقل فارغًا لجعل النموذج متاحًا للجميع، أو حدّد كلمة مرور لحمايته.
+          اترك الحقل فارغاً لجعل النموذج متاحاً للجميع، أو حدّد كلمة مرور لحمايته.
         </p>
         <label className="label">كلمة مرور النموذج</label>
         <Input
           dir="ltr"
-          placeholder="بدون كلمة مرور"
+          placeholder="بلا كلمة مرور"
           value={settings.access?.password || ""}
           onChange={(e) =>
             patch({ access: { ...settings.access, password: e.target.value } })
@@ -322,7 +322,7 @@ export default function DesignPanel({
         />
         <div className="mt-3">
           <Toggle
-            label="منع تكرار التقديم بنفس البريد الإلكتروني"
+            label="منع تكرار الإرسال بالبريد الإلكتروني نفسه"
             checked={!!settings.access?.oneResponsePerEmail}
             onChange={(v) =>
               patch({
@@ -336,18 +336,18 @@ export default function DesignPanel({
           />
           {settings.access?.oneResponsePerEmail && (
             <p className="mt-1 text-xs text-muted-foreground">
-              يتطلب جمع بريد المستفيد (مُفعّل تلقائيًا).
+              يتطلّب جمع بريد المجيب، ويُفعَّل تلقائياً.
             </p>
           )}
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="label">حد أقصى لعدد الردود</label>
+            <label className="label">حدّ أقصى لعدد الردود</label>
             <Input
               type="number"
               min={0}
-              placeholder="بلا حد"
+              placeholder="بلا حدّ"
               value={settings.limits?.maxResponses ?? ""}
               onChange={(e) =>
                 patch({
@@ -379,9 +379,9 @@ export default function DesignPanel({
 
       {/* الإشعارات */}
       <Card className="p-5">
-        <SectionHead icon="bell">إشعار بريد عند وصول رد</SectionHead>
+        <SectionHead icon="bell">إشعار بالبريد عند وصول ردّ</SectionHead>
         <p className="mb-3 text-sm text-muted-foreground">
-          أدخل بريدًا لاستقبال إشعار عند كل رد جديد (يتطلب ضبط SMTP في الخادم).
+          بريدٌ يصله إشعار مع كل ردّ جديد.
         </p>
         <label className="label">بريد الإشعارات</label>
         <Input
@@ -403,12 +403,12 @@ export default function DesignPanel({
           }
         />
         <p className="mt-1 text-xs text-muted-foreground">
-          يُرسل بيانات كل رد إلى هذا الرابط (يعمل مع Slack/Zapier وغيرها).
+          تُرسَل بيانات كل ردّ إلى هذا الرابط، ويعمل مع Slack وZapier وغيرهما.
         </p>
 
         <div className="mt-4">
           <Toggle
-            label="إرسال رسالة تأكيد للمستفيد بعد التقديم"
+            label="إرسال رسالة تأكيد إلى المجيب بعد الإرسال"
             checked={!!settings.notify?.confirmToRespondent}
             onChange={(v) =>
               patch({ notify: { ...settings.notify, confirmToRespondent: v } })
@@ -452,11 +452,11 @@ export default function DesignPanel({
           <SectionHead icon="edit">إعدادات الاختبار</SectionHead>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="label">مدة الاختبار (دقائق)</label>
+              <label className="label">مدة الاختبار (بالدقائق)</label>
               <Input
                 type="number"
                 min={0}
-                placeholder="بلا حد"
+                placeholder="بلا حدّ"
                 value={exam.timeLimitMin ?? ""}
                 onChange={(e) =>
                   patch({
@@ -473,7 +473,7 @@ export default function DesignPanel({
               <Input
                 type="number"
                 min={0}
-                placeholder="بدون"
+                placeholder="بلا"
                 value={exam.passScore ?? ""}
                 onChange={(e) =>
                   patch({
@@ -487,7 +487,7 @@ export default function DesignPanel({
             </div>
             <div>
               <label className="label">
-                عدد الأسئلة المعروضة (بنك أسئلة عشوائي)
+                عدد الأسئلة المعروضة من بنك الأسئلة
               </label>
               <Input
                 type="number"
@@ -506,7 +506,7 @@ export default function DesignPanel({
                 }
               />
               <p className="mt-1 text-xs text-muted-foreground">
-                يُختار هذا العدد عشوائيًا من أسئلة الاختبار لكل مستفيد.
+                يُختار هذا العدد عشوائياً من أسئلة الاختبار لكل مجيب.
               </p>
             </div>
             <div>
@@ -514,7 +514,7 @@ export default function DesignPanel({
               <Input
                 type="number"
                 min={0}
-                placeholder="بلا حد"
+                placeholder="بلا حدّ"
                 value={exam.maxAttempts ?? ""}
                 onChange={(e) =>
                   patch({
@@ -526,7 +526,7 @@ export default function DesignPanel({
                 }
               />
               <p className="mt-1 text-xs text-muted-foreground">
-                يتطلّب تفعيل «طلب بريد المستفيد قبل البدء».
+                يتطلّب تفعيل «طلب بريد المجيب قبل البدء».
               </p>
             </div>
           </div>
@@ -540,7 +540,7 @@ export default function DesignPanel({
                   patch({ exam: { ...exam, certificate: e.target.checked } })
                 }
               />
-              إصدار شهادة قابلة للطباعة للناجحين
+              إصدار شهادة إتمام قابلة للطباعة لمن اجتاز
             </label>
             {exam.certificate && (
               <div className="mt-2">
@@ -559,12 +559,12 @@ export default function DesignPanel({
           </div>
           <div className="mt-3 space-y-2">
             <Toggle
-              label="خلط ترتيب الأسئلة عشوائيًا"
+              label="ترتيب الأسئلة عشوائياً"
               checked={!!exam.shuffle}
               onChange={(v) => patch({ exam: { ...exam, shuffle: v } })}
             />
             <Toggle
-              label="إظهار الإجابات الصحيحة بعد التسليم"
+              label="إظهار الإجابات الصحيحة بعد الإرسال"
               checked={!!exam.showAnswers}
               onChange={(v) => patch({ exam: { ...exam, showAnswers: v } })}
             />
@@ -689,7 +689,7 @@ function IntegrationsPanel({
                   })
                 }
               >
-                تدوير
+                تدوير الرمز
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">الاستخدام:</p>
@@ -698,7 +698,7 @@ function IntegrationsPanel({
             </code>
             <p className="text-xs text-muted-foreground">
               تدعم <bdi>?limit=</bdi> و<bdi>?since=</bdi> (تاريخ <bdi>ISO</bdi>).
-              الرمز سرّي ولا يُرسل لصفحة التعبئة.
+              الرمز سرّي، ولا يصل إلى صفحة النموذج.
             </p>
           </div>
         )}
@@ -708,10 +708,10 @@ function IntegrationsPanel({
       <div className="border-t border-border pt-4">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" disabled={busy} onClick={loadLogs}>
-            سجل التسليم
+            سجلّ الإرسال
           </Button>
           <Button variant="outline" size="sm" disabled={busy} onClick={resend}>
-            إعادة إرسال آخر رد (اختبار)
+            إعادة إرسال آخر ردّ للتجربة
           </Button>
           {busy && <span className="text-xs text-muted-foreground">جارٍ…</span>}
           {msg && <span className="text-xs text-muted-foreground">{msg}</span>}
@@ -719,7 +719,7 @@ function IntegrationsPanel({
         {logs && (
           <div className="mt-3 space-y-1.5">
             {logs.length === 0 && (
-              <p className="text-xs text-muted-foreground">لا توجد عمليات تسليم بعد.</p>
+              <p className="text-xs text-muted-foreground">لم يُرسَل أي ردّ إلى الوجهات بعد. يظهر هنا كل إرسال.</p>
             )}
             {logs.map((l) => (
               <div

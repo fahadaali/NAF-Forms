@@ -40,7 +40,7 @@ export async function POST(
   // تحديد معدّل الإرسال لكل عنوان IP
   if (!rateLimit(`submit:${clientIp(req)}`))
     return NextResponse.json(
-      { error: "محاولات كثيرة، حاول لاحقًا" },
+      { error: "طلبات كثيرة في وقت قصير. أعد المحاولة بعد قليل" },
       { status: 429 }
     );
 
@@ -52,7 +52,7 @@ export async function POST(
   // لا تُستقبل الردود إلا بعد النشر (المسودة للمعاينة فقط)
   if (form.status !== "PUBLISHED")
     return NextResponse.json(
-      { error: "النموذج لم يُنشر بعد — لا يمكن استقبال الردود" },
+      { error: "لم يُنشر النموذج بعد، فلا يستقبل الردود" },
       { status: 403 }
     );
 
@@ -98,7 +98,7 @@ export async function POST(
     );
     if (already)
       return NextResponse.json(
-        { error: "سبق أن قدّمت ردًا بهذا البريد" },
+        { error: "سبق أن أرسلت ردّاً بهذا البريد. يقبل النموذج ردّاً واحداً لكل بريد" },
         { status: 409 }
       );
   }
@@ -110,7 +110,7 @@ export async function POST(
     if (used >= maxAttempts)
       return NextResponse.json(
         {
-          error: `استنفدت عدد المحاولات المسموح (${maxAttempts})`,
+          error: `استُنفدت المحاولات المسموحة لهذا البريد. الحدّ الأقصى: ${formatNumber(maxAttempts)}`,
         },
         { status: 409 }
       );
@@ -134,7 +134,7 @@ export async function POST(
       const elapsed = (Date.now() - startedAt.getTime()) / 1000;
       if (elapsed > limitMin * 60 + 60)
         return NextResponse.json(
-          { error: "انتهى وقت الاختبار" },
+          { error: "انتهت مدة الاختبار" },
           { status: 403 }
         );
     }
@@ -166,7 +166,7 @@ export async function POST(
     );
     if (valid.length < Math.min(wantCount, totalInputs))
       return NextResponse.json(
-        { error: "قائمة الأسئلة غير مكتملة" },
+        { error: "لم تصل قائمة الأسئلة المعروضة كاملة. أعد تحميل الصفحة ثم أعد الإرسال" },
         { status: 400 }
       );
     askedIds = new Set(valid);
@@ -214,7 +214,7 @@ export async function POST(
         if (!Number.isFinite(max) || max <= 0) continue;
         if ((counts[qid]?.[option] || 0) >= max)
           return NextResponse.json(
-            { error: `اكتمل العدد المتاح للخيار «${option}»` },
+            { error: `اكتمل العدد المتاح للخيار «${option}». اختر خياراً آخر` },
             { status: 409 }
           );
       }
@@ -277,16 +277,16 @@ export async function POST(
     const respCount = await countResponses(form.id);
     void sendMail({
       to: notifyTo,
-      subject: `رد جديد على «${form.title}»`,
+      subject: `ردّ جديد على «${form.title}»`,
       // قالب بريد: القيم الحرفية هنا استثناءُ القاعدة ١ الأول — عملاء
       // البريد لا يقرأون متغيّرات CSS. والقيم مهرَّبة: العنوان والبريد
       // يكتبهما مستخدمون. والخط المسجّل في الاستثناء نفسه: Plex عند من ثبّته،
       // وTahoma ثم Arial عند غيره، ولا خطّ يُحمَّل من بعيد في البريد.
       html: `
         <div dir="rtl" style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif">
-          <h2>وصل رد جديد على النموذج «${escapeHtml(form.title)}»</h2>
-          <p>وقت التقديم: ${formatDate(new Date())} ${formatTime(new Date())}</p>
-          ${email ? `<p>بريد المستفيد: ${escapeHtml(email)}</p>` : ""}
+          <h2>وصل ردّ جديد على النموذج «${escapeHtml(form.title)}»</h2>
+          <p>وقت الإرسال: ${formatDate(new Date())} ${formatTime(new Date())}</p>
+          ${email ? `<p>بريد المجيب: ${escapeHtml(email)}</p>` : ""}
           <p>إجمالي الردود الآن: ${formatNumber(respCount)}</p>
         </div>`,
     }).catch(() => {});
@@ -296,9 +296,9 @@ export async function POST(
   if (settings.notify?.confirmToRespondent && email) {
     void sendMail({
       to: email,
-      subject: settings.notify.confirmSubject || `تأكيد استلام ردك — ${form.title}`,
+      subject: settings.notify.confirmSubject || `تأكيد استلام ردّك — ${form.title}`,
       html: `<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif">
-        <p>${escapeHtml(settings.notify.confirmMessage || "تم استلام ردك.")}</p>
+        <p>${escapeHtml(settings.notify.confirmMessage || "تم استلام ردّك.")}</p>
       </div>`,
     }).catch(() => {});
   }

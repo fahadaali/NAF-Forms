@@ -41,7 +41,7 @@ export async function GET(
 ) {
   if (!rateLimit(`api:${clientIp(req)}`, 60, 60_000))
     return NextResponse.json(
-      { error: "طلبات كثيرة، حاول لاحقًا" },
+      { error: "طلبات كثيرة في وقت قصير. أعد المحاولة بعد قليل" },
       { status: 429 }
     );
 
@@ -61,7 +61,7 @@ export async function GET(
   const auth = req.headers.get("authorization") || "";
   const provided = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!(await timingSafeEqualAsync(provided, token)))
-    return NextResponse.json({ error: "رمز غير صحيح" }, { status: 401 });
+    return NextResponse.json({ error: "رمز الوصول غير صحيح" }, { status: 401 });
 
   // الرمز يتبع وصول مالكه: من سُحب وصولُه مركزياً لا تُقرأ ردودُه بمفتاحه.
   if (!(await isOwnerActive(form.ownerId)))

@@ -20,7 +20,7 @@ export async function POST(
 ) {
   if (!rateLimit(`verify:${clientIp(req)}`, 10, 60_000))
     return NextResponse.json(
-      { error: "محاولات كثيرة، حاول لاحقًا" },
+      { error: "طلبات كثيرة في وقت قصير. أعد المحاولة بعد قليل" },
       { status: 429 }
     );
 

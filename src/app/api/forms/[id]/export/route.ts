@@ -38,8 +38,8 @@ export async function GET(
     for (const a of r.answers) byQ[a.questionId] = safeParse(a.value, "");
     const meta = safeParse<any>(r.meta, {});
     const record: Record<string, any> = {
-      "رقم الرد": r.id,
-      "تاريخ ووقت التقديم": formatDateTime(r.submittedAt),
+      "رقم الردّ": r.id,
+      "وقت الإرسال": formatDateTime(r.submittedAt),
     };
     if (meta.email) record["البريد الإلكتروني"] = meta.email;
     if (form.type === "EXAM")
@@ -82,7 +82,7 @@ export async function GET(
   // اسم ملف آمن للترويسة (ASCII) مع نسخة UTF-8 وفق RFC 5987
   const disposition = (ext: string) =>
     `attachment; filename="responses-${form.id}.${ext}"; filename*=UTF-8''${encodeURIComponent(
-      `ردود-${form.slug}.${ext}`
+      `الردود-${form.title.replace(/[\\/:*?"<>|]/g, "-")}.${ext}`
     )}`;
 
   if (format === "json") {
@@ -98,8 +98,8 @@ export async function GET(
   // (عمود البريد يظهر فقط إن وُجد في الردود المُصدَّرة بعد التصفية)
   const hasEmail = rows.some((r) => r["البريد الإلكتروني"]);
   const headers = [
-    "رقم الرد",
-    "تاريخ ووقت التقديم",
+    "رقم الردّ",
+    "وقت الإرسال",
     ...(hasEmail ? ["البريد الإلكتروني"] : []),
     ...(form.type === "EXAM" ? ["الدرجة"] : []),
     "الحالة",

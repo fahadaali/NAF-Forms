@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { nanoid } from "nanoid";
 import { saveFile } from "@/lib/storage";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { formatNumber } from "@/lib/naf-format";
 
 export const runtime = "nodejs";
 
@@ -42,18 +43,18 @@ const BLOCKED_EXT = /\.(svgz?|html?|xht(ml)?|xml|js|mjs|mhtml?)$/i;
 export async function POST(req: Request) {
   if (!rateLimit(`upload:${clientIp(req)}`, 20, 60_000))
     return NextResponse.json(
-      { error: "محاولات رفع كثيرة، حاول لاحقًا" },
+      { error: "طلبات كثيرة في وقت قصير. أعد المحاولة بعد قليل" },
       { status: 429 }
     );
 
   const form = await req.formData();
   const file = form.get("file") as File | null;
   if (!file) {
-    return NextResponse.json({ error: "لا يوجد ملف" }, { status: 400 });
+    return NextResponse.json({ error: "لم يصل ملف. اختر ملفاً ثم أعد الرفع" }, { status: 400 });
   }
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
-      { error: `حجم الملف يتجاوز الحد الأقصى (${MAX_BYTES / 1024 / 1024}MB)` },
+      { error: `حجم الملف يتجاوز الحدّ المسموح: ${formatNumber(MAX_BYTES / 1024 / 1024)} ميغابايت` },
       { status: 413 }
     );
   }

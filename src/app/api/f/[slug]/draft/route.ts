@@ -11,7 +11,7 @@ export async function POST(
 ) {
   if (!rateLimit(`draft:${clientIp(req)}`, 20, 60_000))
     return NextResponse.json(
-      { error: "محاولات كثيرة، حاول لاحقًا" },
+      { error: "طلبات كثيرة في وقت قصير. أعد المحاولة بعد قليل" },
       { status: 429 }
     );
 
@@ -19,11 +19,11 @@ export async function POST(
   if (!form)
     return NextResponse.json({ error: "النموذج غير موجود" }, { status: 404 });
   if (form.status !== "PUBLISHED")
-    return NextResponse.json({ error: "النموذج لم يُنشر بعد" }, { status: 403 });
+    return NextResponse.json({ error: "لم يُنشر النموذج بعد، فلا يستقبل الردود" }, { status: 403 });
 
   const settings = parseSettings(form.settings);
   if (!settings.behavior?.allowSaveResume)
-    return NextResponse.json({ error: "الحفظ غير مفعّل" }, { status: 403 });
+    return NextResponse.json({ error: "حفظ الإجابات ومتابعتها لاحقاً غير مفعّل في هذا النموذج" }, { status: 403 });
 
   const body = await req.json().catch(() => ({}));
   const token = await saveDraft(
@@ -41,7 +41,7 @@ export async function GET(
 ) {
   const token = new URL(req.url).searchParams.get("token") || "";
   if (!token)
-    return NextResponse.json({ error: "رمز مفقود" }, { status: 400 });
+    return NextResponse.json({ error: "رابط المتابعة ناقص. افتح الرابط كاملاً كما وصلك" }, { status: 400 });
 
   const form = await getFormBySlug((await params).slug);
   if (!form)
@@ -49,7 +49,7 @@ export async function GET(
 
   const draft = await getDraft(form.id, token);
   if (!draft)
-    return NextResponse.json({ error: "المسودّة غير موجودة" }, { status: 404 });
+    return NextResponse.json({ error: "المسودة غير موجودة. ابدأ التعبئة من جديد" }, { status: 404 });
 
   let answers: Record<string, any> = {};
   try {

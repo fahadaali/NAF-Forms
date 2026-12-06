@@ -12,10 +12,10 @@ export default function NotFound() {
         </div>
         <h1 className="text-2xl font-bold">الصفحة غير موجودة</h1>
         <p className="mt-2 text-muted-foreground">
-          تعذّر العثور على ما تبحث عنه — ربما حُذف النموذج أو المشروع.
+          ربما حُذف النموذج أو المشروع.
         </p>
         <Link href="/" className={cn(buttonVariants(), "mt-6")}>
-          رجوع للرئيسية
+          رجوع إلى المشاريع
         </Link>
       </div>
     </div>

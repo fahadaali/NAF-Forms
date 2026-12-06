@@ -410,10 +410,10 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 ? "جارٍ الحفظ…"
                 : dirty
                 ? autoSave
-                  ? "سيُحفظ تلقائيًا…"
+                  ? "سيُحفظ تلقائياً"
                   : "تغييرات غير محفوظة"
                 : savedAt
-                ? `حُفظ ${isolate(savedAt)}`
+                ? `آخر حفظ: ${isolate(savedAt)}`
                 : ""}
             </span>
             <IconTip label={autoSave ? "إيقاف الحفظ التلقائي" : "تفعيل الحفظ التلقائي"}>
@@ -490,7 +490,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 </div>
                 <textarea
                   className={cn(inputVariants(), "h-auto py-2")}
-                  placeholder="وصف النموذج (يظهر للمستفيد في البداية)"
+                  placeholder="وصف النموذج (يظهر للمجيب في البداية)"
                   value={description}
                   onChange={(e) => {
                     setDescription(e.target.value);
@@ -501,7 +501,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
 
               {questions.length === 0 && (
                 <Card className="grid place-items-center p-10 text-center text-muted-foreground">
-                  ابدأ بإضافة أول عنصر من قائمة العناصر
+                  لا أسئلة بعد. ابدأ بإضافة أول عنصر من قائمة العناصر.
                 </Card>
               )}
 
@@ -556,7 +556,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
             <Card className="p-6">
               <h3 className="mb-2 font-bold">حالة النموذج</h3>
               <p className="mb-4 text-sm text-muted-foreground">
-                لا يمكن استقبال الردود إلا بعد نشر النموذج.
+                لا يستقبل النموذج الردود إلا بعد نشره.
               </p>
               <div className="flex gap-2">
                 <Button
@@ -580,7 +580,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               </div>
             </Card>
             <Card className="p-6">
-              <h3 className="mb-2 font-bold">رابط التقديم</h3>
+              <h3 className="mb-2 font-bold">رابط النموذج</h3>
               <div className="flex gap-2">
                 <Input dir="ltr" readOnly value={publicUrl} />
                 <Button variant="outline"
@@ -615,7 +615,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 حروف إنجليزية وأرقام وشرطات فقط. تغيير الرابط يُبطل الروابط
-                المنشورة سابقًا.
+                المنشورة سابقاً.
               </p>
               {slugMsg && (
                 <p
@@ -636,7 +636,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 target="_blank"
                 className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
-                فتح صفحة التقديم
+                فتح صفحة النموذج
                 <Icon name="external-link" className="h-4 w-4" />
               </Link>
             </Card>
