@@ -1,4 +1,5 @@
 "use client";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { inRiyadhDayRange } from "@/lib/day-range";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DateRangePicker } from "@/components/ui/date-picker";
@@ -15,7 +16,7 @@ import {
   REVIEW_STATUS_LABELS,
 } from "@/lib/review";
 import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FilterChip } from "@/components/ui/filter-chip";
 import { ReviewStatusBadge } from "@/components/FormBadges";
@@ -27,14 +28,6 @@ import {
   TableHeader,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 
 export interface QuestionStat {
@@ -103,7 +96,6 @@ export default function ResponsesDashboard({
   const [tab, setTab] = useState<"summary" | "individual">("summary");
   const [busy, setBusy] = useState<string | null>(null);
   // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
-  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -168,7 +160,13 @@ export default function ResponsesDashboard({
   }
 
   async function deleteResponse(id: string) {
-    setPendingDelete(null);
+    const ok = await confirmDialog({
+      title: "حذف الردّ",
+      description: "سيُحذف هذا الردّ وكل إجاباته. لا يمكن التراجع عن هذا.",
+      confirmLabel: "حذف",
+      destructive: true,
+    });
+    if (!ok) return;
     setBusy(id);
     await apiFetch(`/api/responses/${id}`, { method: "DELETE" });
     setBusy(null);
@@ -177,24 +175,8 @@ export default function ResponsesDashboard({
 
   return (
     <div>
-      <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>حذف الردّ</DialogTitle>
-            <DialogDescription>سيُحذف هذا الردّ وكل إجاباته. لا يمكن التراجع عن هذا.</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPendingDelete(null)}>
-              إلغاء
-            </Button>
-            <Button variant="destructive" onClick={() => pendingDelete && deleteResponse(pendingDelete)}>
-              حذف
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
       {/* بطاقات إحصائية */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 @workspace-grid:grid-cols-3">
         <StatCard featured label="إجمالي الردود" value={formatNumber(total)} />
         <StatCard
           label="آخر ردّ"
@@ -291,7 +273,7 @@ export default function ResponsesDashboard({
 
           {/* تصفية حسب حالة المراجعة */}
           {statusCounts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {/* شرائح التصفية من السجلّ (FilterChip): المختارة بـaria-pressed، والعدد
                   منسَّقاً من naf-format. */}
               <FilterChip
@@ -351,7 +333,7 @@ export default function ResponsesDashboard({
                     <Icon name="printer" className="h-4 w-4" /> طباعة
                   </a>
                   <button
-                    onClick={() => setPendingDelete(r.id)}
+                    onClick={() => deleteResponse(r.id)}
                     disabled={busy === r.id}
                     className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-destructive-strong hover:bg-destructive-soft disabled:opacity-50"
                   >
@@ -370,7 +352,7 @@ export default function ResponsesDashboard({
                   الدرجة: <bdi>{r.score}</bdi>
                 </div>
               )}
-              <dl className="grid gap-2 sm:grid-cols-2">
+              <dl className="grid gap-2 @workspace-grid:grid-cols-2">
                 {r.cells.map((c, j) => (
                   <div key={j} className="rounded-md bg-muted p-3">
                     <dt className="text-xs font-medium text-muted-foreground">{c.label}</dt>
@@ -430,7 +412,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
       </div>
 
       {(q.kind === "distribution" || q.kind === "numeric") && q.buckets && (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-4 @workspace-grid:flex-row @workspace-grid:items-center">
           {q.kind === "distribution" && q.answered > 0 && (
             <Donut data={q.buckets} />
           )}
@@ -463,7 +445,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
       )}
 
       {(q.kind === "text" || q.kind === "file" || q.kind === "location") && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {q.samples && q.samples.length > 0 ? (
             q.samples.map((s, i) => (
               <div key={i} className="rounded-md bg-muted px-3 py-2 text-sm">
@@ -535,8 +517,8 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
       </svg>
       <div className="space-y-0.5 text-xs">
         {segments.map((s, i) => (
-          <div key={i} className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
+          <div key={i} className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-sm" style={{ background: s.color }} />
             <span className="max-w-30 truncate">{s.label}</span>
             <span className="text-muted-foreground">
               <bdi>{formatPercent(s.pct)}</bdi>
@@ -827,7 +809,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
       <h3 className="mb-4 flex items-center gap-2 font-bold">
         <Icon name="completion" className="h-5 w-5 text-primary" /> تحليلات الإكمال
       </h3>
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 @workspace-grid:grid-cols-4">
         <Metric label="بدأوا التعبئة" value={formatNumber(funnel.started)} />
         <Metric label="أكملوا" value={formatNumber(funnel.completed)} />
         <Metric
@@ -851,13 +833,13 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
           <p className="mb-2 text-sm font-semibold text-foreground">
             نقاط التوقّف: آخر سؤال بلغه من لم يُكمل
           </p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {funnel.dropOff.map((d, i) => (
               <div key={i} className="flex items-center gap-2 text-sm">
                 <span className="w-40 shrink-0 truncate text-muted-foreground">
                   {d.label}
                 </span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
                     className="h-full rounded-full bg-warning"
                     style={{ width: `${(d.count / maxDrop) * 100}%` }}
@@ -891,7 +873,7 @@ function TimelineChart({ data }: { data: { label: string; count: number }[] }) {
       <h3 className="mb-4 flex items-center gap-2 font-bold">
         <Icon name="trend-up" className="h-5 w-5 text-primary" /> الردود عبر الزمن
       </h3>
-      <div className="flex items-end gap-1.5 overflow-x-auto pb-1" style={{ height: 140 }}>
+      <div className="flex items-end gap-2 overflow-x-auto pb-1" style={{ height: 140 }}>
         {data.map((d) => (
           <div key={d.label} className="flex min-w-7 flex-1 flex-col items-center justify-end gap-1">
             <span className="text-xs font-bold text-primary">{d.count}</span>
@@ -917,7 +899,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
           <bdi>{formatNumber(count)}</bdi> (<bdi>{formatPercent(pct)}</bdi>)
         </span>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+      <div className="h-3 overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
       </div>
     </div>

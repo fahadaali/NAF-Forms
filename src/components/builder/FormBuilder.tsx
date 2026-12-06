@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -38,9 +39,8 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
   const [slug, setSlug] = useState(initial.slug);
   const [slugDraft, setSlugDraft] = useState(initial.slug);
   const [savingSlug, setSavingSlug] = useState(false);
-  const [slugMsg, setSlugMsg] = useState<{ ok: boolean; text: string } | null>(
-    null
-  );
+  const [slugMsg, setSlugMsg] = useState<string | null>(null);
+  const notice = useNotice();
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
@@ -315,11 +315,12 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
       const next = fresh?.slug || slugDraft.trim();
       setSlug(next);
       setSlugDraft(next);
-      setSlugMsg({ ok: true, text: "تم تحديث الرابط" });
+      notice.show("تم تحديث الرابط", "success");
       router.refresh();
     } else {
       const d = await res.json().catch(() => ({}));
-      setSlugMsg({ ok: false, text: d.error || "تعذّر تحديث الرابط" });
+      // خطأ الرابط يخصّ الحقل نفسه (الصيغة أو التكرار)، فيبقى تحته.
+      setSlugMsg(d.error || "تعذّر تحديث الرابط");
     }
   }
 
@@ -394,7 +395,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={undo}
                 disabled={!canUndo}
                 aria-label="تراجع"
-                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className="rounded-sm p-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
                 <Icon name="undo" className="h-4 w-4" />
               </button>
@@ -404,7 +405,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={redo}
                 disabled={!canRedo}
                 aria-label="إعادة"
-                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className="rounded-sm p-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
                 <Icon name="redo" className="h-4 w-4" />
               </button>
@@ -431,7 +432,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={() => setAutoSave((v) => !v)}
                 aria-pressed={autoSave}
                 aria-label="الحفظ التلقائي"
-                className={`rounded-sm p-1.5 hover:bg-muted ${
+                className={`rounded-sm p-2 hover:bg-muted ${
                   autoSave ? "text-primary" : "text-muted-foreground"
                 }`}
               >
@@ -440,18 +441,18 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
             </IconTip>
             <Button variant="outline" size="sm"
               onClick={openResponses}
-              className="gap-1.5"
+              className="gap-2"
             >
               <Icon name="chart" className="h-4 w-4" /> الردود
             </Button>
             <Button variant="outline" size="sm"
               onClick={openPreview}
-              className="gap-1.5"
+              className="gap-2"
             >
               <Icon name="eye" className="h-4 w-4" /> معاينة
             </Button>
             <Button size="sm"
-              className="gap-1.5"
+              className="gap-2"
               disabled={saving}
               onClick={() => save()}
             >
@@ -627,16 +628,9 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 المنشورة سابقاً.
               </p>
               {slugMsg && (
-                <p
-                  className={`mt-1 flex items-center gap-1.5 text-sm ${
-                    slugMsg.ok ? "text-success-strong" : "text-destructive-strong"
-                  }`}
-                >
-                  <Icon
-                    name={slugMsg.ok ? "check-circle" : "alert"}
-                    className="h-4 w-4"
-                  />
-                  {slugMsg.text}
+                <p className="mt-1 flex items-center gap-2 text-sm text-destructive-strong">
+                  <Icon name="alert" className="h-4 w-4" />
+                  {slugMsg}
                 </p>
               )}
 

@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
 import { DateTimePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -63,7 +64,7 @@ export default function DesignPanel({
       {/* الألوان */}
       <Card className="p-5">
         <SectionHead icon="palette">الألوان</SectionHead>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 @workspace-grid:grid-cols-4">
           {/* الحقل الفارغ يعني «لم يُختر»: تأخذ الصفحة العامة الرموز. والمنتقي
               يعرض حينها مرآة الرمز الفاتح لأن ‎<input type="color">‎ لا يقبل إلا hex. */}
           <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} error={errorOf("primary")} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
@@ -76,7 +77,7 @@ export default function DesignPanel({
       {/* الغلاف والوسائط */}
       <Card className="p-5">
         <SectionHead icon="image">الغلاف والوسائط</SectionHead>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 @workspace-grid:grid-cols-2">
           <div>
             <label className="label">صورة الغلاف</label>
             <input
@@ -101,7 +102,7 @@ export default function DesignPanel({
               <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-md object-contain" />
             )}
           </div>
-          <div className="sm:col-span-2">
+          <div className="@workspace-grid:col-span-2">
             <label className="label">رابط مقطع يوتيوب (يُعرض داخل صفحة النموذج)</label>
             <Input
               dir="ltr"
@@ -180,7 +181,7 @@ export default function DesignPanel({
         <div className="space-y-2">
           {(content.files || []).map((f, i) => (
             <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
-              <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
+              <span className="flex-1 inline-flex items-center gap-2 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
                 <Checkbox
                   checked={f.downloadable}
@@ -342,7 +343,7 @@ export default function DesignPanel({
           )}
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 @workspace-grid:grid-cols-2">
           <div>
             <label className="label">حدّ أقصى لعدد الردود</label>
             <Input
@@ -452,7 +453,7 @@ export default function DesignPanel({
       {formType === "EXAM" && (
         <Card className="p-5">
           <SectionHead icon="edit">إعدادات الاختبار</SectionHead>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @workspace-grid:grid-cols-2">
             <div>
               <label className="label">مدة الاختبار (بالدقائق)</label>
               <Input
@@ -589,7 +590,7 @@ function IntegrationsPanel({
 }) {
   const [logs, setLogs] = useState<any[] | null>(null);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
+  const notice = useNotice();
 
   async function loadLogs() {
     setBusy(true);
@@ -600,23 +601,24 @@ function IntegrationsPanel({
 
   async function resend() {
     setBusy(true);
-    setMsg("");
     const res = await apiFetch(`/api/forms/${formId}/deliveries`, { method: "POST" });
     const d = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) {
-      setMsg(d.error || "تعذّر الإرسال");
+      notice.show(d.error || "تعذّر الإرسال", "error");
       return;
     }
     const okAll = (d.results || []).every((r: any) => r.ok);
-    setMsg(
-      okAll
-        ? "تم الإرسال"
-        : `فشل بعض الوجهات: ${(d.results || [])
-            .filter((r: any) => !r.ok)
-            .map((r: any) => `${r.kind} (${r.error || r.status})`)
-            .join("، ")}`
-    );
+    // نتيجة الإرسال عابرة من naf-notice، والنبرة صريحة لا تُستنتج من النصّ.
+    if (okAll) notice.show("تم الإرسال", "success");
+    else
+      notice.show(
+        `فشل بعض الوجهات: ${(d.results || [])
+          .filter((r: any) => !r.ok)
+          .map((r: any) => `${r.kind} (${r.error || r.status})`)
+          .join("، ")}`,
+        "error"
+      );
     loadLogs();
   }
 
@@ -716,10 +718,10 @@ function IntegrationsPanel({
             إعادة إرسال آخر ردّ للتجربة
           </Button>
           {busy && <span className="text-xs text-muted-foreground">جارٍ…</span>}
-          {msg && <span className="text-xs text-muted-foreground">{msg}</span>}
+          {notice.view}
         </div>
         {logs && (
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-3 space-y-2">
             {logs.length === 0 && (
               <p className="text-xs text-muted-foreground">لم يُرسَل أي ردّ إلى الوجهات بعد. يظهر هنا كل إرسال.</p>
             )}
@@ -779,7 +781,7 @@ function Color({
         <Input size="sm" dir="ltr" value={value || ""} onChange={(e) => onChange(e.target.value)} />
       </div>
       {error && (
-        <p className="mt-1 flex items-start gap-1.5 text-xs text-destructive-strong">
+        <p className="mt-1 flex items-start gap-2 text-xs text-destructive-strong">
           <CircleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>

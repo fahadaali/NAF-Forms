@@ -35,7 +35,7 @@ export default async function HomePage() {
               لم تُنشئ أي مشروع بعد. ابدأ بأول مشروع.
             </Card>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 @workspace-grid:grid-cols-2 @workspace-columns:grid-cols-3">
               {projects.map((p) => (
                 <Link key={p.id} href={`/projects/${p.id}`} className="group block">
                   <Card className="p-5 transition hover:shadow-md">

@@ -116,7 +116,7 @@ export default function MapPicker({
         type="button"
         onClick={useMyLocation}
         disabled={geoBusy}
-        className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm font-medium hover:border-primary hover:bg-accent disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-3 text-sm font-medium hover:border-primary hover:bg-accent disabled:opacity-60"
       >
         <Icon name="map-pin" className="h-4 w-4" />
         {geoBusy ? "جارٍ تحديد موقعك" : "استخدام موقعي الحالي"}
@@ -149,7 +149,7 @@ export default function MapPicker({
         </div>
       </div>
       {geoError && (
-        <p className="flex items-center gap-1.5 text-sm text-destructive-strong">
+        <p className="flex items-center gap-2 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {geoError}
         </p>
       )}

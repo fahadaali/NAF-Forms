@@ -16,7 +16,7 @@ export default function StarRating({
   const [hover, setHover] = useState(0);
   const active = hover || value;
   return (
-    <div className="flex items-center gap-1.5" dir="ltr">
+    <div className="flex items-center gap-2" dir="ltr">
       {Array.from({ length: max }).map((_, i) => {
         const n = i + 1;
         return (

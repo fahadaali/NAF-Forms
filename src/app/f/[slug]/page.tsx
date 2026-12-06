@@ -62,7 +62,7 @@ export default async function FillPage({
       style={bgStyle(ownerTheme(s.theme).background)}
     >
       {form.status === "DRAFT" && (
-        <div className="flex items-center justify-center gap-2 bg-warning py-1.5 text-center text-sm font-medium text-warning-foreground">
+        <div className="flex items-center justify-center gap-2 bg-warning py-2 text-center text-sm font-medium text-warning-foreground">
           <Icon name="alert" className="h-4 w-4" />
           وضع المعاينة: لم يُنشر النموذج بعد، فلن تُسجَّل الردود
         </div>

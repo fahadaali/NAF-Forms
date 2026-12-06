@@ -1,4 +1,6 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
@@ -10,14 +12,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 export default function FormRowActions({
   formId,
@@ -28,9 +22,7 @@ export default function FormRowActions({
 }) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
+  const notice = useNotice();
 
   function copyLink() {
     const url = `${window.location.origin}/f/${slug}`;
@@ -46,30 +38,30 @@ export default function FormRowActions({
 
   async function saveTemplate() {
     await apiFetch(`/api/forms/${formId}/save-template`, { method: "POST" });
-    setMsg("تم الحفظ كقالب");
-    setTimeout(() => setMsg(""), 2000);
+    // نجاحٌ عابر من naf-notice، لا نصٌّ يبقى بجانب الأزرار.
+    notice.show("تم الحفظ كقالب", "success");
     router.refresh();
   }
 
-  // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
+  // الحذف يُسأل عنه بـ confirmDialog من naf-dialogs (naf-terms §٤ «التأكيدات»).
   async function remove() {
-    setBusy(true);
+    const ok = await confirmDialog({
+      title: "حذف النموذج",
+      description: "سيُحذف النموذج وكل ردوده. لا يمكن التراجع عن هذا.",
+      confirmLabel: "حذف",
+      destructive: true,
+    });
+    if (!ok) return;
     await apiFetch(`/api/forms/${formId}`, { method: "DELETE" });
-    setBusy(false);
-    setConfirmOpen(false);
     router.refresh();
   }
 
   return (
-    <div className="flex items-center gap-1.5">
-      {msg && (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-success-strong">
-          <Icon name="check-circle" className="h-4 w-4" /> {msg}
-        </span>
-      )}
+    <div className="flex items-center gap-2">
+      {notice.view}
       <button
         onClick={copyLink}
-        className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
+        className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted"
         title="نسخ رابط النموذج"
       >
         <Icon name={copied ? "check" : "link"} className="h-4 w-4" />
@@ -90,30 +82,11 @@ export default function FormRowActions({
           <DropdownMenuItem onSelect={saveTemplate}>
             <Icon name="template" className="h-4 w-4" /> حفظ كقالب
           </DropdownMenuItem>
-          <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
+          <DropdownMenuItem variant="destructive" onSelect={remove}>
             <Icon name="trash" className="h-4 w-4" /> حذف
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>حذف النموذج</DialogTitle>
-            <DialogDescription>
-              سيُحذف النموذج وكل ردوده. لا يمكن التراجع عن هذا.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              إلغاء
-            </Button>
-            <Button variant="destructive" disabled={busy} onClick={remove}>
-              حذف
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
