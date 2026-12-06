@@ -61,7 +61,7 @@ export default function ProjectSettings({
             <Icon name="gear" className="h-4 w-4" /> إعدادات المشروع
           </Button>
         </DialogTrigger>
-        <DialogContent className="max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>إعدادات المشروع</DialogTitle>
           </DialogHeader>
@@ -113,7 +113,7 @@ export default function ProjectSettings({
       </Dialog>
 
       <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
-        <DialogContent className="max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>حذف المشروع</DialogTitle>
             <DialogDescription>

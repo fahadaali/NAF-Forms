@@ -178,7 +178,7 @@ export default function ResponsesDashboard({
   return (
     <div>
       <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>حذف الردّ</DialogTitle>
             <DialogDescription>سيُحذف هذا الردّ وكل إجاباته. لا يمكن التراجع عن هذا.</DialogDescription>

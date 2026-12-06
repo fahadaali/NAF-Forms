@@ -93,7 +93,7 @@ export default function UsersManager({
   return (
     <div className="space-y-6">
       <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>حذف التسجيل</DialogTitle>
             <DialogDescription>سيُحذف تسجيل هذا البريد قبل دخوله. لا يمكن التراجع عن هذا.</DialogDescription>
