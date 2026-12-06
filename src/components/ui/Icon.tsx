@@ -24,6 +24,9 @@ import {
   CircleCheck,
   ArrowRight,
   ArrowLeft,
+  ArrowUp,
+  ArrowDown,
+  Medal,
   // §٢ متوسطة الثقة — المعنى واضح والمقابل اجتهاد بين خيارين
   Mail,
   Lock,
@@ -37,7 +40,6 @@ import {
   Link as LinkIcon,
   Image as ImageIcon,
   Signature,
-  Award,
   MapPin,
   // أنواع الأسئلة — جدول «الاستبانات — خاصة بناف» في naf-icons.md
   TextCursorInput,
@@ -70,7 +72,6 @@ import {
   Share2,
   Undo2,
   Redo2,
-  ChevronUp,
   Check,
   TriangleAlert,
   GitBranch,
@@ -110,7 +111,6 @@ const ICONS: Record<string, LucideIcon> = {
   "arrow-right": ArrowRight, // رجوع
   "arrow-left": ArrowLeft, // التالي
   "chevron-down": ChevronDown,
-  "chevron-up": ChevronUp,
 
   // ===== حالات =====
   "check-circle": CircleCheck,
@@ -135,7 +135,7 @@ const ICONS: Record<string, LucideIcon> = {
   pen: Signature, // خطّ يد لا قلم متجهات: الحقل توقيع مكتوب
   // ليست BadgeCheck: شكلها دائرة بعلامة صح، فتلتبس بـ CircleCheck («نشر»)
   // في شاشة البنّاء نفسها. لوح بعلامة صح = إقرار على مستند، شكل مميّز.
-  certificate: Award, // شهادة إتمام — وسام لا علامة صح
+  certificate: Medal, // شهادة إتمام — naf-icons «المحرّر والمشاركة والنتائج»
   "map-pin": MapPin,
   paperclip: Paperclip,
   calendar: Calendar,
@@ -171,6 +171,9 @@ const ICONS: Record<string, LucideIcon> = {
   "q-section": Heading2,
   "q-image": ImageIcon,
   "q-video": Video,
+  // نقل سؤال أو خيار — «نقل لأعلى» و«نقل لأسفل» في naf-icons، لا Chevron.
+  "arrow-up": ArrowUp,
+  "arrow-down": ArrowDown,
 };
 
 /**

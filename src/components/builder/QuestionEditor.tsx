@@ -114,13 +114,13 @@ export default function QuestionEditor({
         )}
         <ToolBtn
           label="نقل لأعلى"
-          icon="chevron-up"
+          icon="arrow-up"
           onClick={() => onMove(-1)}
           disabled={index === 0}
         />
         <ToolBtn
           label="نقل لأسفل"
-          icon="chevron-down"
+          icon="arrow-down"
           onClick={() => onMove(1)}
           disabled={index === total - 1}
         />

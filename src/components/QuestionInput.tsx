@@ -378,7 +378,7 @@ export default function QuestionInput({
                 aria-label="نقل لأعلى"
                 className="rounded-sm px-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
-                <Icon name="chevron-up" className="h-4 w-4" />
+                <Icon name="arrow-up" className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -387,7 +387,7 @@ export default function QuestionInput({
                 aria-label="نقل لأسفل"
                 className="rounded-sm px-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
-                <Icon name="chevron-down" className="h-4 w-4" />
+                <Icon name="arrow-down" className="h-4 w-4" />
               </button>
             </div>
           ))}
