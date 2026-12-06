@@ -6,7 +6,6 @@ import { getMemberIdentity } from "@/lib/members";
 import { H_APPEARANCE, H_SUB } from "@/lib/sso";
 import { listProjects, listRecentForms, listTemplates } from "@/lib/repo";
 import { fetchRailPlatforms } from "@/lib/naf-id";
-import { parseAppearance } from "@/naf/ui/appearance-settings";
 import ShellChrome from "./ShellChrome";
 import type { Crumb, PageWidth } from "@/naf/ui/app-shell";
 
@@ -43,7 +42,9 @@ export default async function AppChrome({
   } catch {
     appearanceClaim = null;
   }
-  const appearance = appearanceClaim ? parseAppearance(appearanceClaim) : null;
+  /* يُمرَّر الادّعاء خاماً ويُحلَّل في الجزء العميل: `parseAppearance` في وحدة
+     `"use client"` من السجلّ، ونداؤها من مكوّن خادم يرمي خطأً فيسقط كل صفحة
+     يحمل رمزها `appearance`. */
 
   const owner = ownerFilter(session);
   const [center, platforms, recent, projects, templates] = await Promise.all([
@@ -64,7 +65,7 @@ export default async function AppChrome({
       email={identity.email ?? undefined}
       center={center}
       platforms={platforms}
-      appearance={appearance}
+      appearanceClaim={appearanceClaim}
       recentForms={recent}
       projects={projects.map((p) => ({ id: p.id, name: p.name }))}
       templates={templates.map((t) => ({
