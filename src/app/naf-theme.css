@@ -870,6 +870,24 @@
   grid-template-columns: minmax(0, 1fr) var(--page-aside);
 }
 
+/* [جديد] العمود الجانبي يلتصق ويتمرّر داخله — قائمة عناصر بجوار محرّر
+   طويل. كتبته منصةٌ ‎calc(100vh-9rem)‎ بيدها. الارتفاع ما يُرى من
+   ‎.naf-content‎ على الحاسب: الشاشة، ناقص حاشيتي الهيكل والمناطق الآمنة،
+   ناقص الترويسة، ناقص حشو المحتوى أعلاه وأسفله. و‎top: 0‎ يكفي: الالتصاق
+   يحترم حشو الحاوية، فيقف العمود حيث بدأ. يُستعمل مع ‎grid-cols-page-aside‎
+   وعند النقطة نفسها (‎lg:‎)، لأن الهيكل على الجوال لا يمرّر ‎.naf-content‎. */
+@utility sticky-page-aside {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: calc(
+    100dvh - 2 * var(--space-3) - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+      - var(--shell-header) - var(--space-6) - var(--space-8)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 /* [جديد] رمز الاستجابة السريعة بمقاسٍ واحد: 224 بكسل (‎14rem‎، مضاعف ٤)،
    يُمسح من شاشة هاتفٍ آخر ويبقى داخل بطاقة على عرض 375. */
 @utility size-qr {

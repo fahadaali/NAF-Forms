@@ -465,7 +465,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
 
       <div>
         {tab === "build" && (
-          <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
+          <div className="grid gap-6 lg:grid-cols-page-aside">
             <div className="space-y-4">
               {/* رأس النموذج */}
               <Card className="border-t-4 border-t-primary p-5">
