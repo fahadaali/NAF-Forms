@@ -159,7 +159,7 @@ border-border
 bg-primary  text-primary-foreground  hover:bg-primary/90
 ```
 
-- Emphasis is `--emphasis` (mint, from the mark), never `--accent` — `accent` is the neutral hover and selected-row surface components already use. Emphasis is for one thing per screen: an improving indicator — which may be a fall, where lower is better — or a new marker. More than one emphasis element visible at once means one is wrong.
+- Emphasis is `--emphasis` (mint, from the mark), never `--accent` — `accent` is the neutral hover and selected-row surface components already use. It is not decoration either: a track is `--muted` (as in `Progress`), a counter or order circle is `--muted` with `--muted-foreground`, and a tinted value chip is `--primary-soft` with `--primary-strong`. Emphasis is for one thing per screen: an improving indicator — which may be a fall, where lower is better — or a new marker. More than one emphasis element visible at once means one is wrong.
 - Never communicate meaning by colour alone — pair status colours with an icon and a label.
 - Light and dark must both work. Test both.
 
