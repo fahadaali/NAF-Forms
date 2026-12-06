@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
 import { confirmDialog } from "@/components/ui/dialogs";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -21,7 +22,7 @@ export default function FormRowActions({
 }) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
-  const [msg, setMsg] = useState("");
+  const notice = useNotice();
 
   function copyLink() {
     const url = `${window.location.origin}/f/${slug}`;
@@ -37,8 +38,8 @@ export default function FormRowActions({
 
   async function saveTemplate() {
     await apiFetch(`/api/forms/${formId}/save-template`, { method: "POST" });
-    setMsg("تم الحفظ كقالب");
-    setTimeout(() => setMsg(""), 2000);
+    // نجاحٌ عابر من naf-notice، لا نصٌّ يبقى بجانب الأزرار.
+    notice.show("تم الحفظ كقالب", "success");
     router.refresh();
   }
 
@@ -57,11 +58,7 @@ export default function FormRowActions({
 
   return (
     <div className="flex items-center gap-1.5">
-      {msg && (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-success-strong">
-          <Icon name="check-circle" className="h-4 w-4" /> {msg}
-        </span>
-      )}
+      {notice.view}
       <button
         onClick={copyLink}
         className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"

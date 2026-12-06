@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
 import { DateTimePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -589,7 +590,7 @@ function IntegrationsPanel({
 }) {
   const [logs, setLogs] = useState<any[] | null>(null);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
+  const notice = useNotice();
 
   async function loadLogs() {
     setBusy(true);
@@ -600,23 +601,24 @@ function IntegrationsPanel({
 
   async function resend() {
     setBusy(true);
-    setMsg("");
     const res = await apiFetch(`/api/forms/${formId}/deliveries`, { method: "POST" });
     const d = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) {
-      setMsg(d.error || "تعذّر الإرسال");
+      notice.show(d.error || "تعذّر الإرسال", "error");
       return;
     }
     const okAll = (d.results || []).every((r: any) => r.ok);
-    setMsg(
-      okAll
-        ? "تم الإرسال"
-        : `فشل بعض الوجهات: ${(d.results || [])
-            .filter((r: any) => !r.ok)
-            .map((r: any) => `${r.kind} (${r.error || r.status})`)
-            .join("، ")}`
-    );
+    // نتيجة الإرسال عابرة من naf-notice، والنبرة صريحة لا تُستنتج من النصّ.
+    if (okAll) notice.show("تم الإرسال", "success");
+    else
+      notice.show(
+        `فشل بعض الوجهات: ${(d.results || [])
+          .filter((r: any) => !r.ok)
+          .map((r: any) => `${r.kind} (${r.error || r.status})`)
+          .join("، ")}`,
+        "error"
+      );
     loadLogs();
   }
 
@@ -716,7 +718,7 @@ function IntegrationsPanel({
             إعادة إرسال آخر ردّ للتجربة
           </Button>
           {busy && <span className="text-xs text-muted-foreground">جارٍ…</span>}
-          {msg && <span className="text-xs text-muted-foreground">{msg}</span>}
+          {notice.view}
         </div>
         {logs && (
           <div className="mt-3 space-y-1.5">

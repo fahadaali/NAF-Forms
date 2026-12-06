@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/notice";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -38,9 +39,8 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
   const [slug, setSlug] = useState(initial.slug);
   const [slugDraft, setSlugDraft] = useState(initial.slug);
   const [savingSlug, setSavingSlug] = useState(false);
-  const [slugMsg, setSlugMsg] = useState<{ ok: boolean; text: string } | null>(
-    null
-  );
+  const [slugMsg, setSlugMsg] = useState<string | null>(null);
+  const notice = useNotice();
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
@@ -315,11 +315,12 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
       const next = fresh?.slug || slugDraft.trim();
       setSlug(next);
       setSlugDraft(next);
-      setSlugMsg({ ok: true, text: "تم تحديث الرابط" });
+      notice.show("تم تحديث الرابط", "success");
       router.refresh();
     } else {
       const d = await res.json().catch(() => ({}));
-      setSlugMsg({ ok: false, text: d.error || "تعذّر تحديث الرابط" });
+      // خطأ الرابط يخصّ الحقل نفسه (الصيغة أو التكرار)، فيبقى تحته.
+      setSlugMsg(d.error || "تعذّر تحديث الرابط");
     }
   }
 
@@ -627,16 +628,9 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 المنشورة سابقاً.
               </p>
               {slugMsg && (
-                <p
-                  className={`mt-1 flex items-center gap-1.5 text-sm ${
-                    slugMsg.ok ? "text-success-strong" : "text-destructive-strong"
-                  }`}
-                >
-                  <Icon
-                    name={slugMsg.ok ? "check-circle" : "alert"}
-                    className="h-4 w-4"
-                  />
-                  {slugMsg.text}
+                <p className="mt-1 flex items-center gap-2 text-sm text-destructive-strong">
+                  <Icon name="alert" className="h-4 w-4" />
+                  {slugMsg}
                 </p>
               )}
 
