@@ -112,7 +112,7 @@ export default function UsersManager({
       <Card className="p-5">
         <h3 className="mb-3 font-bold">تسجيل بريد</h3>
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[220px] flex-1">
+          <div className="min-w-56 flex-1">
             <label className="label">البريد الإلكتروني</label>
             <Input
               dir="ltr"

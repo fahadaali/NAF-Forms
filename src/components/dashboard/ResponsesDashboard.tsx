@@ -541,7 +541,7 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
         {segments.map((s, i) => (
           <div key={i} className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
-            <span className="max-w-[120px] truncate">{s.label}</span>
+            <span className="max-w-30 truncate">{s.label}</span>
             <span className="text-muted-foreground">
               <bdi>{formatPercent(s.pct)}</bdi>
             </span>
@@ -619,7 +619,7 @@ function CrossTab({
         setBId={setBId}
       />
       <div className="mt-4">
-        <Table className="min-w-[420px]">
+        <Table className="min-w-105">
           <TableCaption className="sr-only">
             جدول تقاطعي بين «<bdi>{qa.label}</bdi>» و«<bdi>{qb.label}</bdi>»
           </TableCaption>
@@ -897,7 +897,7 @@ function TimelineChart({ data }: { data: { label: string; count: number }[] }) {
       </h3>
       <div className="flex items-end gap-1.5 overflow-x-auto pb-1" style={{ height: 140 }}>
         {data.map((d) => (
-          <div key={d.label} className="flex min-w-[28px] flex-1 flex-col items-center justify-end gap-1">
+          <div key={d.label} className="flex min-w-7 flex-1 flex-col items-center justify-end gap-1">
             <span className="text-xs font-bold text-primary">{d.count}</span>
             <div
               className="w-full rounded-t-md bg-primary"
