@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Progress } from "@/components/ui/progress";
 import QuestionInput from "@/components/QuestionInput";
 import { Icon } from "@/components/ui/Icon";
 import {
@@ -418,11 +419,6 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining]);
 
-  const progress = useMemo(
-    () => (steps.length ? Math.round(((safeStep + 1) / steps.length) * 100) : 0),
-    [safeStep, steps.length]
-  );
-
   // تسجيل آخر سؤال وُصل إليه (لحساب نقاط التسرّب)
   useEffect(() => {
     if (phase !== "question" || !visitId.current) return;
@@ -772,16 +768,14 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
       />
       {behavior.showProgress !== false && (
         <div className="mx-auto w-full max-w-2xl">
-          <div
-            className="h-1.5 overflow-hidden rounded-full bg-muted"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
+          {/* Progress من السجلّ. ولون صاحب النموذج يصل إلى امتلائه عبر
+              `--primary` على الشريط نفسه — استثناء ألوان الصفحة العامة. */}
+          <Progress
+            value={safeStep + 1}
+            max={steps.length}
             aria-label={`التقدّم: ${safeStep + 1} من ${steps.length}`}
-          >
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%`, ...bgStyle(accent) }} />
-          </div>
+            style={accent ? ({ "--primary": accent } as CSSProperties) : undefined}
+          />
           <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
             <span>
               <bdi>{safeStep + 1}</bdi> من <bdi>{steps.length}</bdi>

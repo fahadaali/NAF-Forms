@@ -1,4 +1,6 @@
 "use client";
+import { StatCard } from "@/components/ui/stat-card";
+import { RatingValue } from "@/components/ui/rating";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
@@ -192,16 +194,15 @@ export default function ResponsesDashboard({
       </Dialog>
       {/* بطاقات إحصائية */}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard icon="chart" label="إجمالي الردود" value={formatNumber(total)} />
+        <StatCard featured label="إجمالي الردود" value={formatNumber(total)} />
         <StatCard
-          icon="clock"
           label="آخر رد"
           value={rows[0]?.submittedAt || "—"}
         />
         {formType === "EXAM" ? (
-          <StatCard icon="target" label="متوسط الدرجات" value={examAvg || "—"} />
+          <StatCard label="متوسط الدرجات" value={examAvg || "—"} />
         ) : (
-          <StatCard icon="list-checks" label="عدد الأسئلة" value={formatNumber(stats.length)} />
+          <StatCard label="عدد الأسئلة" value={formatNumber(stats.length)} />
         )}
       </div>
 
@@ -327,10 +328,10 @@ export default function ResponsesDashboard({
                   {/* التقييم «قيمة» في صفّ: الرقم معزولاً تليه نجمة واحدة ممتلئة
                       (naf-icons «نمط عرض التقييم»). */}
                   {reviewOf(r.id).rating > 0 && (
-                    <span className="inline-flex items-center gap-1 text-sm">
-                      <bdi>{formatNumber(reviewOf(r.id).rating)}</bdi>
-                      <Icon name="star" className="h-4 w-4 fill-current text-warning" />
-                    </span>
+                    <RatingValue
+                      className="text-sm"
+                      value={formatNumber(reviewOf(r.id).rating)}
+                    />
                   )}
                 </span>
                 <div className="flex items-center gap-3">
@@ -417,20 +418,6 @@ export default function ResponsesDashboard({
         </div>
       )}
     </div>
-  );
-}
-
-function StatCard({ icon, label, value }: { icon: string; label: string; value: string }) {
-  return (
-    <Card className="flex items-center gap-4 p-5">
-      <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-primary">
-        <Icon name={icon} className="h-6 w-6" />
-      </span>
-      <div>
-        <div className="text-xs text-muted-foreground">{label}</div>
-        <div className="text-lg font-bold">{value}</div>
-      </div>
-    </Card>
   );
 }
 
