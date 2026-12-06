@@ -96,7 +96,8 @@ export default function ProjectSettings({
             </p>
             <ProjectColorPicker value={color} onChange={setColor} />
           </div>
-          <DialogFooter className="sm:justify-between">
+          {/* داخل نافذة: shell: (900) لا @workspace-*، فالنافذة خارج .naf-content — naf-app-shell.css «المحتوى». */}
+          <DialogFooter className="shell:justify-between">
             <Button
               variant="destructive"
               className="gap-2"
@@ -104,7 +105,7 @@ export default function ProjectSettings({
             >
               <Icon name="trash" className="h-4 w-4" /> حذف المشروع
             </Button>
-            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+            <div className="flex flex-col-reverse gap-3 shell:flex-row">
               <Button variant="outline" onClick={() => setOpen(false)}>
                 إلغاء
               </Button>

@@ -64,7 +64,7 @@ export default function DesignPanel({
       {/* الألوان */}
       <Card className="p-5">
         <SectionHead icon="palette">الألوان</SectionHead>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 @workspace-grid:grid-cols-4">
           {/* الحقل الفارغ يعني «لم يُختر»: تأخذ الصفحة العامة الرموز. والمنتقي
               يعرض حينها مرآة الرمز الفاتح لأن ‎<input type="color">‎ لا يقبل إلا hex. */}
           <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} error={errorOf("primary")} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
@@ -77,7 +77,7 @@ export default function DesignPanel({
       {/* الغلاف والوسائط */}
       <Card className="p-5">
         <SectionHead icon="image">الغلاف والوسائط</SectionHead>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 @workspace-grid:grid-cols-2">
           <div>
             <label className="label">صورة الغلاف</label>
             <input
@@ -102,7 +102,7 @@ export default function DesignPanel({
               <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-md object-contain" />
             )}
           </div>
-          <div className="sm:col-span-2">
+          <div className="@workspace-grid:col-span-2">
             <label className="label">رابط مقطع يوتيوب (يُعرض داخل صفحة النموذج)</label>
             <Input
               dir="ltr"
@@ -343,7 +343,7 @@ export default function DesignPanel({
           )}
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 @workspace-grid:grid-cols-2">
           <div>
             <label className="label">حدّ أقصى لعدد الردود</label>
             <Input
@@ -453,7 +453,7 @@ export default function DesignPanel({
       {formType === "EXAM" && (
         <Card className="p-5">
           <SectionHead icon="edit">إعدادات الاختبار</SectionHead>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @workspace-grid:grid-cols-2">
             <div>
               <label className="label">مدة الاختبار (بالدقائق)</label>
               <Input

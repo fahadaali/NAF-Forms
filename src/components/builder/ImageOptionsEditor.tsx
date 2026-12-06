@@ -34,7 +34,7 @@ export default function ImageOptionsEditor({
   return (
     <div>
       <label className="label">خيارات مصوّرة</label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 @workspace-grid:grid-cols-2">
         {options.map((o, i) => (
           <div key={i} className="rounded-md border border-border p-3">
             <div className="mb-2 grid h-24 place-items-center overflow-hidden rounded-sm bg-muted">

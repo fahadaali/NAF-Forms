@@ -312,7 +312,7 @@ export default function QuestionEditor({
             )}
 
             {q.type === "GRID" && (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 @workspace-grid:grid-cols-2">
                 <OptionsEditor
                   label="الصفوف (العناصر)"
                   options={cfg.rows || []}
@@ -323,7 +323,7 @@ export default function QuestionEditor({
                   options={cfg.cols || []}
                   onChange={(cols) => setCfg({ cols })}
                 />
-                <label className="flex items-center gap-2 text-sm sm:col-span-2">
+                <label className="flex items-center gap-2 text-sm @workspace-grid:col-span-2">
                   <Checkbox
                     checked={!!cfg.multi}
                     onChange={(e) => setCfg({ multi: e.target.checked })}
@@ -760,7 +760,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
     case "ADDRESS": {
       const fields: string[] = cfg.fields || [];
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 @workspace-grid:grid-cols-2">
           {fields.map((f) => (
             <div key={f} className={box}>
               {f}
@@ -892,7 +892,7 @@ function LogicEditor({
           : "إظهار هذا السؤال بشرط"}
       </label>
       {enabled && (
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <div className="mt-3 grid gap-2 @workspace-grid:grid-cols-3">
           <Select
             size="sm"
             value={logic.whenQuestionId}

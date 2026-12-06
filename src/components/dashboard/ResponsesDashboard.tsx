@@ -176,7 +176,7 @@ export default function ResponsesDashboard({
   return (
     <div>
       {/* بطاقات إحصائية */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 @workspace-grid:grid-cols-3">
         <StatCard featured label="إجمالي الردود" value={formatNumber(total)} />
         <StatCard
           label="آخر ردّ"
@@ -352,7 +352,7 @@ export default function ResponsesDashboard({
                   الدرجة: <bdi>{r.score}</bdi>
                 </div>
               )}
-              <dl className="grid gap-2 sm:grid-cols-2">
+              <dl className="grid gap-2 @workspace-grid:grid-cols-2">
                 {r.cells.map((c, j) => (
                   <div key={j} className="rounded-md bg-muted p-3">
                     <dt className="text-xs font-medium text-muted-foreground">{c.label}</dt>
@@ -412,7 +412,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
       </div>
 
       {(q.kind === "distribution" || q.kind === "numeric") && q.buckets && (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-4 @workspace-grid:flex-row @workspace-grid:items-center">
           {q.kind === "distribution" && q.answered > 0 && (
             <Donut data={q.buckets} />
           )}
@@ -809,7 +809,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
       <h3 className="mb-4 flex items-center gap-2 font-bold">
         <Icon name="completion" className="h-5 w-5 text-primary" /> تحليلات الإكمال
       </h3>
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 @workspace-grid:grid-cols-4">
         <Metric label="بدأوا التعبئة" value={formatNumber(funnel.started)} />
         <Metric label="أكملوا" value={formatNumber(funnel.completed)} />
         <Metric

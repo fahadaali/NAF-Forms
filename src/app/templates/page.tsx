@@ -25,7 +25,7 @@ export default async function TemplatesPage() {
             لا قوالب محفوظة بعد. احفظ المحتوى الحالي كقالب.
           </Card>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 @workspace-grid:grid-cols-2 @workspace-columns:grid-cols-3">
             {templates.map((t) => (
               <Card key={t.id} className="p-5">
                 <FormTypeBadge type={t.type} />
