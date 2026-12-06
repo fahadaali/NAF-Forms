@@ -5,6 +5,7 @@ import { REVIEW_STATUS_LABELS } from "@/lib/review";
 import * as XLSX from "xlsx";
 import { safeParse, answerToText, isInputQuestion } from "@/lib/utils";
 import { formatDateTime } from "@/lib/naf-format";
+import { inRiyadhDayRange } from "@/lib/day-range";
 
 export const runtime = "nodejs";
 
@@ -72,10 +73,8 @@ export async function GET(
         if (!hay.includes(query)) return false;
       }
       if (status && row.status !== status) return false;
-      if (from && row.ts < new Date(from).getTime()) return false;
-      // نهاية اليوم المحدد
-      if (to && row.ts > new Date(to).getTime() + 86_399_000) return false;
-      return true;
+      // حدود اليوم بتوقيت الرياض، كما في اللوحة.
+      return inRiyadhDayRange(row.ts, from, to);
     })
     .map(({ record }) => record);
 
