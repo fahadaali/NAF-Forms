@@ -17,13 +17,20 @@ import {
   RefreshCw,
   Paperclip,
   Calendar,
-  Clock,
   Settings,
   Bell,
   ChevronDown,
   CircleCheck,
   ArrowRight,
   ArrowLeft,
+  KeyRound,
+  Table2,
+  Rows3,
+  DoorClosed,
+  FilePen,
+  CirclePercent,
+  Timer,
+  Send,
   ArrowUp,
   ArrowDown,
   Medal,
@@ -36,7 +43,6 @@ import {
   Asterisk,
   GripVertical,
   ChartColumn,
-  Gauge,
   Link as LinkIcon,
   Image as ImageIcon,
   Signature,
@@ -61,11 +67,9 @@ import {
   Hash,
   CircleDot,
   SquareCheck,
-  Table,
   SeparatorHorizontal,
   MapPinHouse,
   TrendingUp,
-  ClipboardList,
   Plug,
   LayoutTemplate,
   Palette,
@@ -114,7 +118,6 @@ const ICONS: Record<string, LucideIcon> = {
 
   // ===== حالات =====
   "check-circle": CircleCheck,
-  clock: Clock,
   lock: Lock,
   alert: TriangleAlert, // «تحذير» مسجَّلة في naf-icons.md
 
@@ -129,7 +132,6 @@ const ICONS: Record<string, LucideIcon> = {
   template: LayoutTemplate, // حفظ كقالب
   grip: GripVertical,
   chart: ChartColumn,
-  gauge: Gauge, // نسبة/معدّل — تحليلات الإكمال
   link: LinkIcon,
   image: ImageIcon,
   pen: Signature, // خطّ يد لا قلم متجهات: الحقل توقيع مكتوب
@@ -140,7 +142,6 @@ const ICONS: Record<string, LucideIcon> = {
   paperclip: Paperclip,
   calendar: Calendar,
   "trend-up": TrendingUp,
-  "clipboard-list": ClipboardList, // تبويب الأسئلة — نموذج لا طبقات
   plug: Plug, // التكاملات الخارجية
   palette: Palette,
   share: Share2, // النشر والمشاركة
@@ -152,7 +153,6 @@ const ICONS: Record<string, LucideIcon> = {
   hash: Hash,
   radio: CircleDot,
   checkbox: SquareCheck,
-  table: Table, // جدول بيانات — الجدول التقاطعي
   "page-break": SeparatorHorizontal, // فاصل بطاقة: خطّ فاصل لا صفوف
   home: MapPinHouse, // ليست House: المسجَّلة تعني «الرئيسية» — معنى مختلف
   /* أنواع الأسئلة بمفاتيح خاصة بها (q-…): بعض أيقوناتها تشترك في الاسم مع معانٍ
@@ -174,6 +174,15 @@ const ICONS: Record<string, LucideIcon> = {
   // نقل سؤال أو خيار — «نقل لأعلى» و«نقل لأسفل» في naf-icons، لا Chevron.
   "arrow-up": ArrowUp,
   "arrow-down": ArrowDown,
+  // naf-icons «المحرّر والمشاركة والنتائج» و«الاستبانات — خاصة بناف».
+  "questions-tab": Rows3,
+  "timer": Timer,
+  "completion": CirclePercent,
+  "crosstab": Table2,
+  "password": KeyRound,
+  "status-closed": DoorClosed,
+  "status-published": Send,
+  "status-draft": FilePen,
 };
 
 /**

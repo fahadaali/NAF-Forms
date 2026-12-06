@@ -35,8 +35,8 @@ export default async function PrintResponsePage({
       <div className="mb-6 border-b border-border pb-4">
         <h1 className="text-2xl font-bold">{form.title}</h1>
         <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-          <Icon name="clock" className="h-4 w-4" />
-          {formatDateTime(response.submittedAt)}
+          {/* وقت وصول الردّ بلا أيقونة — naf-icons «المحرّر والمشاركة والنتائج». */}
+          <bdi>{formatDateTime(response.submittedAt)}</bdi>
           {meta.email ? (
             <>
               <span>·</span>

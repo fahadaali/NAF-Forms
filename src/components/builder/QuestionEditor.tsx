@@ -843,7 +843,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
     case "TIME":
       return (
         <div className={`${box} flex w-32 items-center gap-2`}>
-          <Icon name="clock" className="h-4 w-4" /> --:--
+          <Icon name="q-time" className="h-4 w-4" /> --:--
         </div>
       );
     case "NUMBER":

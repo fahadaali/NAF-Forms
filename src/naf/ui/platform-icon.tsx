@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.22.1 — العنصر «naf-platform-icon».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.27.0 — العنصر «naf-platform-icon».
    منقول كما هو عدا مسارات الاستيراد. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات. */
 import * as React from "react"
@@ -8,14 +8,23 @@ import {
   ClipboardCheck,
   ContactRound,
   FileChartColumn,
+  FileStack,
+  Gavel,
   GraduationCap,
   Headset,
+  HeartHandshake,
+  IdCardLanyard,
   LibraryBig,
+  MessagesSquare,
   Network,
   Package,
   PenTool,
   Radio,
+  SquareKanban,
+  Store,
   UserRoundSearch,
+  Wallet,
+  Warehouse,
   Workflow,
   type LucideIcon,
 } from "lucide-react"
@@ -47,6 +56,15 @@ export const PLATFORM_ICONS = {
   package: Package,
   "pen-tool": PenTool,
   "contact-round": ContactRound,
+  "id-card-lanyard": IdCardLanyard,
+  "square-kanban": SquareKanban,
+  "messages-square": MessagesSquare,
+  "heart-handshake": HeartHandshake,
+  wallet: Wallet,
+  warehouse: Warehouse,
+  store: Store,
+  "file-stack": FileStack,
+  gavel: Gavel,
 } as const satisfies Record<string, LucideIcon>
 
 export type PlatformIconKey = keyof typeof PLATFORM_ICONS

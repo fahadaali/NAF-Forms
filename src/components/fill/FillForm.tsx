@@ -94,7 +94,7 @@ function PasswordGate({
         style={bgStyle(theme.cardBg)}
       >
         <div className="mb-3 flex justify-center text-muted-foreground">
-          <Icon name="lock" className="h-12 w-12" />
+          <Icon name="password" className="h-12 w-12" />
         </div>
         <h1 className="text-xl font-bold">{form.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -790,7 +790,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                 className={`inline-flex items-center gap-1 font-bold ${remaining <= 30 ? "text-destructive-strong" : ""}`}
                 dir="ltr"
               >
-                <Icon name="clock" className="h-4 w-4" />
+                <Icon name="timer" className="h-4 w-4" />
                 <bdi className="tabular-nums">{formatClock(remaining)}</bdi>
               </span>
             )}
