@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import { notFound } from "next/navigation";
 import { getProjectById, listTemplates } from "@/lib/repo";
 import { currentSession, canAccessOwned } from "@/lib/session";
@@ -41,8 +42,7 @@ export default async function ProjectPage({
         <div className="mb-6 flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
             <span
-              className="h-12 w-12 rounded-md"
-              style={{ background: project.color }}
+              className={`h-12 w-12 rounded-md ${PROJECT_COLOR_CLASS[toProjectColor(project.color)]}`}
             />
             <div>
               <h1 className="text-2xl font-bold">{project.name}</h1>

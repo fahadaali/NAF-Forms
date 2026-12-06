@@ -182,7 +182,7 @@ async function main() {
     id: TEMPLATES_PROJECT_ID,
     name: "قوالب النظام",
     description: "قوالب جاهزة للاستخدام السريع",
-    color: "#64748b",
+    color: "chart-1",
   });
 
   for (const t of TEMPLATES) {
