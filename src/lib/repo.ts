@@ -213,6 +213,29 @@ export async function listProjects(ownerId?: string | null) {
   }));
 }
 
+/** أحدث النماذج تعديلاً لقائمة «النماذج» في لوحة الأقسام. المسؤول يرى الكل
+    (ownerId = null)، والعضو نماذجه وحده — قاعدة listProjects نفسها. */
+export async function listRecentForms(ownerId: string | null, limit = 30) {
+  const db = getDb();
+  const rows = ownerId
+    ? await db.all(
+        `SELECT "id", "title", "type", "updatedAt" FROM "Form"
+         WHERE "isTemplate" = 0 AND "ownerId" = ? ORDER BY "updatedAt" DESC LIMIT ?`,
+        [ownerId, limit]
+      )
+    : await db.all(
+        `SELECT "id", "title", "type", "updatedAt" FROM "Form"
+         WHERE "isTemplate" = 0 ORDER BY "updatedAt" DESC LIMIT ?`,
+        [limit]
+      );
+  return rows.map((r: any) => ({
+    id: String(r.id),
+    title: String(r.title ?? ""),
+    type: String(r.type ?? ""),
+    updatedAt: toDate(r.updatedAt).toISOString(),
+  }));
+}
+
 export async function getProjectById(id: string) {
   const db = getDb();
   const p = await db.first(`SELECT * FROM "Project" WHERE "id" = ?`, [id]);
