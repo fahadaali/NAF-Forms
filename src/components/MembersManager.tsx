@@ -1,10 +1,10 @@
 "use client";
+import { Select } from "@/components/ui/select";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { CircleCheck, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { inputVariants } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { formatDate } from "@/lib/naf-format";
@@ -118,9 +118,9 @@ export default function MembersManager({
               <label className="sr-only" htmlFor={`role-${m.userId}`}>
                 الصلاحية
               </label>
-              <select
+              <Select
                 id={`role-${m.userId}`}
-                className={inputVariants({ size: "sm" })}
+                size="sm"
                 value={m.role}
                 disabled={busy === m.userId}
                 onChange={(e) => patch(m.userId, { role: e.target.value })}
@@ -130,7 +130,7 @@ export default function MembersManager({
                     {ROLE_LABEL[r]}
                   </option>
                 ))}
-              </select>
+              </Select>
 
               {/* «سحب» و«منح» زوجٌ مسجَّل. و«تعطيل» ممنوعة هنا صراحةً:
                   توهم بحالة ثالثة بين النشط والمعطّل. */}

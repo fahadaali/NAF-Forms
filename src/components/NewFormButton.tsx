@@ -1,4 +1,5 @@
 "use client";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
@@ -98,24 +99,16 @@ export default function NewFormButton({
                 ))}
               </Select>
             )}
-            <div className="mb-5 flex gap-2 rounded-md bg-muted p-1 text-sm">
-              <button
-                className={`flex-1 rounded-sm py-2 font-medium ${
-                  tab === "blank" ? "bg-card shadow-sm" : "text-muted-foreground"
-                }`}
-                onClick={() => setTab("blank")}
-              >
-                نموذج فارغ
-              </button>
-              <button
-                className={`flex-1 rounded-sm py-2 font-medium ${
-                  tab === "template" ? "bg-card shadow-sm" : "text-muted-foreground"
-                }`}
-                onClick={() => setTab("template")}
-              >
-                من قالب
-              </button>
-            </div>
+            <SegmentedControl
+              className="mb-5"
+              aria-label="إنشاء نموذج"
+              value={tab}
+              onValueChange={setTab}
+              options={[
+                { value: "blank", label: "نموذج فارغ" },
+                { value: "template", label: "من قالب" },
+              ]}
+            />
 
             {tab === "blank" ? (
               <div>
@@ -127,22 +120,17 @@ export default function NewFormButton({
                   placeholder="مثال: استبانة رضا الموظفين"
                   autoFocus
                 />
-                <label className="label">نوع النموذج</label>
-                <div className="mb-5 grid grid-cols-3 gap-2">
-                  {Object.entries(FORM_TYPE_LABELS).map(([k, v]) => (
-                    <button
-                      key={k}
-                      onClick={() => setType(k)}
-                      className={`rounded-sm border px-3 py-3 text-sm font-medium ${
-                        type === k
-                          ? "border-primary bg-accent text-primary"
-                          : "border-border"
-                      }`}
-                    >
-                      {v}
-                    </button>
-                  ))}
-                </div>
+                <p className="label">نوع النموذج</p>
+                <SegmentedControl
+                  className="mb-5"
+                  aria-label="نوع النموذج"
+                  value={type}
+                  onValueChange={setType}
+                  options={Object.entries(FORM_TYPE_LABELS).map(([value, label]) => ({
+                    value,
+                    label,
+                  }))}
+                />
                 <div className="flex justify-end gap-2">
                   <Button variant="outline" onClick={() => setOpen(false)}>
                     إلغاء

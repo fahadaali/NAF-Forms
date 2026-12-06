@@ -1,4 +1,5 @@
 "use client";
+import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,8 +13,7 @@ import DesignPanel from "./DesignPanel";
 import ShareTools from "./ShareTools";
 import { isolate } from "@/lib/naf-format";
 import { Button } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
+import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -488,8 +488,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                     </button>
                   ))}
                 </div>
-                <textarea
-                  className={cn(inputVariants(), "h-auto py-2")}
+                <Textarea
                   placeholder="وصف النموذج (يظهر للمجيب في البداية)"
                   value={description}
                   onChange={(e) => {

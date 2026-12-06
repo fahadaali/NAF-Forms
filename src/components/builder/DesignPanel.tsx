@@ -1,4 +1,6 @@
 "use client";
+import { DateTimePicker } from "@/components/ui/date-picker";
+import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -7,8 +9,7 @@ import { youtubeEmbed } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { formatDateTime } from "@/lib/naf-format";
 import { Button } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
+import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
 import { CircleAlert, CircleCheck, Plus } from "lucide-react";
@@ -243,8 +244,8 @@ export default function DesignPanel({
           onChange={(e) => patch({ afterSubmit: { ...after, title: e.target.value } })}
         />
         <label className="label">الرسالة</label>
-        <textarea
-          className={cn(inputVariants(), "h-auto py-2 mb-3")}
+        <Textarea
+          className="mb-3"
           value={after.message || ""}
           onChange={(e) => patch({ afterSubmit: { ...after, message: e.target.value } })}
         />
@@ -360,15 +361,17 @@ export default function DesignPanel({
             />
           </div>
           <div>
-            <label className="label">تاريخ الإغلاق التلقائي</label>
-            <Input
-              type="datetime-local"
+            <label htmlFor="close-at" className="label">تاريخ الإغلاق التلقائي</label>
+            {/* DateTimePicker من السجلّ: القيمة نصّ ‎"YYYY-MM-DDTHH:mm"‎ كما كان
+                يكتبه الحقل الأصلي، فلا يتغيّر ما يُخزَّن. */}
+            <DateTimePicker
+              id="close-at"
               value={settings.limits?.closeAt || ""}
-              onChange={(e) =>
+              onChange={(v) =>
                 patch({
                   limits: {
                     ...settings.limits,
-                    closeAt: e.target.value || null,
+                    closeAt: v || null,
                   },
                 })
               }
@@ -424,8 +427,7 @@ export default function DesignPanel({
                 patch({ notify: { ...settings.notify, confirmSubject: e.target.value } })
               }
             />
-            <textarea
-              className={cn(inputVariants(), "h-auto py-2")}
+            <Textarea
               placeholder="نص رسالة التأكيد"
               value={settings.notify?.confirmMessage || ""}
               onChange={(e) =>
