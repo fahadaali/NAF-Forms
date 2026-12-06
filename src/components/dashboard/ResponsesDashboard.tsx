@@ -7,12 +7,11 @@ import {
   REVIEW_STATUS_LABELS,
   REVIEW_STATUS_CHIP,
 } from "@/lib/review";
-import { bidi } from "@/lib/utils";
+import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
 import { buttonVariants } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
-import { formatNumber, formatTime } from "@/lib/naf-format";
 import {
   Table,
   TableBody,
@@ -179,15 +178,15 @@ export default function ResponsesDashboard({
 
       {/* أزرار التصدير + التبويبات */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-xl bg-muted p-1 text-sm">
+        <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">
           <button
-            className={`rounded-lg px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
+            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             onClick={() => setTab("summary")}
           >
             ملخص وتحليلات
           </button>
           <button
-            className={`rounded-lg px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
+            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             onClick={() => setTab("individual")}
           >
             الردود الفردية
@@ -291,7 +290,8 @@ export default function ResponsesDashboard({
           )}
           {(query || from || to) && (
             <p className="text-sm text-muted-foreground">
-              <bdi>{formatNumber(filteredRows.length)}</bdi> نتيجة من{" "}
+              {/* «‹الجمع›: ‹س› من ‹ص›» — naf-terms §5 «العدد والمعدود». */}
+              النتائج: <bdi>{formatNumber(filteredRows.length)}</bdi> من{" "}
               <bdi>{formatNumber(rows.length)}</bdi>
             </p>
           )}
@@ -325,14 +325,14 @@ export default function ResponsesDashboard({
                   <a
                     href={`/forms/${formId}/responses/${r.id}/print`}
                     target="_blank"
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted"
                   >
                     <Icon name="printer" className="h-4 w-4" /> طباعة
                   </a>
                   <button
                     onClick={() => deleteResponse(r.id)}
                     disabled={busy === r.id}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-destructive-strong hover:bg-destructive-soft disabled:opacity-50"
                   >
                     {busy === r.id ? (
                       "…"
@@ -345,13 +345,13 @@ export default function ResponsesDashboard({
                 </div>
               </div>
               {r.score && (
-                <div className="mb-2 inline-block rounded-lg bg-accent px-3 py-1 text-sm font-bold text-primary">
+                <div className="mb-2 inline-block rounded-sm bg-accent px-3 py-1 text-sm font-bold text-primary">
                   الدرجة: <bdi>{r.score}</bdi>
                 </div>
               )}
               <dl className="grid gap-2 sm:grid-cols-2">
                 {r.cells.map((c, j) => (
-                  <div key={j} className="rounded-lg bg-muted p-3">
+                  <div key={j} className="rounded-md bg-muted p-3">
                     <dt className="text-xs font-medium text-muted-foreground">{c.label}</dt>
                     <dd className="mt-0.5 text-sm">
                       {c.urls && c.urls.length ? (
@@ -403,7 +403,7 @@ export default function ResponsesDashboard({
 function StatCard({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <Card className="flex items-center gap-4 p-5">
-      <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-primary">
+      <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-primary">
         <Icon name={icon} className="h-6 w-6" />
       </span>
       <div>
@@ -430,7 +430,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
           <div className="flex-1 space-y-2">
             {q.average != null && (
               <p className="mb-2 text-sm text-muted-foreground">
-                المتوسط: <span className="font-bold text-primary">{q.average.toFixed(2)}</span>
+                المتوسط: <bdi className="font-bold text-primary">{formatDecimal(q.average)}</bdi>
               </p>
             )}
             {q.buckets.map((b) => (
@@ -459,7 +459,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
         <div className="space-y-1.5">
           {q.samples && q.samples.length > 0 ? (
             q.samples.map((s, i) => (
-              <div key={i} className="rounded-lg bg-muted px-3 py-2 text-sm">
+              <div key={i} className="rounded-md bg-muted px-3 py-2 text-sm">
                 {s.url ? (
                   <a href={s.url} target="_blank" className="text-primary underline">
                     {s.text}
@@ -505,7 +505,7 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
         gap: C - frac * C,
         offset: -offset * C,
         label: d.label,
-        pct: Math.round(frac * 100),
+        pct: frac * 100,
       };
       offset += frac;
       return seg;
@@ -532,7 +532,9 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
           <div key={i} className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
             <span className="max-w-[120px] truncate">{s.label}</span>
-            <span className="text-muted-foreground">{s.pct}%</span>
+            <span className="text-muted-foreground">
+              <bdi>{formatPercent(s.pct)}</bdi>
+            </span>
           </div>
         ))}
       </div>
@@ -628,7 +630,7 @@ function CrossTab({
           </TableHeader>
           <TableBody>
             {aVals.map((av, i) => (
-              <tr key={av} className={i % 2 ? "bg-muted/60" : ""}>
+              <tr key={av} className={i % 2 ? "bg-muted/50" : ""}>
                 <th scope="row" className="p-2 text-start text-sm font-medium text-foreground">
                   {av}
                 </th>
@@ -775,7 +777,7 @@ function ReviewBar({
           <Icon name="edit" className="h-4 w-4" />
           {openNotes ? "إخفاء الملاحظات" : "ملاحظات داخلية"}
         </button>
-        {savedAt && <span className="text-xs text-success">حُفظ</span>}
+        {savedAt && <span className="text-xs text-success-strong">حُفظ</span>}
       </div>
 
       {openNotes && (
@@ -810,13 +812,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
       </Card>
     );
 
-  const dur = (s: number | null) => {
-    if (s == null) return "—";
-    const m = Math.floor(s / 60);
-    return m > 0
-      ? `${bidi(m)} د ${bidi(s % 60)} ث`
-      : `${bidi(s)} ث`;
-  };
+  const dur = (s: number | null) => (s == null ? "—" : formatDuration(s));
   const maxDrop = Math.max(1, ...funnel.dropOff.map((d) => d.count));
 
   return (
@@ -829,7 +825,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
         <Metric label="أكملوا" value={formatNumber(funnel.completed)} />
         <Metric
           label="معدّل الإكمال"
-          value={funnel.rate == null ? "—" : `${funnel.rate}%`}
+          value={funnel.rate == null ? "—" : isolate(formatPercent(funnel.rate))}
         />
         <Metric label="متوسط زمن التعبئة" value={dur(funnel.avgSeconds)} />
       </div>
@@ -874,7 +870,7 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted p-3">
+    <div className="rounded-md bg-muted p-3">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-lg font-bold">{value}</div>
     </div>
@@ -911,7 +907,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
       <div className="mb-0.5 flex justify-between text-xs">
         <span className="truncate">{label}</span>
         <span className="text-muted-foreground">
-          {count} ({pct}%)
+          <bdi>{formatNumber(count)}</bdi> (<bdi>{formatPercent(pct)}</bdi>)
         </span>
       </div>
       <div className="h-2.5 overflow-hidden rounded-full bg-muted">

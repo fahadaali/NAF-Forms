@@ -16,7 +16,7 @@ export default function AddQuestionPalette({
     !q || label.includes(q) || hint.includes(q);
 
   return (
-    <aside className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-xl border border-border bg-card p-4">
+    <aside className="sticky top-4 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-lg border border-border bg-card p-4">
       <h3 className="mb-1 font-bold">العناصر</h3>
       <p className="mb-3 text-xs text-muted-foreground">اضغط عنصرًا لإضافته إلى النموذج.</p>
       <div className="relative mb-3">
@@ -48,7 +48,7 @@ export default function AddQuestionPalette({
                     key={f.id}
                     onClick={() => onAdd(f.id)}
                     title={f.hint}
-                    className="flex items-center gap-2 rounded-lg border border-border px-2.5 py-2 text-start text-xs font-medium transition hover:border-primary hover:bg-accent"
+                    className="flex items-center gap-2 rounded-sm border border-border px-2.5 py-2 text-start text-xs font-medium transition hover:border-primary hover:bg-accent"
                   >
                     <Icon
                       name={fieldIcon(f.id)}

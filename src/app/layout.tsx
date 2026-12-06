@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { AppearanceBootScript } from "@/components/AppearanceBootScript";
 
 export const metadata: Metadata = {
   title: "نظام استبانات ناف",
@@ -47,8 +48,8 @@ export const viewport: Viewport = {
      والقيمتان مرآة `--background` في الوضعين، وتُحدَّثان معه. والمانيفست
      يحمل واحدة فقط (JSON لا يقبل استعلام وسائط)، فهذا الوسم هو ما يفرّق. */
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e8ebed" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c2433" },
+    { media: "(prefers-color-scheme: light)", color: "#e4e6e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1114" },
   ],
 };
 
@@ -58,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         {/* `appleWebApp.capable` في `metadata` يُخرج `mobile-web-app-capable`
             — الاسم الحديث — ولا يُخرج الاسم المسبوق بـ`apple`. وآيفون يقرأ
@@ -69,17 +70,9 @@ export default function RootLayout({
             سليمةً — هذا وحده ما ينقص. */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
 
-        {/* تثبيت المظهر قبل أول رسم لتفادي وميض التبديل.
-
-            غياب المفتاح معناه «يتبع النظام» لا «الوضع الفاتح» — وهو العقد
-            المسجَّل في naf-theme-toggle. كان السطر يفحص 'dark' وحدها، فقارئٌ
-            نظامه داكن ولم يختر شيئاً يُفتح له الفاتح ثم يقفز إلى الداكن حين
-            يصل المكوّن، وهو الوميض نفسه الذي يمنعه هذا السطر. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var v=localStorage.getItem('naf-theme');if(v==='dark'||(v!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
-          }}
-        />
+        {/* المظهر قبل أول رسم — سكربت السجلّ (naf-appearance). كان هنا سكربتٌ
+            محلي يقرأ ‎naf-theme‎ وحده؛ سكربت السجلّ يقرأ معه الزجاج والخلفية. */}
+        <AppearanceBootScript />
       </head>
       <body className="antialiased">{children}</body>
     </html>

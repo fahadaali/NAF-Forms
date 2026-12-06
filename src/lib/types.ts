@@ -1,5 +1,4 @@
 import type { FieldTypeId } from "./field-types";
-import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "./brand";
 
 // إعدادات صفحة التقديم (customization) المخزّنة في Form.settings
 export interface FormSettings {
@@ -95,12 +94,8 @@ export interface FormDTO {
 }
 
 export const DEFAULT_SETTINGS: FormSettings = {
-  theme: {
-    primary: NAF_PRIMARY,
-    background: NAF_BACKGROUND,
-    text: NAF_FOREGROUND,
-    cardBg: NAF_CARD,
-  },
+  // لا ألوان افتراضية: ما لم يختره صاحب النموذج تأخذه الصفحة من الرموز.
+  theme: {},
   cover: {},
   content: { links: [], files: [] },
   afterSubmit: {

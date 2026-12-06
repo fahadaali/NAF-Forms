@@ -3,12 +3,14 @@ import { useState } from "react";
 import type { FormSettings } from "@/lib/types";
 import { youtubeEmbed } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime } from "@/lib/naf-format";
 import { Button } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
-import { NAF_FOREGROUND } from "@/lib/brand";
+import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
+import { CircleAlert } from "lucide-react";
+import { ownerTheme, themeContrastErrors, type OwnerTheme } from "@/lib/form-theme";
 import { apiFetch } from "@/lib/api-client";
 
 // ترويسة قسم بأيقونة منحنية
@@ -34,6 +36,10 @@ export default function DesignPanel({
 }) {
   const patch = (part: Partial<FormSettings>) => onChange({ ...settings, ...part });
   const theme = settings.theme || {};
+  const owner = ownerTheme(theme);
+  // الخطأ نفسه الذي يردّ به الخادم، تحت الحقل الذي يُصلحه.
+  const contrast = themeContrastErrors(theme);
+  const errorOf = (field: keyof OwnerTheme) => contrast.find((e) => e.field === field)?.message;
   const cover = settings.cover || {};
   const content = settings.content || {};
   const after = settings.afterSubmit || {};
@@ -55,10 +61,12 @@ export default function DesignPanel({
       <Card className="p-5">
         <SectionHead icon="palette">الألوان</SectionHead>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Color label="اللون الأساسي" value={theme.primary} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
-          <Color label="الخلفية" value={theme.background} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
-          <Color label="لون النص" value={theme.text} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
-          <Color label="خلفية البطاقة" value={theme.cardBg} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
+          {/* الحقل الفارغ يعني «لم يُختر»: تأخذ الصفحة العامة الرموز. والمنتقي
+              يعرض حينها مرآة الرمز الفاتح لأن ‎<input type="color">‎ لا يقبل إلا hex. */}
+          <Color label="اللون الأساسي" value={owner.primary} fallback={NAF_PRIMARY} error={errorOf("primary")} onChange={(v) => patch({ theme: { ...theme, primary: v } })} />
+          <Color label="الخلفية" value={owner.background} fallback={NAF_BACKGROUND} error={errorOf("background")} onChange={(v) => patch({ theme: { ...theme, background: v } })} />
+          <Color label="لون النص" value={owner.text} fallback={NAF_FOREGROUND} error={errorOf("text")} onChange={(v) => patch({ theme: { ...theme, text: v } })} />
+          <Color label="خلفية البطاقة" value={owner.cardBg} fallback={NAF_CARD} error={errorOf("cardBg")} onChange={(v) => patch({ theme: { ...theme, cardBg: v } })} />
         </div>
       </Card>
 
@@ -75,7 +83,7 @@ export default function DesignPanel({
               onChange={(e) => e.target.files?.[0] && uploadCover(e.target.files[0], "imageUrl")}
             />
             {cover.imageUrl && (
-              <img src={cover.imageUrl} alt="" className="mt-2 h-24 rounded-lg object-cover" />
+              <img src={cover.imageUrl} alt="" className="mt-2 h-24 rounded-md object-cover" />
             )}
           </div>
           <div>
@@ -87,7 +95,7 @@ export default function DesignPanel({
               onChange={(e) => e.target.files?.[0] && uploadCover(e.target.files[0], "logoUrl")}
             />
             {cover.logoUrl && (
-              <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-lg object-contain" />
+              <img src={cover.logoUrl} alt="" className="mt-2 h-16 rounded-md object-contain" />
             )}
           </div>
           <div className="sm:col-span-2">
@@ -100,7 +108,7 @@ export default function DesignPanel({
             />
             {youtubeEmbed(cover.youtubeUrl) && (
               <iframe
-                className="mt-2 aspect-video w-full max-w-md rounded-lg"
+                className="mt-2 aspect-video w-full max-w-md rounded-md"
                 src={youtubeEmbed(cover.youtubeUrl)!}
                 allowFullScreen
               />
@@ -136,7 +144,7 @@ export default function DesignPanel({
                 }}
               />
               <button
-                className="px-2 text-destructive"
+                className="px-2 text-destructive-strong"
                 onClick={() =>
                   patch({
                     content: {
@@ -168,7 +176,7 @@ export default function DesignPanel({
         <label className="label mt-5">ملفات للعرض/التنزيل داخل الصفحة</label>
         <div className="space-y-2">
           {(content.files || []).map((f, i) => (
-            <div key={i} className="flex items-center gap-2 rounded-lg border border-border p-2 text-sm">
+            <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
               <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
                 <input
@@ -183,7 +191,7 @@ export default function DesignPanel({
                 يمكن تنزيله
               </label>
               <button
-                className="px-2 text-destructive"
+                className="px-2 text-destructive-strong"
                 onClick={() =>
                   patch({
                     content: {
@@ -717,7 +725,7 @@ function IntegrationsPanel({
             {logs.map((l) => (
               <div
                 key={l.id}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-border p-2 text-xs"
+                className="flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-xs"
               >
                 <span className={`chip ${l.ok ? "bg-success-soft text-success-strong" : "bg-destructive-soft text-destructive-strong"}`}>
                   {l.ok ? "نجح" : "فشل"}
@@ -726,7 +734,7 @@ function IntegrationsPanel({
                 <span className="text-muted-foreground">HTTP {l.status || "—"}</span>
                 <span className="text-muted-foreground">محاولات: {l.attempts}</span>
                 {l.error && (
-                  <span className="inline-flex items-center gap-1 text-destructive">
+                  <span className="inline-flex items-center gap-1 text-destructive-strong">
                     <Icon name="alert" className="h-4 w-4" /> {l.error}
                   </span>
                 )}
@@ -742,7 +750,19 @@ function IntegrationsPanel({
   );
 }
 
-function Color({ label, value, onChange }: { label: string; value?: string; onChange: (v: string) => void }) {
+function Color({
+  label,
+  value,
+  fallback,
+  error,
+  onChange,
+}: {
+  label: string;
+  value?: string;
+  fallback: string;
+  error?: string;
+  onChange: (v: string) => void;
+}) {
   return (
     <div>
       <label className="label">{label}</label>
@@ -750,18 +770,24 @@ function Color({ label, value, onChange }: { label: string; value?: string; onCh
         <input
           type="color"
           className="h-9 w-12 cursor-pointer rounded-sm"
-          value={value || NAF_FOREGROUND}
+          value={value || fallback}
           onChange={(e) => onChange(e.target.value)}
         />
         <Input size="sm" dir="ltr" value={value || ""} onChange={(e) => onChange(e.target.value)} />
       </div>
+      {error && (
+        <p className="mt-1 flex items-start gap-1.5 text-xs text-destructive-strong">
+          <CircleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between rounded-lg border border-border px-3 py-2">
+    <label className="flex cursor-pointer items-center justify-between rounded-sm border border-border px-3 py-2">
       <span>{label}</span>
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>

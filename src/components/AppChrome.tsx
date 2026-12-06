@@ -1,15 +1,19 @@
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { currentSession, isAdmin } from "@/lib/session";
+import { currentSession, isAdmin, ownerFilter } from "@/lib/session";
 import { getMemberIdentity } from "@/lib/members";
-import { H_SUB } from "@/lib/sso";
+import { H_APPEARANCE, H_SUB } from "@/lib/sso";
+import { listProjects, listRecentForms, listTemplates } from "@/lib/repo";
+import { fetchRailPlatforms } from "@/lib/naf-id";
+import { parseAppearance } from "@/naf/ui/appearance-settings";
 import ShellChrome from "./ShellChrome";
 import type { Crumb, PageWidth } from "@/naf/ui/app-shell";
 
 /* هيكل الاستبانات — الجزء الخادم.
-   يقرأ الجلسة مرّة واحدة ويمرّر الهوية إلى الجزء العميل. يحلّ محلّ
-   `Navbar` وحاضنِ المحتوى معاً في كل شاشة. */
+   يقرأ الجلسة مرّة واحدة، ويجمع ما يحتاجه الهيكل: الهوية، ومظهر الحساب من
+   الرمز، ومنصات الشريط من المركز، ونماذج قائمة السجلّات، والمشاريع والقوالب
+   لنافذة «نموذج جديد». ثم يمرّره إلى الجزء العميل. */
 
 export default async function AppChrome({
   crumbs = [],
@@ -22,44 +26,60 @@ export default async function AppChrome({
 }) {
   const session = await currentSession();
 
-  /* ═══ «هل هو مسؤول؟» جوابٌ واحد لا جوابان ═══
-
-     كان هنا `getUserById(session.uid)?.role === "admin"` — أي الدور من
-     جدول `User` **القديم**، بينما `requireAdmin` وحارسُ الوسيط يقرآن دور
-     `members`. فمسؤولٌ دخل بالدخول الموحّد ولا سجلّ قديم له بالبريد نفسه
-     — وهي الحالة الطبيعية لكل عضو جديد — كان `getUserById` تُرجع له
-     `null`، فيختفي بندا «الفريق والصلاحيات» و«المستخدمون» من تنقّله
-     بينما تفتح له الشاشتان بكتابة العنوان يدويًا. مسؤولٌ لا يجد شاشته.
-
-     والمصدر الآن `session.role` — وهو ما حقنه الوسيط من `members`، أي ما
-     يُحكَم به فعلًا. */
+  /* «هل هو مسؤول؟» من `session.role` — ما حقنه الوسيط من `members`، أي ما
+     يُحكَم به فعلًا — لا من جدول `User` القديم. */
   const admin = isAdmin(session);
 
-  // الاسم من صفّ العضو في المركز، لا من السجلّ المحلي: جدول `User` المحلي
-  // يحمل البريد والدرجة ولا يحمل اسماً، فكانت الترويسة تعرض البريد.
-  // ومفتاح الصفّ `sub` من الترويسة لا المعرّف المحلي — وهما مختلفان.
-  const sub = (await headers()).get(H_SUB) ?? "";
+  // الاسم من صفّ العضو في المركز، ومفتاحه `sub` من الترويسة لا المعرّف المحلي.
+  const h = await headers();
+  const sub = h.get(H_SUB) ?? "";
   const identity = sub ? await getMemberIdentity(sub) : { name: null, email: null };
 
-  // عنوان المركز لزرّ «كل المنصات» — من `AUTH_ISSUER` في بيئة العامل، لا
-  // رقماً ثابتاً في الواجهة. والشبكة جذرُ المركز. وغيابه (خادمٌ بلا مركز)
-  // يعني ألّا يُعرض الزرّ أصلاً بدل أن يشير إلى لا مكان.
-  const center = await centerUrl();
+  // مظهر الحساب كما في الرمز الموقّع، قبل أول رسم (docs/naf-appearance.md).
+  let appearanceClaim: unknown = null;
+  try {
+    const raw = h.get(H_APPEARANCE);
+    appearanceClaim = raw ? JSON.parse(decodeURIComponent(raw)) : null;
+  } catch {
+    appearanceClaim = null;
+  }
+  const appearance = appearanceClaim ? parseAppearance(appearanceClaim) : null;
+
+  const owner = ownerFilter(session);
+  const [center, platforms, recent, projects, templates] = await Promise.all([
+    centerUrl(),
+    fetchRailPlatforms(sub),
+    listRecentForms(owner),
+    listProjects(owner),
+    listTemplates(),
+  ]);
 
   return (
     <ShellChrome
       crumbs={crumbs}
       width={width}
       isAdmin={admin}
+      canCreate={session?.role !== "viewer"}
       name={identity.name}
       email={identity.email ?? undefined}
       center={center}
+      platforms={platforms}
+      appearance={appearance}
+      recentForms={recent}
+      projects={projects.map((p) => ({ id: p.id, name: p.name }))}
+      templates={templates.map((t) => ({
+        id: t.id,
+        title: t.title,
+        type: t.type,
+        description: t.description,
+      }))}
     >
       {children}
     </ShellChrome>
   );
 }
 
+/** شبكة المنصات في المركز — من `AUTH_ISSUER`. غيابه يعني ألّا تُعرض «كل المنصات». */
 async function centerUrl(): Promise<string | null> {
   try {
     const { env } = await getCloudflareContext({ async: true });

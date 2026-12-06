@@ -95,7 +95,7 @@ export default function MembersManager({
               <div className="mt-1 flex flex-wrap items-center gap-3 text-sm">
                 {/* الحالة: أيقونة ولون ونصّ معاً — لا لون وحده. */}
                 {m.isActive ? (
-                  <span className="inline-flex items-center gap-1.5 text-success">
+                  <span className="inline-flex items-center gap-1.5 text-success-strong">
                     <CircleCheck className="size-4" aria-hidden />
                     نشط
                   </span>

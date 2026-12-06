@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import { notFound } from "next/navigation";
 import { getProjectById, listTemplates } from "@/lib/repo";
 import { currentSession, canAccessOwned } from "@/lib/session";
@@ -8,7 +9,7 @@ import {
   FORM_TYPE_CHIP,
   FORM_STATUS_CHIP,
 } from "@/lib/field-types";
-import { formatDateTime } from "@/lib/utils";
+
 import { Icon } from "@/components/ui/Icon";
 import AppChrome from "@/components/AppChrome";
 import NewFormButton from "@/components/NewFormButton";
@@ -16,7 +17,7 @@ import FormRowActions from "@/components/FormRowActions";
 import ProjectSettings from "@/components/ProjectSettings";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { formatNumber } from "@/lib/naf-format";
+import { formatDateTime, formatCount, COUNT_FORMS } from "@/lib/naf-format";
 
 export const dynamic = "force-dynamic";
 
@@ -41,8 +42,7 @@ export default async function ProjectPage({
         <div className="mb-6 flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
             <span
-              className="h-12 w-12 rounded-xl"
-              style={{ background: project.color }}
+              className={`h-12 w-12 rounded-md ${PROJECT_COLOR_CLASS[toProjectColor(project.color)]}`}
             />
             <div>
               <h1 className="text-2xl font-bold">{project.name}</h1>
@@ -104,8 +104,8 @@ export default async function ProjectPage({
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    <bdi>{formatNumber(f._count.questions)}</bdi> سؤال ·{" "}
-                    <bdi>{formatNumber(f._count.responses)}</bdi> رد · آخر تحديث{" "}
+                    {formatCount(f._count.questions, COUNT_FORMS.question)} ·{" "}
+                    {formatCount(f._count.responses, COUNT_FORMS.response)} · آخر تحديث{" "}
                     <bdi>{formatDateTime(f.updatedAt)}</bdi>
                   </p>
                 </div>
