@@ -27,15 +27,6 @@ const config = [
     ],
   },
   {
-    /* قواعد React Compiler (eslint-plugin-react-hooks 7) أخطاءٌ في المنصة كلها.
-       ونسخة `date-picker` من السجلّ تكتب الحالة في effect (السطر 430)، وهي
-       لا تُعدَّل هنا — النسخ من السجلّ تبقى كما هي، والتنبيه مرفوع إليه. */
-    files: ["src/components/ui/date-picker.tsx"],
-    rules: {
-      "react-hooks/set-state-in-effect": "warn",
-    },
-  },
-  {
     rules: {
       // الطبقة فوق D1 تتعامل مع صفوف بلا أنواع مولّدة، و`any` فيها مقصود
       "@typescript-eslint/no-explicit-any": "off",
