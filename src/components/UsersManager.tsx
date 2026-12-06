@@ -156,7 +156,7 @@ export default function UsersManager({
               </select>
               {u.id !== meId && (
                 <button
-                  className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-destructive hover:bg-destructive-soft"
+                  className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-destructive-strong hover:bg-destructive-soft"
                   onClick={() => remove(u.id)}
                 >
                   <Icon name="trash" className="h-4 w-4" /> حذف

@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { authorizeForm } from "@/lib/session";
+import { getProjectById } from "@/lib/repo";
 import { parseSettings, safeParse } from "@/lib/utils";
 import type { FormDTO } from "@/lib/types";
 import FormBuilder from "@/components/builder/FormBuilder";
+import AppChrome from "@/components/AppChrome";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,7 @@ export default async function EditFormPage({
   const auth = await authorizeForm((await params).formId);
   if (!auth) notFound();
   const form = auth.form;
+  const project = await getProjectById(form.projectId);
 
   const dto: FormDTO = {
     id: form.id,
@@ -34,5 +37,17 @@ export default async function EditFormPage({
     })),
   };
 
-  return <FormBuilder initial={dto} />;
+  // المحرّر داخل الهيكل: الشريط ولوحة الأقسام كما هما (naf-terms «الاستبانات —
+  // قرارات المنصة»)، ومسار التنقّل المشروعُ ثم النموذج.
+  return (
+    <AppChrome
+      crumbs={[
+        ...(project ? [{ label: project.name, href: `/projects/${form.projectId}` }] : []),
+        { label: form.title },
+      ]}
+      width="wide"
+    >
+      <FormBuilder initial={dto} />
+    </AppChrome>
+  );
 }

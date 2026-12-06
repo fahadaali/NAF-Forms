@@ -24,7 +24,7 @@ import { getVisitStartedAt } from "@/lib/repo";
 import { escapeHtml, sendMail } from "@/lib/mailer";
 import { deliverAndLog } from "@/lib/deliver";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { formatDate, formatTime } from "@/lib/naf-format";
+import { formatDate, formatTime, formatNumber } from "@/lib/naf-format";
 
 // استلام رد على النموذج (عام) مع تسجيل تاريخ ووقت التقديم وحساب درجة الاختبار
 export async function POST(
@@ -280,13 +280,14 @@ export async function POST(
       subject: `رد جديد على «${form.title}»`,
       // قالب بريد: القيم الحرفية هنا استثناءُ القاعدة ١ الأول — عملاء
       // البريد لا يقرأون متغيّرات CSS. والقيم مهرَّبة: العنوان والبريد
-      // يكتبهما مستخدمون.
+      // يكتبهما مستخدمون. والخط المسجّل في الاستثناء نفسه: Plex عند من ثبّته،
+      // وTahoma ثم Arial عند غيره، ولا خطّ يُحمَّل من بعيد في البريد.
       html: `
-        <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif">
+        <div dir="rtl" style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif">
           <h2>وصل رد جديد على النموذج «${escapeHtml(form.title)}»</h2>
           <p>وقت التقديم: ${formatDate(new Date())} ${formatTime(new Date())}</p>
           ${email ? `<p>بريد المستفيد: ${escapeHtml(email)}</p>` : ""}
-          <p>إجمالي الردود الآن: ${respCount}</p>
+          <p>إجمالي الردود الآن: ${formatNumber(respCount)}</p>
         </div>`,
     }).catch(() => {});
   }
@@ -296,7 +297,7 @@ export async function POST(
     void sendMail({
       to: email,
       subject: settings.notify.confirmSubject || `تأكيد استلام ردك — ${form.title}`,
-      html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif">
+      html: `<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif">
         <p>${escapeHtml(settings.notify.confirmMessage || "تم استلام ردك.")}</p>
       </div>`,
     }).catch(() => {});

@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import { getResponseWithAnswers, getFormWithQuestions } from "@/lib/repo";
-import { parseSettings, safeParse, formatDateTime } from "@/lib/utils";
+import { parseSettings, safeParse } from "@/lib/utils";
+import { formatDateTime, formatNumber } from "@/lib/naf-format";
 import PrintButton from "@/components/PrintButton";
 import { NafLogo } from "@/components/ui/naf-logo";
-import { NAF_PRIMARY } from "@/lib/brand";
+import { ownerTheme, bgStyle, fgStyle } from "@/lib/form-theme";
 
 export const dynamic = "force-dynamic";
 
@@ -31,20 +32,21 @@ export default async function CertificatePage({
   // لا تُصدر شهادة لمن لم يجتز
   if (!passed) notFound();
 
-  const theme = settings.theme || {};
-  const accent = theme.primary || NAF_PRIMARY;
+  // لون صاحب النموذج كما في الصفحة العامة (الاستثناء الخامس)، وإلا فالرموز.
+  const accent = ownerTheme(settings.theme).primary;
   const title = settings.exam?.certificateTitle || "شهادة إتمام";
 
   return (
-    <div className="min-h-screen bg-muted p-6 print:bg-card print:p-0">
+    // ‎.naf-light‎: الشهادة فاتحةٌ على الشاشة وفي الطباعة مهما كان وضع القارئ.
+    <div className="naf-light min-h-screen bg-muted p-6 text-foreground print:bg-card print:p-0">
       <div className="mx-auto max-w-3xl">
         <PrintButton />
         <div
-          className="relative overflow-hidden rounded-lg bg-card p-12 text-center shadow-xl print:rounded-none print:shadow-none"
-          style={{ borderTop: `8px solid ${accent}` }}
+          className="relative overflow-hidden rounded-lg border-t-8 border-primary bg-card p-12 text-center shadow-xl print:rounded-none print:shadow-none"
+          style={accent ? { borderTopColor: accent } : undefined}
         >
           <NafLogo className="mx-auto mb-6 h-20 w-20" />
-          <h1 className="text-3xl font-bold" style={{ color: accent }}>
+          <h1 className="text-3xl font-bold text-primary" style={fgStyle(accent)}>
             {title}
           </h1>
           <p className="mt-6 text-muted-foreground">تشهد منصة ناف بأن</p>
@@ -57,14 +59,12 @@ export default async function CertificatePage({
 
           {total > 0 && (
             <div
-              className="mx-auto mt-8 inline-block rounded-md px-10 py-4 text-white"
-              style={{ background: accent }}
+              className="mx-auto mt-8 inline-block rounded-md bg-primary px-10 py-4 text-primary-foreground"
+              style={bgStyle(accent)}
             >
               <div className="text-sm opacity-90">الدرجة</div>
               <div className="text-3xl font-bold">
-                <bdi>
-                  {score} / {total}
-                </bdi>
+                <bdi>{formatNumber(score)}</bdi> من <bdi>{formatNumber(total)}</bdi>
               </div>
             </div>
           )}

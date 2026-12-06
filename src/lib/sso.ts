@@ -134,3 +134,6 @@ export function ssoConfig(env: any): AuthConfig {
 export const H_SUB = "x-naf-sub";
 export const H_ROLE = "x-naf-role";
 export const H_PERMS = "x-naf-perms";
+/** سجلّ المظهر من الرمز الموقّع (claim ‎appearance‎)، JSON مرمَّز — لقطةٌ وقت إصداره
+    تُطبَّق قبل أول رسم للهيكل، وما يأتي من الحساب بعدها يغلبها (naf-appearance.md). */
+export const H_APPEARANCE = "x-naf-appearance";

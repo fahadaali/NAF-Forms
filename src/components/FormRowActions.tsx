@@ -47,7 +47,7 @@ export default function FormRowActions({
   return (
     <div className="relative flex items-center gap-1.5">
       {msg && (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-success-strong">
           <Icon name="check-circle" className="h-4 w-4" /> {msg}
         </span>
       )}
@@ -89,7 +89,7 @@ export default function FormRowActions({
             </button>
             <button
               onClick={remove}
-              className="flex w-full items-center gap-2 px-4 py-2 text-start text-destructive hover:bg-destructive-soft"
+              className="flex w-full items-center gap-2 px-4 py-2 text-start text-destructive-strong hover:bg-destructive-soft"
             >
               <Icon name="trash" className="h-4 w-4" /> حذف
             </button>
