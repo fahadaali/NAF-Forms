@@ -11,6 +11,8 @@ export default function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    // صنف الجذر لا يُعرف في الخادم؛ يُقرأ مرّة عند التركيب.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Progress } from "@/components/ui/progress";
 import QuestionInput from "@/components/QuestionInput";
 import { Icon } from "@/components/ui/Icon";
@@ -181,6 +181,9 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
         if (val !== null && val !== "") seed[q.id] = val;
       }
     }
+    /* قراءةٌ من الرابط عند التركيب: `window.location` غير موجود في الخادم،
+       فلا تصلح مهيّئاً للحالة دون اختلافٍ في الترطيب. فتُكتب هنا مرّة واحدة. */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (Object.keys(seed).length) setAnswers((a) => ({ ...seed, ...a }));
 
     // استئناف مسودّة محفوظة
@@ -208,7 +211,10 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
   // ترتيب الأسئلة (مع خلطها للاختبارات عند التفعيل) — يُحسب مرة واحدة.
   // نخلط أسئلة الإدخال فقط ونُبقي العناصر التنسيقية (أقسام/فواصل/صور/فيديو)
   // في مواضعها حتى لا تنكسر بنية الأقسام والصفحات.
-  const baseOrder = useMemo(() => {
+  /* في `useState` بمهيّئٍ كسول لا في `useMemo`: React لا يضمن إبقاء قيمة
+     `useMemo`، فقد يعيد حسابها فيُعاد خلط الأسئلة أثناء الاختبار. والحالة
+     تُحسب مرّة واحدة طول عمر المكوّن. */
+  const [baseOrder] = useState(() => {
     let arr = [...form.questions];
 
     if (form.type === "EXAM" && exam.shuffle) {
@@ -239,8 +245,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
       }
     }
     return arr;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  });
 
   // تطبيق المنطق الشرطي (على مستوى السؤال والقسم): عرض العناصر المتحقّقة شروطها
   const questions = computeVisibleQuestions(baseOrder, answers);
@@ -340,7 +345,9 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
 
   // مرجع دائم لأحدث goNext حتى يستدعيه مؤقّت الانتقال التلقائي بقيمة محدّثة
   const goNextRef = useRef(goNext);
-  goNextRef.current = goNext;
+  useLayoutEffect(() => {
+    goNextRef.current = goNext;
+  });
 
   // الانتقال التلقائي عند اختيار إجابة واحدة (اختيار من متعدد) أو الموافقة
   // — فقط عندما تحتوي البطاقة سؤالًا واحدًا.
@@ -404,11 +411,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
 
   // مؤقّت الاختبار: العدّ التنازلي والتسليم التلقائي عند انتهاء الوقت
   useEffect(() => {
-    if (phase !== "question" || !timeLimit) return;
-    if (remaining === null) {
-      setRemaining(timeLimit * 60);
-      return;
-    }
+    if (phase !== "question" || !timeLimit || remaining === null) return;
     if (remaining <= 0) return;
     const id = setTimeout(() => setRemaining((r) => (r ?? 0) - 1), 1000);
     return () => clearTimeout(id);
@@ -676,6 +679,8 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                   }
                   setPhase("question");
                   setStep(0);
+                  // المؤقّت يبدأ مع الحدث نفسه، لا في effect يكتب الحالة بعد الرسم.
+                  if (timeLimit && remaining === null) setRemaining(timeLimit * 60);
                   // بدء تتبّع الزيارة (لا يعطّل التعبئة إن فشل)
                   fetch(`/api/f/${form.slug}/visit`, { method: "POST" })
                     .then((r) => (r.ok ? r.json() : null))

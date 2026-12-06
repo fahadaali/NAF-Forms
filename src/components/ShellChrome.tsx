@@ -96,6 +96,9 @@ function useAccountAppearance(initial: AppearancePrefs | null) {
   useEffect(() => {
     const start = initial ?? readCachedAppearance();
     applyAppearance(start);
+    /* ما في ذاكرة المتصفح لا يُقرأ في الخادم، فلا يصلح مهيّئاً للحالة دون
+       اختلافٍ في الترطيب. يُكتب هنا مرّة عند التركيب. */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPrefs(start);
 
     const refresh = async () => {

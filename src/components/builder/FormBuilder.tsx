@@ -1,6 +1,6 @@
 "use client";
 import { Textarea } from "@/components/ui/textarea";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fieldType, FORM_TYPE_LABELS } from "@/lib/field-types";
@@ -22,6 +22,9 @@ import { apiFetch } from "@/lib/api-client";
 
 let tmpCounter = 0;
 
+
+/** الأصل لا يتغيّر طول عمر الصفحة، فلا اشتراك. */
+const noSubscribe = () => () => {};
 export default function FormBuilder({ initial }: { initial: FormDTO }) {
   const router = useRouter();
   const [tab, setTab] = useState<"build" | "design" | "share">("build");
@@ -181,7 +184,9 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
     setSavedAt(formatTime(new Date()));
     router.refresh();
   }
-  saveRef.current = save;
+  useLayoutEffect(() => {
+    saveRef.current = save;
+  });
 
   // حفظ تلقائي بعد توقّف التعديل (٣ ثوانٍ) — لا يعمل أثناء حفظ جارٍ
   const [autoSave, setAutoSave] = useState(true);
@@ -263,8 +268,10 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
      تراجع المتصفّح عن الكتابة، ولا شأن له ببنية النموذج. */
   const undoRef = useRef(undo);
   const redoRef = useRef(redo);
-  undoRef.current = undo;
-  redoRef.current = redo;
+  useLayoutEffect(() => {
+    undoRef.current = undo;
+    redoRef.current = redo;
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -348,8 +355,11 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
      يصيّر `/f/x` والمتصفّح `https://…/f/x`، وهو اختلاف ترطيب يسجّله React
      خطأً ويعيد التصيير. والمسار النسبي يعمل في كل موضع عدا ما يحتاج
      رابطاً مطلقاً (النسخ ورمز QR وكود التضمين). */
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
+  const origin = useSyncExternalStore(
+    noSubscribe,
+    () => window.location.origin,
+    () => ""
+  );
   const publicUrl = `${origin}/f/${slug}`;
 
   return (

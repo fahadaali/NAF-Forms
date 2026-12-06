@@ -27,20 +27,20 @@ const config = [
     ],
   },
   {
+    /* قواعد React Compiler (eslint-plugin-react-hooks 7) أخطاءٌ في المنصة كلها.
+       ونسخة `date-picker` من السجلّ تكتب الحالة في effect (السطر 430)، وهي
+       لا تُعدَّل هنا — النسخ من السجلّ تبقى كما هي، والتنبيه مرفوع إليه. */
+    files: ["src/components/ui/date-picker.tsx"],
+    rules: {
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
+  {
     rules: {
       // الطبقة فوق D1 تتعامل مع صفوف بلا أنواع مولّدة، و`any` فيها مقصود
       "@typescript-eslint/no-explicit-any": "off",
       "react-hooks/exhaustive-deps": "warn",
 
-      /* قواعد React Compiler الجديدة في eslint-config-next 16
-         (eslint-plugin-react-hooks 7). وجدت 14 موضعاً كانت تمرّ في الإصدار 15:
-         setState داخل effect، وقراءة ref أثناء الرسم، وDate.now وMath.random
-         داخل الرسم. هذه أنماط قائمة لا أخطاء جاءت بها الترقية، فهي تحذيرات
-         هنا حتى تُعالج في دفعة مستقلة، ولا تعطّل النشر. */
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/immutability": "warn",
 
       /* `<img>` مقصود في هذه المنصة.
          الصور هنا مصدرها ثلاثة: مرفقات R2 يرفعها معبّئ النموذج، وروابط

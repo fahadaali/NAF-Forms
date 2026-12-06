@@ -55,12 +55,18 @@ export default function MapPicker({
   const [latText, setLatText] = useState(value ? String(value.lat) : "");
   const [lngText, setLngText] = useState(value ? String(value.lng) : "");
 
-  useEffect(() => {
+  /* حين تتغيّر القيمة من خارج الحقلين (نقرٌ على الخريطة أو «استخدام موقعي
+     الحالي») تُعاد كتابة المسودّتين. تُقارن بالقيمة السابقة أثناء الرسم —
+     النمط الذي يوصي به React بدل effect يكتب الحالة بعد الرسم. */
+  const key = value ? `${value.lat},${value.lng}` : "";
+  const [prevKey, setPrevKey] = useState(key);
+  if (key !== prevKey) {
+    setPrevKey(key);
     if (value) {
       setLatText(String(value.lat));
       setLngText(String(value.lng));
     }
-  }, [value?.lat, value?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   function applyManual(latRaw: string, lngRaw: string) {
     const lat = Number(latRaw);
