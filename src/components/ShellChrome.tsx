@@ -146,7 +146,7 @@ function Body(props: ShellChromeProps) {
     email,
     center,
     platforms,
-    appearance,
+    appearanceClaim,
     recentForms,
     projects,
     templates,
@@ -155,6 +155,7 @@ function Body(props: ShellChromeProps) {
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [newOpen, setNewOpen] = useState(false);
+  const [appearance] = useState(() => (appearanceClaim ? parseAppearance(appearanceClaim) : null));
   const { theme, changeTheme } = useAccountAppearance(appearance);
 
   // تنقّلٌ كامل بالمتصفح لا router.push: بعد الخروج يحوّل الوسيط إلى أصل
@@ -321,7 +322,8 @@ interface ShellChromeProps {
   /** شبكة المنصات في المركز. فارغةٌ تعني ألّا تُعرض «كل المنصات». */
   center?: string | null;
   platforms: RailPlatform[];
-  appearance: AppearancePrefs | null;
+  /** ادّعاء `appearance` من الرمز كما هو — يُحلَّل هنا لا في الخادم. */
+  appearanceClaim: unknown;
   recentForms: RecentForm[];
   projects: { id: string; name: string }[];
   templates: Template[];
