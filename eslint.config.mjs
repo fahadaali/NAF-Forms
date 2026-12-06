@@ -1,10 +1,5 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const compat = new FlatCompat({
-  baseDirectory: dirname(fileURLToPath(import.meta.url)),
-});
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
 /* إعداد ESLint.
  *
@@ -18,7 +13,10 @@ const compat = new FlatCompat({
  * المواضع الباقية مقصودة وموثَّقة سطرًا سطرًا.
  */
 const config = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  /* eslint-config-next 16 يصدّر إعداداً مسطّحاً مباشرة، فلا حاجة إلى
+     `FlatCompat` الذي كان يلفّ الصيغة القديمة. */
+  ...nextVitals,
+  ...nextTs,
   {
     ignores: [
       ".next/**",
@@ -33,6 +31,16 @@ const config = [
       // الطبقة فوق D1 تتعامل مع صفوف بلا أنواع مولّدة، و`any` فيها مقصود
       "@typescript-eslint/no-explicit-any": "off",
       "react-hooks/exhaustive-deps": "warn",
+
+      /* قواعد React Compiler الجديدة في eslint-config-next 16
+         (eslint-plugin-react-hooks 7). وجدت 14 موضعاً كانت تمرّ في الإصدار 15:
+         setState داخل effect، وقراءة ref أثناء الرسم، وDate.now وMath.random
+         داخل الرسم. هذه أنماط قائمة لا أخطاء جاءت بها الترقية، فهي تحذيرات
+         هنا حتى تُعالج في دفعة مستقلة، ولا تعطّل النشر. */
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/refs": "warn",
+      "react-hooks/purity": "warn",
+      "react-hooks/immutability": "warn",
 
       /* `<img>` مقصود في هذه المنصة.
          الصور هنا مصدرها ثلاثة: مرفقات R2 يرفعها معبّئ النموذج، وروابط
