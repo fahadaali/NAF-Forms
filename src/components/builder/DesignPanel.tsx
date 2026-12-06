@@ -308,7 +308,7 @@ export default function DesignPanel({
 
       {/* الوصول والخصوصية */}
       <Card className="p-5">
-        <SectionHead icon="lock">الوصول والخصوصية</SectionHead>
+        <SectionHead icon="access">الوصول والخصوصية</SectionHead>
         <p className="mb-3 text-sm text-muted-foreground">
           اترك الحقل فارغاً لجعل النموذج متاحاً للجميع، أو حدّد كلمة مرور لحمايته.
         </p>
