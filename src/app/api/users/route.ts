@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "أدخل بريداً إلكترونياً صحيحاً" }, { status: 400 });
   const exists = await getUserByEmail(clean);
   if (exists)
-    return NextResponse.json({ error: "هذا البريد مسجّل مسبقاً" }, { status: 409 });
+    return NextResponse.json({ error: "هذا البريد مضاف مسبقاً" }, { status: 409 });
 
   /* كلمة مرور عشوائية لا `1234`.
      الصفّ لا يُدخَل به — باب كلمة المرور مغلق (`/api/login` يردّ ٤١٠) —
