@@ -23,6 +23,7 @@ import {
   CircleCheck,
   ArrowRight,
   ArrowLeft,
+  ShieldCheck,
   KeyRound,
   Table2,
   Rows3,
@@ -36,7 +37,6 @@ import {
   Medal,
   // §٢ متوسطة الثقة — المعنى واضح والمقابل اجتهاد بين خيارين
   Mail,
-  Lock,
   Eye,
   EyeOff,
   Star,
@@ -118,7 +118,6 @@ const ICONS: Record<string, LucideIcon> = {
 
   // ===== حالات =====
   "check-circle": CircleCheck,
-  lock: Lock,
   alert: TriangleAlert, // «تحذير» مسجَّلة في naf-icons.md
 
   // ===== كيانات وأدوات =====
@@ -183,6 +182,7 @@ const ICONS: Record<string, LucideIcon> = {
   "status-closed": DoorClosed,
   "status-published": Send,
   "status-draft": FilePen,
+  "access": ShieldCheck, // قسم «الوصول والخصوصية» — naf-icons «المحرّر والمشاركة والنتائج»
 };
 
 /**
