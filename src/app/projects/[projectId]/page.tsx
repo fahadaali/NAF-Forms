@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/page-header";
 import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import { notFound } from "next/navigation";
 import { getProjectById, listTemplates } from "@/lib/repo";
@@ -34,28 +35,25 @@ export default async function ProjectPage({
 
   return (
     <AppChrome crumbs={[{ label: project.name }]} width="wide">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span
-              className={`h-12 w-12 rounded-md ${PROJECT_COLOR_CLASS[toProjectColor(project.color)]}`}
-            />
-            <div>
-              <h1 className="text-2xl font-bold">{project.name}</h1>
-              {project.description && (
-                <p className="text-sm text-muted-foreground">{project.description}</p>
-              )}
-            </div>
-          </div>
-          {/* «مستخدم (اطّلاع)» يقرأ ولا يكتب — والوسيط يردّ كل كتابة بـ٤٠٣.
-              والزرّ يُخفى ولا يُعطَّل: زرٌّ معطَّل بلا سبب ظاهر يُقرأ عطلاً
-              في المنصة.
+        {/* رأس الصفحة من PageHeader في السجلّ كما في «المشاريع»: إجراءاته تلتفّ
+            تحت العنوان على الجوال. كان صفّاً واحداً لا يلتفّ، فتجاوز عرضَ 375
+            إلى 454 ومرّر الصفحة أفقياً.
 
-              وكان `NewFormButton` وحده يُخفى، بينما `ProjectSettings`
-              (تعديل المشروع وحذفه) و`FormRowActions` (نسخ وحذف وحفظ كقالب)
-              تبقى ظاهرة له وتردّ ٤٠٣ عند الضغط — أي القاعدة المكتوبة هنا
-              مطبَّقة على ثلث الأزرار. */}
-          <div className="flex items-center gap-2">
-            {!isViewer && (
+            و«مستخدم (اطّلاع)» يقرأ ولا يكتب، فلا إجراءات له: الزرّ يُخفى ولا
+            يُعطَّل، فزرٌّ معطَّل بلا سبب ظاهر يُقرأ عطلاً في المنصة. */}
+        <PageHeader
+          title={
+            <span className="inline-flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className={`size-4 shrink-0 rounded-sm ${PROJECT_COLOR_CLASS[toProjectColor(project.color)]}`}
+              />
+              {project.name}
+            </span>
+          }
+          description={project.description || undefined}
+          actions={
+            isViewer ? undefined : (
               <>
                 <ProjectSettings
                   project={{
@@ -67,9 +65,9 @@ export default async function ProjectPage({
                 />
                 <NewFormButton projectId={project.id} templates={templates} />
               </>
-            )}
-          </div>
-        </div>
+            )
+          }
+        />
 
         {project.forms.length === 0 ? (
           <Card className="grid place-items-center p-12 text-center text-muted-foreground">
