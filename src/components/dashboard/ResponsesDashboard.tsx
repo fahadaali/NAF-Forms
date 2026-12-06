@@ -1,4 +1,5 @@
 "use client";
+import { inRiyadhDayRange } from "@/lib/day-range";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DateRangePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
@@ -153,10 +154,7 @@ export default function ResponsesDashboard({
         .toLowerCase();
       if (!hay.includes(query.trim().toLowerCase())) return false;
     }
-    const t = new Date(r.ts).getTime();
-    if (from && t < new Date(from).getTime()) return false;
-    if (to && t > new Date(to).getTime() + 86_399_000) return false; // نهاية اليوم
-    return true;
+    return inRiyadhDayRange(new Date(r.ts).getTime(), from, to);
   });
 
   // رابط التصدير يحمل نفس الفلاتر المطبّقة، فيُصدَّر ما يراه المستخدم فقط
