@@ -137,3 +137,6 @@ export const H_PERMS = "x-naf-perms";
 /** سجلّ المظهر من الرمز الموقّع (claim ‎appearance‎)، JSON مرمَّز — لقطةٌ وقت إصداره
     تُطبَّق قبل أول رسم للهيكل، وما يأتي من الحساب بعدها يغلبها (naf-appearance.md). */
 export const H_APPEARANCE = "x-naf-appearance";
+/** صورة العضو من الرمز الموقّع (المطالبة المعيارية ‎picture‎)، رابطٌ مطلق مرمَّز.
+    تغيب حين لا صورة له، فتعرض قائمة الحساب أول حرف من الاسم. */
+export const H_PICTURE = "x-naf-picture";

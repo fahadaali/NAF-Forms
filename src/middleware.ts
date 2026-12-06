@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { authenticate, wantsDocument } from "naf-auth";
-import { ssoConfig, H_SUB, H_ROLE, H_PERMS, H_APPEARANCE } from "@/lib/sso";
+import { ssoConfig, H_SUB, H_ROLE, H_PERMS, H_APPEARANCE, H_PICTURE } from "@/lib/sso";
 
 // الدخول الموحّد: القرار كلّه في `naf-auth` — التحويل إلى المركز، والحالة
 // العابرة، والتحقق من الرمز، وقراءة العضو. وهذا الملف يصل نتيجتها بـ Next.
@@ -18,6 +18,7 @@ function cleanHeaders(req: NextRequest): Headers {
   h.delete(H_ROLE);
   h.delete(H_PERMS);
   h.delete(H_APPEARANCE);
+  h.delete(H_PICTURE);
   return h;
 }
 
@@ -110,6 +111,10 @@ export async function middleware(req: NextRequest) {
   const appearance = (result.claims as { appearance?: unknown } | undefined)?.appearance;
   if (appearance && typeof appearance === "object")
     headers.set(H_APPEARANCE, encodeURIComponent(JSON.stringify(appearance)));
+  // صورة العضو من المطالبات المتحقَّق منها (naf-auth@v3.5.0) — واجهة بيانات
+  // القارئ في هذه المنصة هي هذه الترويسات، لا `/api/me`.
+  const picture = result.claims?.picture;
+  if (typeof picture === "string" && picture) headers.set(H_PICTURE, encodeURIComponent(picture));
 
   return NextResponse.next({ request: { headers } });
 }

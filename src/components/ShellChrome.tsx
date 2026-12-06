@@ -144,6 +144,7 @@ function Body(props: ShellChromeProps) {
     canCreate,
     name,
     email,
+    picture,
     center,
     platforms,
     appearance,
@@ -285,6 +286,7 @@ function Body(props: ShellChromeProps) {
             <AccountMenu
               name={name}
               email={email}
+              avatarUrl={picture ?? undefined}
               theme={theme}
               onThemeChange={changeTheme}
               onLogout={logout}
@@ -318,6 +320,8 @@ interface ShellChromeProps {
   /** يُمرَّر كما هو ولو كان فارغاً — البديل في المكوّن المسجَّل. */
   name?: string | null;
   email?: string;
+  /** رابط صورة العضو من الرمز. غيابها يعرض أول حرف من الاسم. */
+  picture?: string | null;
   /** شبكة المنصات في المركز. فارغةٌ تعني ألّا تُعرض «كل المنصات». */
   center?: string | null;
   platforms: RailPlatform[];

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { currentSession, isAdmin, ownerFilter } from "@/lib/session";
 import { getMemberIdentity } from "@/lib/members";
-import { H_APPEARANCE, H_SUB } from "@/lib/sso";
+import { H_APPEARANCE, H_PICTURE, H_SUB } from "@/lib/sso";
 import { listProjects, listRecentForms, listTemplates } from "@/lib/repo";
 import { fetchRailPlatforms } from "@/lib/naf-id";
 import { parseAppearance } from "@/lib/appearance";
@@ -47,6 +47,15 @@ export default async function AppChrome({
   // فلا يرمي Next الخطأ الذي أسقط كل صفحة بعد الدخول قبل #41.
   const appearance = appearanceClaim ? parseAppearance(appearanceClaim) : null;
 
+  // صورة العضو من الرمز، أو null حين لا صورة له.
+  let picture: string | null = null;
+  try {
+    const raw = h.get(H_PICTURE);
+    picture = raw ? decodeURIComponent(raw) : null;
+  } catch {
+    picture = null;
+  }
+
   const owner = ownerFilter(session);
   const [center, platforms, recent, projects, templates] = await Promise.all([
     centerUrl(),
@@ -64,6 +73,7 @@ export default async function AppChrome({
       canCreate={session?.role !== "viewer"}
       name={identity.name}
       email={identity.email ?? undefined}
+      picture={picture}
       center={center}
       platforms={platforms}
       appearance={appearance}
