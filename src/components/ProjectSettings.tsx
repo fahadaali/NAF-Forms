@@ -1,4 +1,5 @@
 "use client";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ProjectColorPicker } from "@/components/ProjectColorPicker";
@@ -10,7 +11,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -28,7 +28,6 @@ export default function ProjectSettings({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const [name, setName] = useState(project.name);
   const [desc, setDesc] = useState(project.description);
   const [color, setColor] = useState<ProjectColor>(toProjectColor(project.color));
@@ -47,6 +46,14 @@ export default function ProjectSettings({
   }
 
   async function remove() {
+    setOpen(false);
+    const ok = await confirmDialog({
+      title: "حذف المشروع",
+      description: "سيُحذف المشروع وكل نماذجه وردودها. لا يمكن التراجع عن هذا.",
+      confirmLabel: "حذف",
+      destructive: true,
+    });
+    if (!ok) return;
     setBusy(true);
     await apiFetch(`/api/projects/${project.id}`, { method: "DELETE" });
     router.push("/");
@@ -93,10 +100,7 @@ export default function ProjectSettings({
             <Button
               variant="destructive"
               className="gap-1.5"
-              onClick={() => {
-                setOpen(false);
-                setConfirmOpen(true);
-              }}
+              onClick={remove}
             >
               <Icon name="trash" className="h-4 w-4" /> حذف المشروع
             </Button>
@@ -108,25 +112,6 @@ export default function ProjectSettings({
                 {busy ? "جارٍ…" : "حفظ"}
               </Button>
             </div>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>حذف المشروع</DialogTitle>
-            <DialogDescription>
-              سيُحذف المشروع وكل نماذجه وردودها. لا يمكن التراجع عن هذا.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              إلغاء
-            </Button>
-            <Button variant="destructive" disabled={busy} onClick={remove}>
-              حذف
-            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

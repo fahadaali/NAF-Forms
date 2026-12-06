@@ -1,4 +1,5 @@
 "use client";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { Select } from "@/components/ui/select";
 import { Clock, Plus } from "lucide-react";
 import { useState } from "react";
@@ -10,14 +11,6 @@ import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Icon } from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/api-client";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 
 /* شاشة التهيئة المسبقة.
@@ -48,7 +41,6 @@ export default function UsersManager({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
-  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   async function add() {
     setError("");
@@ -79,7 +71,13 @@ export default function UsersManager({
   }
 
   async function remove(id: string) {
-    setPendingDelete(null);
+    const ok = await confirmDialog({
+      title: "حذف التسجيل",
+      description: "سيُحذف تسجيل هذا البريد قبل دخوله. لا يمكن التراجع عن هذا.",
+      confirmLabel: "حذف",
+      destructive: true,
+    });
+    if (!ok) return;
     const res = await apiFetch(`/api/users/${id}`, { method: "DELETE" });
     // الحذف يُردّ حين تتعلّق به ملكية — والسبب يُقال ولا يُبتلع
     if (!res.ok) {
@@ -92,22 +90,6 @@ export default function UsersManager({
 
   return (
     <div className="space-y-6">
-      <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>حذف التسجيل</DialogTitle>
-            <DialogDescription>سيُحذف تسجيل هذا البريد قبل دخوله. لا يمكن التراجع عن هذا.</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPendingDelete(null)}>
-              إلغاء
-            </Button>
-            <Button variant="destructive" onClick={() => pendingDelete && remove(pendingDelete)}>
-              حذف
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
       {/* إضافة مستخدم */}
       <Card className="p-5">
         <h3 className="mb-3 font-bold">تسجيل بريد</h3>
@@ -191,7 +173,7 @@ export default function UsersManager({
               {u.id !== meId && (
                 <button
                   className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-destructive-strong hover:bg-destructive-soft"
-                  onClick={() => setPendingDelete(u.id)}
+                  onClick={() => remove(u.id)}
                 >
                   <Icon name="trash" className="h-4 w-4" /> حذف
                 </button>

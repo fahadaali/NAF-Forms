@@ -1,4 +1,5 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { DialogHost } from "@/components/ui/dialogs";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppearanceBootScript } from "@/components/AppearanceBootScript";
@@ -77,6 +78,8 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
+        {/* نوافذ التأكيد من naf-dialogs: مضيفٌ واحد في الجذر تناديه الشاشات بـ confirmDialog. */}
+        <DialogHost />
       </body>
     </html>
   );

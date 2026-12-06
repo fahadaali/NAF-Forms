@@ -1,4 +1,5 @@
 "use client";
+import { confirmDialog } from "@/components/ui/dialogs";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
@@ -10,14 +11,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 export default function FormRowActions({
   formId,
@@ -28,8 +21,6 @@ export default function FormRowActions({
 }) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
 
   function copyLink() {
@@ -51,12 +42,16 @@ export default function FormRowActions({
     router.refresh();
   }
 
-  // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
+  // الحذف يُسأل عنه بـ confirmDialog من naf-dialogs (naf-terms §٤ «التأكيدات»).
   async function remove() {
-    setBusy(true);
+    const ok = await confirmDialog({
+      title: "حذف النموذج",
+      description: "سيُحذف النموذج وكل ردوده. لا يمكن التراجع عن هذا.",
+      confirmLabel: "حذف",
+      destructive: true,
+    });
+    if (!ok) return;
     await apiFetch(`/api/forms/${formId}`, { method: "DELETE" });
-    setBusy(false);
-    setConfirmOpen(false);
     router.refresh();
   }
 
@@ -90,30 +85,11 @@ export default function FormRowActions({
           <DropdownMenuItem onSelect={saveTemplate}>
             <Icon name="template" className="h-4 w-4" /> حفظ كقالب
           </DropdownMenuItem>
-          <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
+          <DropdownMenuItem variant="destructive" onSelect={remove}>
             <Icon name="trash" className="h-4 w-4" /> حذف
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>حذف النموذج</DialogTitle>
-            <DialogDescription>
-              سيُحذف النموذج وكل ردوده. لا يمكن التراجع عن هذا.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              إلغاء
-            </Button>
-            <Button variant="destructive" disabled={busy} onClick={remove}>
-              حذف
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
