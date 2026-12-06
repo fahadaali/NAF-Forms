@@ -509,7 +509,7 @@ function SliderField({
       />
       <div className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>{min}</span>
-        <span className="rounded-sm bg-accent px-2 py-0.5 font-bold text-primary">{val}</span>
+        <span className="rounded-sm bg-primary-soft px-2 py-0.5 font-bold text-primary-strong">{val}</span>
         <span>{max}</span>
       </div>
     </div>
