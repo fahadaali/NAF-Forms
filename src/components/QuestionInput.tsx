@@ -273,7 +273,7 @@ export default function QuestionInput({
         multi ? (grid[row] || []).includes(col) : grid[row] === col;
       return (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-center text-sm">
+          <table className="w-full min-w-105 text-center text-sm">
             <thead>
               <tr>
                 <th></th>

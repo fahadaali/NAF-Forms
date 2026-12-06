@@ -144,7 +144,7 @@ export default function NewFormButton({
                 </div>
               </div>
             ) : (
-              <div className="grid max-h-[50vh] gap-3 overflow-y-auto sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {templates.map((t) => (
                   <button
                     key={t.id}

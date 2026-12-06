@@ -930,7 +930,7 @@ function QuestionCard({
           <img
             src={url}
             alt={q.config?.caption || ""}
-            className="mx-auto max-h-[420px] w-full rounded-md object-contain"
+            className="mx-auto max-h-105 w-full rounded-md object-contain"
           />
         ) : (
           <div className="grid h-48 place-items-center rounded-md bg-muted text-muted-foreground">

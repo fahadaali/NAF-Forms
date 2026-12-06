@@ -427,7 +427,14 @@ export function DateRangePicker({
 // وقتاً صحيحاً؛ وما لا يصير وقتاً يرجع عند الخروج إلى آخر وقتٍ صحيح.
 function TimeInput({ id, value, onChange }: { id: string; value: string; onChange: (t: string) => void }) {
   const [text, setText] = React.useState(value)
-  React.useEffect(() => setText(value), [value])
+  // تتبّع القيمة الواردة أثناء التصيير لا في useEffect: هذا ما توصي به React
+  // لتعديل حالةٍ حين تتغيّر الخصائص، ويتجنّب تصييراً زائداً وتحذير
+  // react-hooks/set-state-in-effect.
+  const [lastValue, setLastValue] = React.useState(value)
+  if (value !== lastValue) {
+    setLastValue(value)
+    setText(value)
+  }
   return (
     <Input
       id={id}
