@@ -1,4 +1,8 @@
 "use client";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { DateRangePicker } from "@/components/ui/date-picker";
+import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import { StatCard } from "@/components/ui/stat-card";
 import { RatingValue } from "@/components/ui/rating";
 import { useState } from "react";
@@ -11,8 +15,7 @@ import {
 } from "@/lib/review";
 import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
+import { Input } from "@/components/ui/input";
 import { FilterChip } from "@/components/ui/filter-chip";
 import { ReviewStatusBadge } from "@/components/FormBadges";
 import { Card } from "@/components/ui/card";
@@ -208,20 +211,16 @@ export default function ResponsesDashboard({
 
       {/* أزرار التصدير + التبويبات */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">
-          <button
-            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "summary" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
-            onClick={() => setTab("summary")}
-          >
-            الملخّص والتحليلات
-          </button>
-          <button
-            className={`rounded-sm px-4 py-1.5 font-medium ${tab === "individual" ? "bg-card shadow-sm" : "text-muted-foreground"}`}
-            onClick={() => setTab("individual")}
-          >
-            الردود الفردية
-          </button>
-        </div>
+        <SegmentedControl
+          size="sm"
+          aria-label="عرض النتائج"
+          value={tab}
+          onValueChange={setTab}
+          options={[
+            { value: "summary", label: "الملخّص والتحليلات" },
+            { value: "individual", label: "الردود الفردية" },
+          ]}
+        />
         <div className="flex gap-2">
           {(["csv", "xlsx", "json"] as const).map((fmt) => (
             <a
@@ -269,10 +268,14 @@ export default function ResponsesDashboard({
             />
           </div>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-muted-foreground">من</span>
-            <Input size="sm" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-            <span className="text-muted-foreground">إلى</span>
-            <Input size="sm" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+            <DateRangePicker
+              from={from}
+              to={to}
+              onChange={(f, t) => {
+                setFrom(f);
+                setTo(t);
+              }}
+            />
             {(from || to || query || statusFilter) && (
               <button
                 className="text-primary hover:underline"
@@ -698,9 +701,9 @@ function CrossHead({
         <label className="sr-only" htmlFor="crosstab-a">
           السؤال الأول
         </label>
-        <select
+        <Select
           id="crosstab-a"
-          className={cn(inputVariants(), "py-1 text-xs")}
+          size="sm"
           value={aId}
           onChange={(e) => setAId(e.target.value)}
         >
@@ -709,14 +712,14 @@ function CrossHead({
               {c.label}
             </option>
           ))}
-        </select>
+        </Select>
         <span className="text-xs text-muted-foreground">×</span>
         <label className="sr-only" htmlFor="crosstab-b">
           السؤال الثاني
         </label>
-        <select
+        <Select
           id="crosstab-b"
-          className={cn(inputVariants(), "py-1 text-xs")}
+          size="sm"
           value={bId}
           onChange={(e) => setBId(e.target.value)}
         >
@@ -725,7 +728,7 @@ function CrossHead({
               {c.label}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
     </div>
   );
@@ -748,8 +751,8 @@ function ReviewBar({
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground">الحالة</span>
-          <select
-            className={cn(inputVariants(), "py-1 text-sm")}
+          <Select
+            size="sm"
             value={review.status}
             onChange={(e) => onChange({ status: e.target.value })}
           >
@@ -758,7 +761,7 @@ function ReviewBar({
                 {REVIEW_STATUS_LABELS[s]}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="flex items-center gap-1">
@@ -788,8 +791,9 @@ function ReviewBar({
       </div>
 
       {openNotes && (
-        <textarea
-          className={cn(inputVariants(), "h-auto py-2 mt-2 text-sm")}
+        <Textarea
+          className="mt-2"
+          aria-label="ملاحظات داخلية"
           rows={3}
           placeholder="ملاحظات داخلية (لا تظهر للمجيب)"
           value={notes}

@@ -1,10 +1,11 @@
 "use client";
+import { Select } from "@/components/ui/select";
 import { Clock, Plus } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Icon } from "@/components/ui/Icon";
@@ -124,15 +125,15 @@ export default function UsersManager({
             <label className="label" htmlFor="new-role">
               الصلاحية
             </label>
-            <select
+            <Select
               id="new-role"
-              className={inputVariants()}
+              
               value={role}
               onChange={(e) => setRole(e.target.value)}
             >
               <option value="member">محرّر</option>
               <option value="admin">مسؤول</option>
-            </select>
+            </Select>
           </div>
           <Button disabled={busy || !email} onClick={add}>
             <Plus className="size-4" aria-hidden="true" />
@@ -177,16 +178,16 @@ export default function UsersManager({
               <label className="sr-only" htmlFor={`role-${u.id}`}>
                 الصلاحية
               </label>
-              <select
+              <Select
                 id={`role-${u.id}`}
-                className={inputVariants({ size: "sm" })}
+                size="sm"
                 value={u.role}
                 onChange={(e) => patch(u.id, { role: e.target.value })}
                 disabled={u.id === meId}
               >
                 <option value="member">محرّر</option>
                 <option value="admin">مسؤول</option>
-              </select>
+              </Select>
               {u.id !== meId && (
                 <button
                   className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-destructive-strong hover:bg-destructive-soft"

@@ -1,11 +1,11 @@
 "use client";
+import { Textarea } from "@/components/ui/textarea";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { inputVariants } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 
 export default function ShareTools({ url }: { url: string }) {
@@ -54,7 +54,7 @@ export default function ShareTools({ url }: { url: string }) {
         <p className="mb-2 text-sm text-muted-foreground">
           ألصق هذا الكود في موقعك لعرض النموذج داخله.
         </p>
-        <textarea className={cn(inputVariants(), "h-auto py-2 h-24 font-mono text-xs")} dir="ltr" readOnly value={embed} />
+        <Textarea size="sm" className="h-24 font-mono" aria-label="كود التضمين" dir="ltr" readOnly value={embed} />
         <Button variant="outline"
           className="mt-2 gap-1.5 text-sm"
           onClick={() => copy(embed, "embed")}

@@ -1,4 +1,5 @@
 "use client";
+import { Select } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +9,7 @@ import OptionsEditor from "./OptionsEditor";
 import ImageOptionsEditor from "./ImageOptionsEditor";
 import { Icon, IconTip, fieldIcon } from "@/components/ui/Icon";
 import { isolate, formatNumber } from "@/lib/naf-format";
-import { Input, inputVariants } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 
 export default function QuestionEditor({
   q,
@@ -480,8 +481,8 @@ export default function QuestionEditor({
                       })}
                     </div>
                   ) : opts.length ? (
-                    <select
-                      className={inputVariants()}
+                    <Select
+                      
                       value={cfg.correctAnswer || ""}
                       onChange={(e) => setCfg({ correctAnswer: e.target.value })}
                     >
@@ -491,7 +492,7 @@ export default function QuestionEditor({
                           {o}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   ) : (
                     <Input
                       placeholder="الإجابة الصحيحة"
@@ -892,8 +893,8 @@ function LogicEditor({
       </label>
       {enabled && (
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <select
-            className={inputVariants({ size: "sm" })}
+          <Select
+            size="sm"
             value={logic.whenQuestionId}
             onChange={(e) => onChange({ ...logic, whenQuestionId: e.target.value })}
           >
@@ -902,16 +903,16 @@ function LogicEditor({
                 {p.label || "سؤال بلا عنوان"}
               </option>
             ))}
-          </select>
-          <select
-            className={inputVariants({ size: "sm" })}
+          </Select>
+          <Select
+            size="sm"
             value={logic.operator}
             onChange={(e) => onChange({ ...logic, operator: e.target.value })}
           >
             <option value="eq">يساوي</option>
             <option value="neq">لا يساوي</option>
             <option value="contains">يتضمّن</option>
-          </select>
+          </Select>
           <Input size="sm"
             placeholder="القيمة"
             value={logic.value || ""}
