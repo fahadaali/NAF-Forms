@@ -348,7 +348,7 @@ export default function ResponsesDashboard({
                 </div>
               </div>
               {r.score && (
-                <div className="mb-2 inline-block rounded-sm bg-accent px-3 py-1 text-sm font-bold text-primary">
+                <div className="mb-2 inline-block rounded-sm bg-primary-soft px-3 py-1 text-sm font-bold text-primary-strong">
                   الدرجة: <bdi>{r.score}</bdi>
                 </div>
               )}
