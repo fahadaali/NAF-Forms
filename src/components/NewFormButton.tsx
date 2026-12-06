@@ -79,7 +79,7 @@ export default function NewFormButton({
       )}
       {/* نافذة السجلّ (Dialog): Esc والنقر خارجها يغلقانها، والتركيز داخلها. */}
       <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-dialog-default">
           <DialogHeader>
             <DialogTitle>إنشاء نموذج</DialogTitle>
           </DialogHeader>

@@ -97,7 +97,7 @@ export default function FormRowActions({
       </DropdownMenu>
 
       <Dialog open={confirmOpen} onOpenChange={(v) => !busy && setConfirmOpen(v)}>
-        <DialogContent className="max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>حذف النموذج</DialogTitle>
             <DialogDescription>
