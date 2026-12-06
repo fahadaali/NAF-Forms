@@ -34,7 +34,7 @@ export default async function PrintResponsePage({
       <PrintButton />
       <div className="mb-6 border-b border-border pb-4">
         <h1 className="text-2xl font-bold">{form.title}</h1>
-        <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {/* وقت وصول الردّ بلا أيقونة — naf-icons «المحرّر والمشاركة والنتائج». */}
           <bdi>{formatDateTime(response.submittedAt)}</bdi>
           {meta.email ? (

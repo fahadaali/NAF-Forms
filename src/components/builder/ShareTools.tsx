@@ -56,7 +56,7 @@ export default function ShareTools({ url }: { url: string }) {
         </p>
         <Textarea size="sm" className="h-24 font-mono" aria-label="كود التضمين" dir="ltr" readOnly value={embed} />
         <Button variant="outline"
-          className="mt-2 gap-1.5 text-sm"
+          className="mt-2 gap-2 text-sm"
           onClick={() => copy(embed, "embed")}
         >
           {copied === "embed" ? (

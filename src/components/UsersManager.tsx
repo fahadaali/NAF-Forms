@@ -148,7 +148,7 @@ export default function UsersManager({
                   <Badge variant="primary">أنت</Badge>
                 )}
                 <Badge className="gap-1">
-                  <Clock className="size-3.5" aria-hidden="true" />
+                  <Clock className="size-4" aria-hidden="true" />
                   بانتظار أول دخول
                 </Badge>
               </div>
@@ -172,7 +172,7 @@ export default function UsersManager({
               </Select>
               {u.id !== meId && (
                 <button
-                  className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-destructive-strong hover:bg-destructive-soft"
+                  className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium text-destructive-strong hover:bg-destructive-soft"
                   onClick={() => remove(u.id)}
                 >
                   <Icon name="trash" className="h-4 w-4" /> حذف

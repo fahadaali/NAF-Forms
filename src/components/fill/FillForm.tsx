@@ -110,7 +110,7 @@ function PasswordGate({
           autoFocus
         />
         {pwError && (
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-destructive-strong">
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-destructive-strong">
             <Icon name="alert" className="h-4 w-4" /> {pwError}
           </p>
         )}
@@ -516,7 +516,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                       : "border-destructive/30 bg-destructive-soft"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-semibold">
+                  <div className="flex items-center gap-2 font-semibold">
                     <Icon
                       name={r.correct ? "check-circle" : "x-circle"}
                       className={`h-4 w-4 ${r.correct ? "text-success-strong" : "text-destructive-strong"}`}
@@ -607,7 +607,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                       key={i}
                       href={l.url}
                       target="_blank"
-                      className="chip inline-flex items-center gap-1.5 border border-primary text-primary"
+                      className="chip inline-flex items-center gap-2 border border-primary text-primary"
                       style={accent ? { borderColor: accent, color: accent } : undefined}
                     >
                       <Icon name="link" className="h-4 w-4" />
@@ -622,9 +622,9 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                   {content.files.map((f, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between rounded-md border border-border px-4 py-2.5 text-sm"
+                      className="flex items-center justify-between rounded-md border border-border px-4 py-3 text-sm"
                     >
-                      <span className="inline-flex items-center gap-1.5 truncate">
+                      <span className="inline-flex items-center gap-2 truncate">
                         <Icon name="paperclip" className="h-4 w-4 shrink-0" />
                         {f.name}
                       </span>
@@ -660,7 +660,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     }}
                   />
                   {emailError && (
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-destructive-strong">
+                    <p className="mt-1 flex items-center gap-2 text-sm text-destructive-strong">
                       <Icon name="alert" className="h-4 w-4" /> {emailError}
                     </p>
                   )}
@@ -689,7 +689,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                     })
                     .catch(() => {});
                 }}
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-lg font-bold bg-primary text-primary-foreground shadow-lg transition hover:opacity-90"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-4 text-lg font-bold bg-primary text-primary-foreground shadow-lg transition hover:opacity-90"
                 style={bgStyle(accent)}
               >
                 البدء
@@ -731,7 +731,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
           <button
             onClick={submit}
             disabled={submitting}
-            className="w-full rounded-sm px-6 py-3.5 text-lg font-bold bg-primary text-primary-foreground shadow-lg"
+            className="w-full rounded-sm px-6 py-4 text-lg font-bold bg-primary text-primary-foreground shadow-lg"
             style={bgStyle(accent)}
           >
             {submitting ? "جارٍ الإرسال…" : "إرسال"}
@@ -831,7 +831,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               <button
                 onClick={saveForLater}
                 disabled={savingDraft}
-                className="inline-flex items-center gap-1.5 font-medium text-primary disabled:opacity-60"
+                className="inline-flex items-center gap-2 font-medium text-primary disabled:opacity-60"
                 style={fgStyle(accent)}
               >
                 <Icon name="save" className="h-4 w-4" />
@@ -858,7 +858,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
             {behavior.allowBack !== false ? (
               <button
                 onClick={goBack}
-                className="inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-sm px-4 py-3 text-sm font-medium text-muted-foreground hover:bg-muted"
               >
                 <Icon name="arrow-right" className="h-4 w-4" /> السابق
               </button>
@@ -874,11 +874,11 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               {submitting ? (
                 "جارٍ الإرسال…"
               ) : safeStep === steps.length - 1 ? (
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-2">
                   إرسال <Icon name="check" className="h-4 w-4" />
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-2">
                   التالي <Icon name="arrow-left" className="h-4 w-4" />
                 </span>
               )}
@@ -983,7 +983,7 @@ function QuestionCard({
         {q.label}
         {q.required && <span className="ms-1 text-destructive-strong">*</span>}
       </h2>
-      {q.description && <p className="mt-1.5 text-sm text-muted-foreground">{q.description}</p>}
+      {q.description && <p className="mt-2 text-sm text-muted-foreground">{q.description}</p>}
       <div className="mt-5">
         <QuestionInput
           question={q}

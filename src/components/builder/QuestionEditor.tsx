@@ -230,7 +230,7 @@ export default function QuestionEditor({
               onSelect();
               setLocalOpen((o) => !o);
             }}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+            className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-primary hover:underline"
           >
             <Icon name="gear" className="h-4 w-4" />
             {settingsOpen ? "إخفاء الخيارات" : "خيارات الحقل"}
@@ -458,7 +458,7 @@ export default function QuestionEditor({
                     typeof o === "string" ? o : o.label
                   );
                   return q.type === "CHECKBOXES" ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {opts.map((o: string) => {
                         const arr: string[] = Array.isArray(cfg.correctAnswer)
                           ? cfg.correctAnswer
@@ -638,7 +638,7 @@ function ToolBtn({
           e.stopPropagation();
           onClick();
         }}
-        className={`rounded-sm p-1.5 hover:bg-muted disabled:opacity-30 ${className}`}
+        className={`rounded-sm p-2 hover:bg-muted disabled:opacity-30 ${className}`}
       >
         <Icon name={icon} className="h-4 w-4" />
       </button>
@@ -666,7 +666,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
       const opts: string[] = cfg.options || [];
       const round = q.type === "MULTIPLE_CHOICE";
       return (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {opts.slice(0, 6).map((o, i) => (
             <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
               <span
@@ -695,7 +695,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
       const max = Number(cfg.max ?? 5);
       const nums = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
       return (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {nums.slice(0, 12).map((n) => (
             <span
               key={n}
@@ -719,7 +719,7 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
       return (
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground">{cfg.min ?? 0}</span>
-          <div className="h-1.5 flex-1 rounded-full bg-accent">
+          <div className="h-2 flex-1 rounded-full bg-accent">
             <div className="h-full w-1/2 rounded-full bg-primary" />
           </div>
           <span className="text-xs text-muted-foreground">{cfg.max ?? 100}</span>
@@ -772,11 +772,11 @@ function FieldPreview({ q }: { q: QuestionDTO }) {
     case "RANKING": {
       const opts: string[] = cfg.options || [];
       return (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {opts.slice(0, 5).map((o, i) => (
             <div
               key={o}
-              className="flex items-center gap-2 rounded-sm border border-border px-3 py-1.5 text-sm text-muted-foreground"
+              className="flex items-center gap-2 rounded-sm border border-border px-3 py-2 text-sm text-muted-foreground"
             >
               <span className="grid h-5 w-5 place-items-center rounded-full bg-accent text-xs">
                 {i + 1}
@@ -978,7 +978,7 @@ function MediaUploadButton({
         />
       </label>
       {error && (
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-destructive-strong">
+        <p className="mt-1 flex items-center gap-2 text-xs text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {error}
         </p>
       )}
@@ -986,11 +986,11 @@ function MediaUploadButton({
         <img
           src={url}
           alt=""
-          className="mt-1.5 max-h-28 rounded-md border border-border object-contain"
+          className="mt-2 max-h-28 rounded-md border border-border object-contain"
         />
       )}
       {url && kind === "VIDEO" && (
-        <p className="mt-1.5 inline-flex items-center gap-1 truncate text-xs text-success-strong">
+        <p className="mt-2 inline-flex items-center gap-1 truncate text-xs text-success-strong">
           <Icon name="check" className="h-4 w-4" /> فيديو مرفق
         </p>
       )}

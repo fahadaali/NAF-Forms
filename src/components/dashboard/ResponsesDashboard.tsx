@@ -273,7 +273,7 @@ export default function ResponsesDashboard({
 
           {/* تصفية حسب حالة المراجعة */}
           {statusCounts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {/* شرائح التصفية من السجلّ (FilterChip): المختارة بـaria-pressed، والعدد
                   منسَّقاً من naf-format. */}
               <FilterChip
@@ -445,7 +445,7 @@ function StatBlock({ q }: { q: QuestionStat }) {
       )}
 
       {(q.kind === "text" || q.kind === "file" || q.kind === "location") && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {q.samples && q.samples.length > 0 ? (
             q.samples.map((s, i) => (
               <div key={i} className="rounded-md bg-muted px-3 py-2 text-sm">
@@ -517,8 +517,8 @@ function Donut({ data }: { data: { label: string; count: number }[] }) {
       </svg>
       <div className="space-y-0.5 text-xs">
         {segments.map((s, i) => (
-          <div key={i} className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
+          <div key={i} className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-sm" style={{ background: s.color }} />
             <span className="max-w-30 truncate">{s.label}</span>
             <span className="text-muted-foreground">
               <bdi>{formatPercent(s.pct)}</bdi>
@@ -833,13 +833,13 @@ function FunnelPanel({ funnel }: { funnel: FunnelStats }) {
           <p className="mb-2 text-sm font-semibold text-foreground">
             نقاط التوقّف: آخر سؤال بلغه من لم يُكمل
           </p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {funnel.dropOff.map((d, i) => (
               <div key={i} className="flex items-center gap-2 text-sm">
                 <span className="w-40 shrink-0 truncate text-muted-foreground">
                   {d.label}
                 </span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
                     className="h-full rounded-full bg-warning"
                     style={{ width: `${(d.count / maxDrop) * 100}%` }}
@@ -873,7 +873,7 @@ function TimelineChart({ data }: { data: { label: string; count: number }[] }) {
       <h3 className="mb-4 flex items-center gap-2 font-bold">
         <Icon name="trend-up" className="h-5 w-5 text-primary" /> الردود عبر الزمن
       </h3>
-      <div className="flex items-end gap-1.5 overflow-x-auto pb-1" style={{ height: 140 }}>
+      <div className="flex items-end gap-2 overflow-x-auto pb-1" style={{ height: 140 }}>
         {data.map((d) => (
           <div key={d.label} className="flex min-w-7 flex-1 flex-col items-center justify-end gap-1">
             <span className="text-xs font-bold text-primary">{d.count}</span>
@@ -899,7 +899,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
           <bdi>{formatNumber(count)}</bdi> (<bdi>{formatPercent(pct)}</bdi>)
         </span>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+      <div className="h-3 overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
       </div>
     </div>

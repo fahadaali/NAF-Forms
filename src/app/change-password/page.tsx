@@ -66,7 +66,7 @@ export default function ChangePasswordPage() {
           onKeyDown={(e) => e.key === "Enter" && submit()}
         />
         {error && (
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-destructive">
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-destructive">
             <Icon name="alert" className="h-4 w-4" /> {error}
           </p>
         )}

@@ -64,7 +64,7 @@ export default function ProjectSettings({
     <>
       <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="gap-1.5 text-sm">
+          <Button variant="outline" className="gap-2 text-sm">
             <Icon name="gear" className="h-4 w-4" /> إعدادات المشروع
           </Button>
         </DialogTrigger>
@@ -99,7 +99,7 @@ export default function ProjectSettings({
           <DialogFooter className="sm:justify-between">
             <Button
               variant="destructive"
-              className="gap-1.5"
+              className="gap-2"
               onClick={remove}
             >
               <Icon name="trash" className="h-4 w-4" /> حذف المشروع

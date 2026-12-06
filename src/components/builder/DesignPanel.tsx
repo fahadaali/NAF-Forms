@@ -181,7 +181,7 @@ export default function DesignPanel({
         <div className="space-y-2">
           {(content.files || []).map((f, i) => (
             <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
-              <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
+              <span className="flex-1 inline-flex items-center gap-2 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
                 <Checkbox
                   checked={f.downloadable}
@@ -721,7 +721,7 @@ function IntegrationsPanel({
           {notice.view}
         </div>
         {logs && (
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-3 space-y-2">
             {logs.length === 0 && (
               <p className="text-xs text-muted-foreground">لم يُرسَل أي ردّ إلى الوجهات بعد. يظهر هنا كل إرسال.</p>
             )}
@@ -781,7 +781,7 @@ function Color({
         <Input size="sm" dir="ltr" value={value || ""} onChange={(e) => onChange(e.target.value)} />
       </div>
       {error && (
-        <p className="mt-1 flex items-start gap-1.5 text-xs text-destructive-strong">
+        <p className="mt-1 flex items-start gap-2 text-xs text-destructive-strong">
           <CircleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>

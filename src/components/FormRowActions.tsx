@@ -57,11 +57,11 @@ export default function FormRowActions({
   }
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-2">
       {notice.view}
       <button
         onClick={copyLink}
-        className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
+        className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted"
         title="نسخ رابط النموذج"
       >
         <Icon name={copied ? "check" : "link"} className="h-4 w-4" />

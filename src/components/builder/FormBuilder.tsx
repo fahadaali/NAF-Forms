@@ -395,7 +395,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={undo}
                 disabled={!canUndo}
                 aria-label="تراجع"
-                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className="rounded-sm p-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
                 <Icon name="undo" className="h-4 w-4" />
               </button>
@@ -405,7 +405,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={redo}
                 disabled={!canRedo}
                 aria-label="إعادة"
-                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className="rounded-sm p-2 text-muted-foreground hover:bg-muted disabled:opacity-30"
               >
                 <Icon name="redo" className="h-4 w-4" />
               </button>
@@ -432,7 +432,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
                 onClick={() => setAutoSave((v) => !v)}
                 aria-pressed={autoSave}
                 aria-label="الحفظ التلقائي"
-                className={`rounded-sm p-1.5 hover:bg-muted ${
+                className={`rounded-sm p-2 hover:bg-muted ${
                   autoSave ? "text-primary" : "text-muted-foreground"
                 }`}
               >
@@ -441,18 +441,18 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
             </IconTip>
             <Button variant="outline" size="sm"
               onClick={openResponses}
-              className="gap-1.5"
+              className="gap-2"
             >
               <Icon name="chart" className="h-4 w-4" /> الردود
             </Button>
             <Button variant="outline" size="sm"
               onClick={openPreview}
-              className="gap-1.5"
+              className="gap-2"
             >
               <Icon name="eye" className="h-4 w-4" /> معاينة
             </Button>
             <Button size="sm"
-              className="gap-1.5"
+              className="gap-2"
               disabled={saving}
               onClick={() => save()}
             >

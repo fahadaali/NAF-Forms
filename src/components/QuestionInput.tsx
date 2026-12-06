@@ -128,7 +128,7 @@ export default function QuestionInput({
       }
       const isOther = value && !options.includes(value) ? value : "";
       return (
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {options.map((o) => {
             const full = isFull(o) && value !== o;
             return (
@@ -183,7 +183,7 @@ export default function QuestionInput({
       const toggle = (o: string) =>
         onChange(arr.includes(o) ? arr.filter((x) => x !== o) : [...arr, o]);
       return (
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {options.map((o) => {
             const full = isFull(o) && !arr.includes(o);
             return (
@@ -425,7 +425,7 @@ export default function QuestionInput({
     case "CONSENT": {
       const statement = cfg.statement || "أوافق على الشروط والأحكام";
       return (
-        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border px-4 py-3.5 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border px-4 py-4 hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-accent">
           <input
             type="checkbox"
             style={style}
@@ -690,7 +690,7 @@ function FileField({
         />
       </label>
       {error && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive-strong">
+        <p className="mt-2 flex items-center gap-2 text-sm text-destructive-strong">
           <Icon name="alert" className="h-4 w-4" /> {error}
         </p>
       )}
@@ -699,7 +699,7 @@ function FileField({
           {files.map((f, i) => (
             <div
               key={`${f.url}-${i}`}
-              className="flex items-center justify-between rounded-md border border-success/30 bg-success-soft px-4 py-2.5 text-sm"
+              className="flex items-center justify-between rounded-md border border-success/30 bg-success-soft px-4 py-3 text-sm"
             >
               <span className="inline-flex items-center gap-1 truncate text-success-strong">
                 <Icon name="check" className="h-4 w-4 shrink-0" /> {f.name}
