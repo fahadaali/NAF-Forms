@@ -1,3 +1,4 @@
+import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppearanceBootScript } from "@/components/AppearanceBootScript";
@@ -74,7 +75,9 @@ export default function RootLayout({
             محلي يقرأ ‎naf-theme‎ وحده؛ سكربت السجلّ يقرأ معه الزجاج والخلفية. */}
         <AppearanceBootScript />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }

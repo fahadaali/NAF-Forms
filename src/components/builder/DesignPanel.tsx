@@ -1,5 +1,7 @@
 "use client";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import type { FormSettings } from "@/lib/types";
 import { youtubeEmbed } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
@@ -9,7 +11,7 @@ import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
 import { NAF_PRIMARY, NAF_BACKGROUND, NAF_FOREGROUND, NAF_CARD } from "@/lib/brand";
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import { ownerTheme, themeContrastErrors, type OwnerTheme } from "@/lib/form-theme";
 import { apiFetch } from "@/lib/api-client";
 
@@ -179,8 +181,7 @@ export default function DesignPanel({
             <div key={i} className="flex items-center gap-2 rounded-md border border-border p-2 text-sm">
               <span className="flex-1 inline-flex items-center gap-1.5 truncate"><Icon name="paperclip" className="h-4 w-4 shrink-0" /> {f.name}</span>
               <label className="flex items-center gap-1 text-xs">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={f.downloadable}
                   onChange={(e) => {
                     const files = [...(content.files || [])];
@@ -248,8 +249,7 @@ export default function DesignPanel({
           onChange={(e) => patch({ afterSubmit: { ...after, message: e.target.value } })}
         />
         <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={!!after.showScore}
             onChange={(e) => patch({ afterSubmit: { ...after, showScore: e.target.checked } })}
           />
@@ -534,8 +534,7 @@ export default function DesignPanel({
           {/* الشهادة */}
           <div className="mt-4 border-t border-border pt-4">
             <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={!!exam.certificate}
                 onChange={(e) =>
                   patch({ exam: { ...exam, certificate: e.target.checked } })
@@ -727,9 +726,11 @@ function IntegrationsPanel({
                 key={l.id}
                 className="flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-xs"
               >
-                <span className={`chip ${l.ok ? "bg-success-soft text-success-strong" : "bg-destructive-soft text-destructive-strong"}`}>
+                {/* «نجح» و«فشل» بحالتيهما العامّتين المسجّلتين (naf-terms §٣ «حالات عامة»). */}
+                <Badge variant={l.ok ? "success" : "destructive"}>
+                  {l.ok ? <CircleCheck size={16} aria-hidden="true" /> : <CircleAlert size={16} aria-hidden="true" />}
                   {l.ok ? "نجح" : "فشل"}
-                </span>
+                </Badge>
                 <span className="text-muted-foreground">{l.kind}</span>
                 <span className="text-muted-foreground">HTTP {l.status || "—"}</span>
                 <span className="text-muted-foreground">محاولات: {l.attempts}</span>
@@ -789,7 +790,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   return (
     <label className="flex cursor-pointer items-center justify-between rounded-sm border border-border px-3 py-2">
       <span>{label}</span>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <Checkbox checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>
   );
 }

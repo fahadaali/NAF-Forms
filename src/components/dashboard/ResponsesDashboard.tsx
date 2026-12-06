@@ -1,16 +1,20 @@
 "use client";
+import { StatCard } from "@/components/ui/stat-card";
+import { RatingValue } from "@/components/ui/rating";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import {
   REVIEW_STATUSES,
   REVIEW_STATUS_LABELS,
-  REVIEW_STATUS_CHIP,
 } from "@/lib/review";
 import { isolate, formatDuration, formatPercent, formatDecimal, formatNumber, formatTime } from "@/lib/naf-format";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
+import { FilterChip } from "@/components/ui/filter-chip";
+import { ReviewStatusBadge } from "@/components/FormBadges";
 import { Card } from "@/components/ui/card";
 import {
   Table,
@@ -19,6 +23,15 @@ import {
   TableHeader,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 
 export interface QuestionStat {
   id: string;
@@ -85,6 +98,8 @@ export default function ResponsesDashboard({
   const router = useRouter();
   const [tab, setTab] = useState<"summary" | "individual">("summary");
   const [busy, setBusy] = useState<string | null>(null);
+  // الحذف يُسأل عنه في نافذة المنصة لا في مربّع المتصفح (naf-terms §٤ «التأكيدات»).
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -152,7 +167,7 @@ export default function ResponsesDashboard({
   }
 
   async function deleteResponse(id: string) {
-    if (!confirm("حذف هذا الرد نهائيًا؟")) return;
+    setPendingDelete(null);
     setBusy(id);
     await apiFetch(`/api/responses/${id}`, { method: "DELETE" });
     setBusy(null);
@@ -161,18 +176,33 @@ export default function ResponsesDashboard({
 
   return (
     <div>
+      <Dialog open={pendingDelete !== null} onOpenChange={(v) => !v && setPendingDelete(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>حذف الردّ</DialogTitle>
+            <DialogDescription>سيُحذف هذا الردّ وكل إجاباته. لا يمكن التراجع عن هذا.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setPendingDelete(null)}>
+              إلغاء
+            </Button>
+            <Button variant="destructive" onClick={() => pendingDelete && deleteResponse(pendingDelete)}>
+              حذف
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       {/* بطاقات إحصائية */}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard icon="chart" label="إجمالي الردود" value={formatNumber(total)} />
+        <StatCard featured label="إجمالي الردود" value={formatNumber(total)} />
         <StatCard
-          icon="clock"
           label="آخر رد"
           value={rows[0]?.submittedAt || "—"}
         />
         {formType === "EXAM" ? (
-          <StatCard icon="target" label="متوسط الدرجات" value={examAvg || "—"} />
+          <StatCard label="متوسط الدرجات" value={examAvg || "—"} />
         ) : (
-          <StatCard icon="list-checks" label="عدد الأسئلة" value={formatNumber(stats.length)} />
+          <StatCard label="عدد الأسئلة" value={formatNumber(stats.length)} />
         )}
       </div>
 
@@ -261,30 +291,24 @@ export default function ResponsesDashboard({
           {/* تصفية حسب حالة المراجعة */}
           {statusCounts.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
+              {/* شرائح التصفية من السجلّ (FilterChip): المختارة بـaria-pressed، والعدد
+                  منسَّقاً من naf-format. */}
+              <FilterChip
+                pressed={statusFilter === ""}
+                count={formatNumber(rows.length)}
                 onClick={() => setStatusFilter("")}
-                className={`chip ${
-                  statusFilter === ""
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
-                }`}
               >
-                الكل (<bdi>{formatNumber(rows.length)}</bdi>)
-              </button>
+                الكل
+              </FilterChip>
               {statusCounts.map(({ status, count }) => (
-                <button
+                <FilterChip
                   key={status}
-                  onClick={() =>
-                    setStatusFilter(statusFilter === status ? "" : status)
-                  }
-                  className={`chip ${
-                    statusFilter === status
-                      ? "bg-primary text-primary-foreground"
-                      : REVIEW_STATUS_CHIP[status]
-                  }`}
+                  pressed={statusFilter === status}
+                  count={formatNumber(count)}
+                  onClick={() => setStatusFilter(statusFilter === status ? "" : status)}
                 >
-                  {REVIEW_STATUS_LABELS[status]} (<bdi>{formatNumber(count)}</bdi>)
-                </button>
+                  {REVIEW_STATUS_LABELS[status]}
+                </FilterChip>
               ))}
             </div>
           )}
@@ -300,24 +324,21 @@ export default function ResponsesDashboard({
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
                 <span className="flex items-center gap-2 font-bold">
                   رد <bdi>#{rows.length - rows.indexOf(r)}</bdi>
-                  <span
-                    className={`chip ${REVIEW_STATUS_CHIP[reviewOf(r.id).status]}`}
-                  >
-                    {REVIEW_STATUS_LABELS[reviewOf(r.id).status]}
-                  </span>
+                  <ReviewStatusBadge status={reviewOf(r.id).status} />
+                  {/* التقييم «قيمة» في صفّ: الرقم معزولاً تليه نجمة واحدة ممتلئة
+                      (naf-icons «نمط عرض التقييم»). */}
                   {reviewOf(r.id).rating > 0 && (
-                    <span className="inline-flex items-center gap-0.5 text-warning">
-                      {Array.from({ length: reviewOf(r.id).rating }, (_, i) => (
-                        <Icon key={i} name="star" className="h-4 w-4" />
-                      ))}
-                    </span>
+                    <RatingValue
+                      className="text-sm"
+                      value={formatNumber(reviewOf(r.id).rating)}
+                    />
                   )}
                 </span>
                 <div className="flex items-center gap-3">
                   {r.email && (
-                    <span className="chip inline-flex items-center gap-1 bg-muted text-muted-foreground" dir="ltr">
-                      <Icon name="mail" className="h-4 w-4" /> {r.email}
-                    </span>
+                    <Badge>
+                      <Icon name="mail" className="h-4 w-4" /> <bdi>{r.email}</bdi>
+                    </Badge>
                   )}
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                     <Icon name="clock" className="h-4 w-4" /> {r.submittedAt}
@@ -330,7 +351,7 @@ export default function ResponsesDashboard({
                     <Icon name="printer" className="h-4 w-4" /> طباعة
                   </a>
                   <button
-                    onClick={() => deleteResponse(r.id)}
+                    onClick={() => setPendingDelete(r.id)}
                     disabled={busy === r.id}
                     className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium text-destructive-strong hover:bg-destructive-soft disabled:opacity-50"
                   >
@@ -397,20 +418,6 @@ export default function ResponsesDashboard({
         </div>
       )}
     </div>
-  );
-}
-
-function StatCard({ icon, label, value }: { icon: string; label: string; value: string }) {
-  return (
-    <Card className="flex items-center gap-4 p-5">
-      <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-primary">
-        <Icon name={icon} className="h-6 w-6" />
-      </span>
-      <div>
-        <div className="text-xs text-muted-foreground">{label}</div>
-        <div className="text-lg font-bold">{value}</div>
-      </div>
-    </Card>
   );
 }
 

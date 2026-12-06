@@ -2,13 +2,22 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input, inputVariants } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
-import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { ProjectColorPicker } from "@/components/ProjectColorPicker";
 import { DEFAULT_PROJECT_COLOR, type ProjectColor } from "@/lib/project-color";
 import { apiFetch } from "@/lib/api-client";
 
+/* «مشروع جديد» في نافذة السجلّ (Dialog): النافذة الزجاجية الثالثة، وEsc والنقر
+   خارجها يغلقانها، والتركيز يبقى داخلها حتى تُغلق. */
 export default function CreateProjectButton() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -33,47 +42,49 @@ export default function CreateProjectButton() {
   }
 
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
-        + مشروع جديد
-      </Button>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-overlay p-4"
-          onClick={() => setOpen(false)}
-        >
-          <Card
-            className="w-full max-w-md p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="mb-4 text-lg font-bold">إنشاء مشروع</h3>
-            <label className="label">اسم المشروع</label>
-            <Input
-              className="mb-3"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="مثال: التوظيف 2026"
-              autoFocus
-            />
-            <label className="label">وصف مختصر</label>
-            <textarea
-              className={cn(inputVariants(), "h-auto py-2 mb-3")}
-              value={desc}
-              onChange={(e) => setDesc(e.target.value)}
-            />
-            <p id="project-color-label" className="label">لون المشروع</p>
-            <ProjectColorPicker value={color} onChange={setColor} className="mb-5" />
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setOpen(false)}>
-                إلغاء
-              </Button>
-              <Button disabled={busy} onClick={create}>
-                {busy ? "جارٍ…" : "إنشاء"}
-              </Button>
-            </div>
-          </Card>
+    <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
+      <DialogTrigger asChild>
+        <Button>+ مشروع جديد</Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>إنشاء مشروع</DialogTitle>
+        </DialogHeader>
+        <div>
+          <label htmlFor="new-project-name" className="label">
+            اسم المشروع
+          </label>
+          <Input
+            id="new-project-name"
+            className="mb-3"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="مثال: التوظيف 2026"
+            autoFocus
+          />
+          <label htmlFor="new-project-desc" className="label">
+            وصف مختصر
+          </label>
+          <Textarea
+            id="new-project-desc"
+            className="mb-3"
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+          />
+          <p id="project-color-label" className="label">
+            لون المشروع
+          </p>
+          <ProjectColorPicker value={color} onChange={setColor} />
         </div>
-      )}
-    </>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            إلغاء
+          </Button>
+          <Button disabled={busy} onClick={create}>
+            {busy ? "جارٍ…" : "إنشاء"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

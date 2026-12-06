@@ -3,12 +3,7 @@ import { PROJECT_COLOR_CLASS, toProjectColor } from "@/lib/project-color";
 import { notFound } from "next/navigation";
 import { getProjectById, listTemplates } from "@/lib/repo";
 import { currentSession, canAccessOwned } from "@/lib/session";
-import {
-  FORM_TYPE_LABELS,
-  FORM_STATUS_LABELS,
-  FORM_TYPE_CHIP,
-  FORM_STATUS_CHIP,
-} from "@/lib/field-types";
+import { FormStatusBadge, FormTypeBadge } from "@/components/FormBadges";
 
 import { Icon } from "@/components/ui/Icon";
 import AppChrome from "@/components/AppChrome";
@@ -96,12 +91,8 @@ export default async function ProjectPage({
                     >
                       {f.title}
                     </Link>
-                    <span className={`chip ${FORM_STATUS_CHIP[f.status]}`}>
-                      {FORM_STATUS_LABELS[f.status]}
-                    </span>
-                    <span className={`chip ${FORM_TYPE_CHIP[f.type]}`}>
-                      {FORM_TYPE_LABELS[f.type]}
-                    </span>
+                    <FormStatusBadge status={f.status} />
+                    <FormTypeBadge type={f.type} />
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {formatCount(f._count.questions, COUNT_FORMS.question)} ·{" "}

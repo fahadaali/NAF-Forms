@@ -1,5 +1,7 @@
 "use client";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { fieldType } from "@/lib/field-types";
 import type { QuestionDTO } from "@/lib/types";
 import OptionsEditor from "./OptionsEditor";
@@ -64,10 +66,10 @@ export default function QuestionEditor({
         </span>
         <div className="flex flex-1 items-center gap-2">
           <span className="h-px flex-1 border-t border-dashed border-border" />
-          <span className="chip inline-flex items-center gap-1.5 bg-accent text-primary">
+          <Badge variant="primary">
             <Icon name="page-break" className="h-4 w-4" />
             فاصل بطاقة — بداية بطاقة جديدة
-          </span>
+          </Badge>
           <span className="h-px flex-1 border-t border-dashed border-border" />
         </div>
         <ToolBtn label="نسخ" icon="copy" onClick={onDuplicate} />
@@ -141,10 +143,10 @@ export default function QuestionEditor({
       <div className="p-5">
         {/* نوع العنصر */}
         <div className="mb-2 flex items-center gap-2">
-          <span className="chip inline-flex items-center gap-1.5 bg-muted text-muted-foreground">
+          <Badge>
             <Icon name={fieldIcon(q.type)} className="h-4 w-4" />
             {def?.label}
-          </span>
+          </Badge>
           {!isLayout && (
             <span className="text-xs text-muted-foreground">سؤال {index + 1}</span>
           )}
@@ -249,8 +251,7 @@ export default function QuestionEditor({
                 />
                 {q.type !== "DROPDOWN" && (
                   <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={!!cfg.allowOther}
                       onChange={(e) => setCfg({ allowOther: e.target.checked })}
                     />
@@ -321,8 +322,7 @@ export default function QuestionEditor({
                   onChange={(cols) => setCfg({ cols })}
                 />
                 <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={!!cfg.multi}
                     onChange={(e) => setCfg({ multi: e.target.checked })}
                   />
@@ -354,8 +354,7 @@ export default function QuestionEditor({
                   />
                 </div>
                 <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={!!cfg.multiple}
                     onChange={(e) => setCfg({ multiple: e.target.checked })}
                   />
@@ -464,8 +463,7 @@ export default function QuestionEditor({
                           : [];
                         return (
                           <label key={o} className="flex items-center gap-2 text-sm">
-                            <input
-                              type="checkbox"
+                            <Checkbox
                               checked={arr.includes(o)}
                               onChange={(e) =>
                                 setCfg({
@@ -573,8 +571,7 @@ function QuotasEditor({
   return (
     <div className="rounded-md bg-card p-3">
       <label className="flex items-center gap-2 text-sm font-semibold">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={open}
           onChange={(e) => {
             setOpen(e.target.checked);
@@ -631,7 +628,6 @@ function ToolBtn({
       <button
         disabled={disabled}
         aria-label={label}
-        title={label}
         onClick={(e) => {
           e.stopPropagation();
           onClick();
@@ -870,8 +866,7 @@ function LogicEditor({
   return (
     <div className="rounded-md bg-info-soft p-3">
       <label className="flex items-center gap-2 text-sm font-semibold text-info-strong">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={enabled}
           onChange={(e) =>
             onChange(

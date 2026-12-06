@@ -1,5 +1,5 @@
 import { listTemplates } from "@/lib/repo";
-import { FORM_TYPE_LABELS, FORM_TYPE_CHIP } from "@/lib/field-types";
+import { FormTypeBadge } from "@/components/FormBadges";
 import { formatCount, COUNT_FORMS } from "@/lib/naf-format";
 import AppChrome from "@/components/AppChrome";
 import { Card } from "@/components/ui/card";
@@ -28,7 +28,7 @@ export default async function TemplatesPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {templates.map((t) => (
               <Card key={t.id} className="p-5">
-                <span className={`chip ${FORM_TYPE_CHIP[t.type]}`}>{FORM_TYPE_LABELS[t.type]}</span>
+                <FormTypeBadge type={t.type} />
                 <h3 className="mt-3 font-bold">{t.title}</h3>
                 <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{t.description}</p>
                 <p className="mt-2 text-xs text-muted-foreground">

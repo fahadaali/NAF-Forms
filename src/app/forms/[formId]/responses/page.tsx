@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormWithResponses, getVisitStats, getReviewsByForm } from "@/lib/repo";
 import { authorizeForm } from "@/lib/session";
-import { FORM_TYPE_LABELS, FORM_TYPE_CHIP } from "@/lib/field-types";
+import { FormTypeBadge } from "@/components/FormBadges";
 import { safeParse, answerToText, isInputQuestion } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import AppChrome from "@/components/AppChrome";
@@ -265,9 +265,7 @@ export default async function ResponsesPage({
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold">ردود: {form.title}</h1>
-            <span className={`chip mt-1 ${FORM_TYPE_CHIP[form.type]}`}>
-              {FORM_TYPE_LABELS[form.type]}
-            </span>
+            <FormTypeBadge type={form.type} className="mt-1" />
           </div>
           <Link
             href={`/forms/${form.id}/edit`}

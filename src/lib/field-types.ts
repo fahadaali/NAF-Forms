@@ -294,7 +294,7 @@ export const NON_INPUT_TYPES: FieldTypeId[] = [
 export const HIDDEN_FIELD_TYPES: FieldTypeId[] = ["HIDDEN"];
 
 export const FORM_TYPE_LABELS: Record<string, string> = {
-  SURVEY: "استبيان / استطلاع",
+  SURVEY: "استبانة",
   EXAM: "اختبار",
   JOB: "تقديم وظيفي",
 };
