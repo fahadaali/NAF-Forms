@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getResponseWithAnswers, getFormWithQuestions } from "@/lib/repo";
-import { parseSettings, safeParse, formatDateTime } from "@/lib/utils";
+import { parseSettings, safeParse } from "@/lib/utils";
+import { formatDateTime, formatNumber } from "@/lib/naf-format";
 import PrintButton from "@/components/PrintButton";
 import { NafLogo } from "@/components/ui/naf-logo";
 import { ownerTheme, bgStyle, fgStyle } from "@/lib/form-theme";
@@ -63,9 +64,7 @@ export default async function CertificatePage({
             >
               <div className="text-sm opacity-90">الدرجة</div>
               <div className="text-3xl font-bold">
-                <bdi>
-                  {score} / {total}
-                </bdi>
+                <bdi>{formatNumber(score)}</bdi> من <bdi>{formatNumber(total)}</bdi>
               </div>
             </div>
           )}

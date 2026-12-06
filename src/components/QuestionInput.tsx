@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import StarRating from "./StarRating";
 import { Icon } from "@/components/ui/Icon";
 import type { QuestionDTO } from "@/lib/types";
-import { bidi } from "@/lib/utils";
+import { isolate, formatCount, formatNumber, COUNT_FORMS } from "@/lib/naf-format";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { NAF_FOREGROUND } from "@/lib/brand";
@@ -43,7 +43,7 @@ export default function QuestionInput({
     remaining && remaining[option] !== undefined
       ? remaining[option] <= 0
         ? " (اكتمل العدد)"
-        : ` (متبقٍ ${bidi(remaining[option])})`
+        : ` (متبقٍ ${isolate(remaining[option])})`
       : "";
 
   switch (question.type) {
@@ -617,7 +617,7 @@ function FileField({
     setError("");
     const maxMB = Number(cfg.maxSizeMB ?? 10);
     if (multiple && files.length + list.length > maxFiles) {
-      setError(`يمكن رفع ${bidi(maxFiles)} ملفات كحدّ أقصى`);
+      setError(`الحد الأقصى ${formatCount(maxFiles, COUNT_FORMS.file)}`);
       return;
     }
     setBusy(true);
@@ -625,7 +625,7 @@ function FileField({
       const uploaded: { name: string; url: string; size: number }[] = [];
       for (const file of list) {
         if (file.size > maxMB * 1024 * 1024) {
-          setError(`«${bidi(file.name)}» يتجاوز ${bidi(maxMB)} ميجابايت`);
+          setError(`«${isolate(file.name)}» يتجاوز ${isolate(formatNumber(maxMB))} ميغابايت`);
           continue;
         }
         const fd = new FormData();
@@ -669,10 +669,10 @@ function FileField({
             : "اضغط لرفع ملف"}
         </span>
         <span className="text-xs text-muted-foreground">
-          <bdi>{cfg.accept}</bdi> — حتى <bdi>{cfg.maxSizeMB ?? 10}MB</bdi>
+          <bdi>{cfg.accept}</bdi> — الحد الأقصى <bdi>{formatNumber(cfg.maxSizeMB ?? 10)}</bdi> ميغابايت
           {multiple && (
             <>
-              {" · "}حتى <bdi>{maxFiles}</bdi> ملفات
+              {" · "}الحد الأقصى {formatCount(maxFiles, COUNT_FORMS.file)}
             </>
           )}
         </span>

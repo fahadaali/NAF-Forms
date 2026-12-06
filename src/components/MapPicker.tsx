@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { Icon } from "@/components/ui/Icon";
 import { Input } from "@/components/ui/input";
 import { NAF_PRIMARY, NAF_CARD } from "@/lib/brand";
+import { formatCoordinates } from "@/lib/naf-format";
 
 // إصلاح أيقونة العلامة الافتراضية في Leaflet مع الحزم
 const icon = L.icon({
@@ -165,8 +166,7 @@ export default function MapPicker({
         <div className="bg-muted px-3 py-2 text-xs text-muted-foreground">
           {value ? (
             <>
-              الإحداثيات: <bdi>{value.lat.toFixed(5)}</bdi> ,{" "}
-              <bdi>{value.lng.toFixed(5)}</bdi>
+              الإحداثيات: <bdi>{formatCoordinates(value.lat, value.lng)}</bdi>
             </>
           ) : (
             "انقر على الخريطة، أو أدخل الإحداثيات، أو استخدم موقعك الحالي"

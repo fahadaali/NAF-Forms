@@ -5,6 +5,7 @@ import { listMembers } from "@/lib/members";
 import { H_SUB } from "@/lib/sso";
 import AppChrome from "@/components/AppChrome";
 import MembersManager from "@/components/MembersManager";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +20,10 @@ export default async function MembersPage() {
 
   return (
     <AppChrome crumbs={[{ label: "الفريق والصلاحيات" }]} width="narrow">
-        <h1 className="mb-6 text-2xl font-bold">الفريق والصلاحيات</h1>
+      <section className="flex flex-col gap-6">
+        <PageHeader title="الفريق والصلاحيات" />
         <MembersManager initial={members} meId={meId} />
+      </section>
     </AppChrome>
   );
 }

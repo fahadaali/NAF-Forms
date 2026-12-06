@@ -1,5 +1,5 @@
 import { DEFAULT_SETTINGS, type FormSettings } from "./types";
-import { formatDate, formatTime } from "./naf-format";
+import { isolate, formatCount, formatCoordinates, COUNT_FORMS } from "./naf-format";
 import {
   NON_INPUT_TYPES,
   HIDDEN_FIELD_TYPES,
@@ -98,32 +98,6 @@ export function isHiddenField(type: string): boolean {
   return HIDDEN_FIELD_TYPES.includes(type as FieldTypeId);
 }
 
-/**
- * التاريخ والوقت من مكتبة التنسيق المشتركة `naf-format` في السجلّ.
- * لا تنسيق داخلي: القاعدة ٨ تُلزم بأن يمرّ كل رقم وتاريخ من هناك.
- *
- * الصيغة السابقة كانت `ar-SA-u-ca-gregory` بـ dateStyle/timeStyle، فأنتجت
- * أرقامًا عربية-هندية (٢٠٢٦/٠٧/٢٦) ونظام ١٢ ساعة بعلامة ص/م — وكلاهما
- * مخالف لـ naf-terms §٥.
- */
-export function formatDateTime(d: Date | string): string {
-  return `${formatDate(d)} ${formatTime(d)}`;
-}
-
-/**
- * عزل ثنائي الاتجاه لقيمة داخل نص عربي — مكافئ `<bdi>` في النصوص الصِرفة.
- *
- * القاعدة ٢ تُلزم بعزل كل رقم وتاريخ واسم ملف ومقطع لاتيني داخل نص عربي.
- * في JSX نستخدم `<bdi>`، لكن بعض النصوص تُبنى كسلاسل (رسائل خطأ، قيم تُمرَّر
- * كـ prop) فلا تقبل عنصرًا. هنا نستخدم محرفَي العزل من Unicode نفسهما اللذين
- * يستخدمهما `<bdi>` داخليًا: FSI (U+2068) و PDI (U+2069).
- *
- * غير مرئيين، ولا يظهران في النسخ ولا في التصدير كنصّ مقروء.
- */
-export function bidi(v: string | number): string {
-  return `⁨${v}⁩`;
-}
-
 // تمثيل الإجابة كنص لأغراض العرض/التصدير
 export function answerToText(
   type: string,
@@ -136,7 +110,7 @@ export function answerToText(
       return Array.isArray(value) ? value.join("، ") : String(value);
     case "LOCATION":
       if (value && typeof value === "object" && "lat" in value)
-        return `${value.lat.toFixed(5)}, ${value.lng.toFixed(5)}`;
+        return formatCoordinates(value.lat, value.lng);
       return String(value);
     case "ADDRESS":
       if (value && typeof value === "object")
@@ -235,7 +209,7 @@ export function validateAnswer(
       }
       const max = Number(config?.maxSelect ?? 0);
       if (multi && max > 0 && picked.length > max)
-        return `اختر ${bidi(max)} خيارات على الأكثر`;
+        return `الحد الأقصى ${formatCount(max, COUNT_FORMS.option)}`;
     }
     return null;
   }
@@ -246,9 +220,9 @@ export function validateAnswer(
       const max = Number(config?.maxLength ?? 0);
       const len = String(value).length;
       if (max > 0 && len > max)
-        return `الحد الأقصى ${bidi(max)} حرفًا`;
+        return `الحد الأقصى ${formatCount(max, COUNT_FORMS.character)}`;
       // سقف مطلق يمنع تخزين حمولة ضخمة في إجابة نصّية
-      if (len > 20_000) return `الحد الأقصى ${bidi(20000)} حرفًا`;
+      if (len > 20_000) return `الحد الأقصى ${formatCount(20_000, COUNT_FORMS.character)}`;
       return null;
     }
     case "NUMBER": {
@@ -257,9 +231,9 @@ export function validateAnswer(
       if (raw === "" || Number.isNaN(n))
         return "هذه القيمة ليست رقمًا صحيحًا";
       if (config?.min != null && config.min !== "" && n < Number(config.min))
-        return `القيمة يجب ألا تقل عن ${bidi(config.min)}`;
+        return `القيمة يجب ألا تقل عن ${isolate(config.min)}`;
       if (config?.max != null && config.max !== "" && n > Number(config.max))
-        return `القيمة يجب ألا تزيد عن ${bidi(config.max)}`;
+        return `القيمة يجب ألا تزيد عن ${isolate(config.max)}`;
       return null;
     }
     case "LINEAR_SCALE":
@@ -268,14 +242,14 @@ export function validateAnswer(
       const min = Number(config?.min ?? (type === "SLIDER" ? 0 : 1));
       const max = Number(config?.max ?? (type === "SLIDER" ? 100 : 5));
       if (!Number.isFinite(n) || n < min || n > max)
-        return `القيمة يجب أن تكون بين ${bidi(min)} و${bidi(max)}`;
+        return `القيمة يجب أن تكون بين ${isolate(min)} و${isolate(max)}`;
       return null;
     }
     case "RATING": {
       const n = Number(value);
       const max = Number(config?.max ?? 5);
       if (!Number.isFinite(n) || n < 0 || n > max)
-        return `القيمة يجب أن تكون بين ${bidi(0)} و${bidi(max)}`;
+        return `القيمة يجب أن تكون بين ${isolate(0)} و${isolate(max)}`;
       return null;
     }
     case "GRID": {

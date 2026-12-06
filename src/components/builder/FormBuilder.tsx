@@ -10,11 +10,13 @@ import AddQuestionPalette from "./AddQuestionPalette";
 import { Icon, IconTip } from "@/components/ui/Icon";
 import DesignPanel from "./DesignPanel";
 import ShareTools from "./ShareTools";
-import { bidi } from "@/lib/utils";
+import { isolate } from "@/lib/naf-format";
 import { Button } from "@/components/ui/button";
 import { Input, inputVariants } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatTime } from "@/lib/naf-format";
 import { apiFetch } from "@/lib/api-client";
 
@@ -351,125 +353,117 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
   const publicUrl = `${origin}/f/${slug}`;
 
   return (
-    // overflow-x-clip: تلميحات أزرار شريط أدوات السؤال معروضة بـ opacity-0
-    // فتشغل مساحة تخطيط، والتلميح الأقرب لحدّ الشاشة يزيد عرض التمرير ١٣
-    // بكسل على عرض ٣٧٥. `clip` لا يُنشئ حاوية تمرير فيبقى sticky يعمل،
-    // بخلاف `hidden`.
-    <div className="overflow-x-clip">
-      {/* الشريط العلوي */}
-      <div className="sticky top-0 z-20 border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
-          <Link
-            href="/"
-            className="flex items-center gap-1.5 font-bold text-primary"
-          >
-            <Icon name="arrow-right" className="h-4 w-4" />
-            ناف
-          </Link>
+    // overflow-x-clip: تلميحات أزرار شريط أدوات السؤال تشغل مساحة تخطيط، والتلميح
+    // الأقرب لحدّ الشاشة يزيد عرض التمرير على 375. `clip` لا يُنشئ حاوية تمرير.
+    //
+    // المحرّر داخل الهيكل (naf-terms «الاستبانات — قرارات المنصة»): الشريط ولوحة
+    // الأقسام كما هما، وأدواته في مساحة العمل — العنوان والتراجع والإعادة
+    // والمعاينة والحفظ في PageHeader، والأجزاء الثلاثة في Tabs.
+    <Tabs
+      value={tab}
+      onValueChange={(v) => setTab(v as typeof tab)}
+      className="flex flex-col gap-6 overflow-x-clip"
+    >
+      <PageHeader
+        title={
           <input
-            className="min-w-0 flex-1 rounded-sm border border-transparent px-2 py-1 text-lg font-bold hover:border-border focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="عنوان النموذج"
+            className="w-full min-w-0 rounded-sm border border-transparent bg-transparent px-2 py-1 hover:border-border focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             value={title}
             onChange={(e) => {
               setTitle(e.target.value);
               mark();
             }}
           />
+        }
+        actions={
+          <>
           {/* تراجع / إعادة */}
-          <IconTip label="تراجع (Ctrl+Z)">
-            <button
-              onClick={undo}
-              disabled={!canUndo}
-              aria-label="تراجع"
-              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
-            >
-              <Icon name="undo" className="h-4 w-4" />
-            </button>
-          </IconTip>
-          <IconTip label="إعادة (Ctrl+Shift+Z)">
-            <button
-              onClick={redo}
-              disabled={!canRedo}
-              aria-label="إعادة"
-              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
-            >
-              <Icon name="redo" className="h-4 w-4" />
-            </button>
-          </IconTip>
+            <IconTip label="تراجع (Ctrl+Z)">
+              <button
+                onClick={undo}
+                disabled={!canUndo}
+                aria-label="تراجع"
+                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+              >
+                <Icon name="undo" className="h-4 w-4" />
+              </button>
+            </IconTip>
+            <IconTip label="إعادة (Ctrl+Shift+Z)">
+              <button
+                onClick={redo}
+                disabled={!canRedo}
+                aria-label="إعادة"
+                className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-30"
+              >
+                <Icon name="redo" className="h-4 w-4" />
+              </button>
+            </IconTip>
 
-          <span
-            className={`text-xs ${saveError ? "text-destructive-strong" : "text-muted-foreground"}`}
-            aria-live="polite"
-          >
-            {saveError
-              ? saveError
-              : saving
-              ? "جارٍ الحفظ…"
-              : dirty
-              ? autoSave
-                ? "سيُحفظ تلقائيًا…"
-                : "تغييرات غير محفوظة"
-              : savedAt
-              ? `حُفظ ${bidi(savedAt)}`
-              : ""}
-          </span>
-          <IconTip label={autoSave ? "إيقاف الحفظ التلقائي" : "تفعيل الحفظ التلقائي"}>
-            <button
-              onClick={() => setAutoSave((v) => !v)}
-              aria-pressed={autoSave}
-              aria-label="الحفظ التلقائي"
-              className={`rounded-sm p-1.5 hover:bg-muted ${
-                autoSave ? "text-primary" : "text-muted-foreground"
-              }`}
+            <span
+              className={`text-xs ${saveError ? "text-destructive-strong" : "text-muted-foreground"}`}
+              aria-live="polite"
             >
-              <Icon name="refresh" className="h-4 w-4" />
-            </button>
-          </IconTip>
-          <Button variant="outline" size="sm"
-            onClick={openResponses}
-            className="gap-1.5"
-          >
-            <Icon name="chart" className="h-4 w-4" /> الردود
-          </Button>
-          <Button variant="outline" size="sm"
-            onClick={openPreview}
-            className="gap-1.5"
-          >
-            <Icon name="eye" className="h-4 w-4" /> معاينة
-          </Button>
-          <Button size="sm"
-            className="gap-1.5"
-            disabled={saving}
-            onClick={() => save()}
-          >
-            <Icon name="save" className="h-4 w-4" /> حفظ
-          </Button>
-        </div>
-        {/* التبويبات */}
-        <div className="mx-auto flex max-w-6xl gap-1 px-4">
-          {(
-            [
-              ["build", "الأسئلة", "clipboard-list"],
-              ["design", "التخصيص", "palette"],
-              ["share", "النشر والمشاركة", "share"],
-            ] as const
-          ).map(([k, label, icon]) => (
-            <button
-              key={k}
-              onClick={() => setTab(k)}
-              className={`inline-flex items-center gap-1.5 border-b-2 px-4 py-2 text-sm font-medium ${
-                tab === k
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+              {saveError
+                ? saveError
+                : saving
+                ? "جارٍ الحفظ…"
+                : dirty
+                ? autoSave
+                  ? "سيُحفظ تلقائيًا…"
+                  : "تغييرات غير محفوظة"
+                : savedAt
+                ? `حُفظ ${isolate(savedAt)}`
+                : ""}
+            </span>
+            <IconTip label={autoSave ? "إيقاف الحفظ التلقائي" : "تفعيل الحفظ التلقائي"}>
+              <button
+                onClick={() => setAutoSave((v) => !v)}
+                aria-pressed={autoSave}
+                aria-label="الحفظ التلقائي"
+                className={`rounded-sm p-1.5 hover:bg-muted ${
+                  autoSave ? "text-primary" : "text-muted-foreground"
+                }`}
+              >
+                <Icon name="refresh" className="h-4 w-4" />
+              </button>
+            </IconTip>
+            <Button variant="outline" size="sm"
+              onClick={openResponses}
+              className="gap-1.5"
             >
-              <Icon name={icon} className="h-4 w-4" />
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+              <Icon name="chart" className="h-4 w-4" /> الردود
+            </Button>
+            <Button variant="outline" size="sm"
+              onClick={openPreview}
+              className="gap-1.5"
+            >
+              <Icon name="eye" className="h-4 w-4" /> معاينة
+            </Button>
+            <Button size="sm"
+              className="gap-1.5"
+              disabled={saving}
+              onClick={() => save()}
+            >
+              <Icon name="save" className="h-4 w-4" /> حفظ
+            </Button>
+          </>
+        }
+      >
+        <TabsList aria-label={title}>
+          <TabsTrigger value="build">
+            <Icon name="clipboard-list" className="h-4 w-4" /> الأسئلة
+          </TabsTrigger>
+          <TabsTrigger value="design">
+            <Icon name="palette" className="h-4 w-4" /> التخصيص
+          </TabsTrigger>
+          <TabsTrigger value="share">
+            <Icon name="share" className="h-4 w-4" /> المشاركة
+          </TabsTrigger>
+        </TabsList>
+      </PageHeader>
 
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <div>
         {tab === "build" && (
           <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
             <div className="space-y-4">
@@ -649,7 +643,7 @@ export default function FormBuilder({ initial }: { initial: FormDTO }) {
             <ShareTools url={publicUrl} />
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </Tabs>
   );
 }

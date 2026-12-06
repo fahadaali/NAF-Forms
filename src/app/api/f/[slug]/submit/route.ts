@@ -24,7 +24,7 @@ import { getVisitStartedAt } from "@/lib/repo";
 import { escapeHtml, sendMail } from "@/lib/mailer";
 import { deliverAndLog } from "@/lib/deliver";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { formatDate, formatTime } from "@/lib/naf-format";
+import { formatDate, formatTime, formatNumber } from "@/lib/naf-format";
 
 // استلام رد على النموذج (عام) مع تسجيل تاريخ ووقت التقديم وحساب درجة الاختبار
 export async function POST(
@@ -287,7 +287,7 @@ export async function POST(
           <h2>وصل رد جديد على النموذج «${escapeHtml(form.title)}»</h2>
           <p>وقت التقديم: ${formatDate(new Date())} ${formatTime(new Date())}</p>
           ${email ? `<p>بريد المستفيد: ${escapeHtml(email)}</p>` : ""}
-          <p>إجمالي الردود الآن: ${respCount}</p>
+          <p>إجمالي الردود الآن: ${formatNumber(respCount)}</p>
         </div>`,
     }).catch(() => {});
   }

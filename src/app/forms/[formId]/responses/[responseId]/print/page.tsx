@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getResponseWithAnswers } from "@/lib/repo";
 import { authorizeForm } from "@/lib/session";
-import { safeParse, answerToText, formatDateTime, isInputQuestion } from "@/lib/utils";
+import { safeParse, answerToText, isInputQuestion } from "@/lib/utils";
+import { formatDateTime } from "@/lib/naf-format";
 import { Icon } from "@/components/ui/Icon";
 import PrintButton from "@/components/PrintButton";
 

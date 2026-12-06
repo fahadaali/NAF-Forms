@@ -13,6 +13,7 @@ import type { FormDTO } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ownerTheme, bgStyle, fgStyle } from "@/lib/form-theme";
+import { formatCount, formatClock, formatNumber, COUNT_FORMS } from "@/lib/naf-format";
 
 type Phase = "intro" | "question" | "done";
 
@@ -478,9 +479,10 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
               className="mx-auto mt-6 inline-block rounded-md px-8 py-4 bg-primary text-primary-foreground"
               style={bgStyle(accent)}
             >
-              <div className="text-sm opacity-90">درجتك</div>
+              {/* «الدرجة: ‹س› من ‹ص›» — naf-terms «الاستبانات — قرارات المنصة». */}
+              <div className="text-sm opacity-90">الدرجة</div>
               <div className="text-3xl font-bold">
-                {result.score} / {result.total}
+                <bdi>{formatNumber(result.score ?? 0)}</bdi> من <bdi>{formatNumber(result.total)}</bdi>
               </div>
             </div>
           ) : null}
@@ -693,10 +695,11 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                 <Icon name="arrow-left" className="h-5 w-5" />
               </button>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                <bdi>
-                  {questions.filter((q) => isInputQuestion(q.type)).length}
-                </bdi>{" "}
-                سؤال · اضغط <bdi>Enter</bdi> للانتقال
+                {formatCount(
+                  questions.filter((q) => isInputQuestion(q.type)).length,
+                  COUNT_FORMS.question,
+                )}{" "}
+                · اضغط <bdi>Enter</bdi> للانتقال
               </p>
             </div>
           </div>
@@ -789,8 +792,7 @@ function FillBody({ form, password }: { form: FormDTO; password: string }) {
                 dir="ltr"
               >
                 <Icon name="clock" className="h-4 w-4" />
-                {String(Math.floor(remaining / 60)).padStart(2, "0")}:
-                {String(remaining % 60).padStart(2, "0")}
+                <bdi className="tabular-nums">{formatClock(remaining)}</bdi>
               </span>
             )}
           </div>
