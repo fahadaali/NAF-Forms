@@ -116,7 +116,9 @@ async function writeTheme(theme: ThemeChoice): Promise<boolean> {
 function useAccountAppearance(initial: AppearancePrefs | null) {
   const [prefs, setPrefs] = useState<AppearancePrefs | null>(initial);
   const prefsRef = useRef<AppearancePrefs | null>(initial);
-  prefsRef.current = prefs;
+  useEffect(() => {
+    prefsRef.current = prefs;
+  }, [prefs]);
 
   useEffect(() => {
     /* ما في ذاكرة المتصفح لا يُقرأ في الخادم، فلا يصلح مهيّئاً للحالة دون
