@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ClipboardPenLine,
   FileQuestionMark,
@@ -37,9 +37,11 @@ import {
 import { SectionPanel, type PanelItem } from "@/naf/ui/section-panel";
 import { PanelRecord, PanelRecordList } from "@/naf/ui/panel-records";
 import {
-  applyAppearance,
-  parseAppearance,
+  applySnapshotAppearance,
+  commitTheme,
+  flushPendingTheme,
   readCachedAppearance,
+  syncAccountAppearance,
   type AppearancePrefs,
 } from "@/lib/appearance";
 import type { ThemeChoice } from "@/lib/appearance";
@@ -89,15 +91,37 @@ function CloseDrawerOnNavigate() {
   return null;
 }
 
-/** المظهر من الحساب: يُطبَّق عند التركيب، ويُعاد قراءته عند العودة إلى الصفحة. */
+/** يكتب الوضع إلى الحساب عبر خادم المنصة؛ true فقط إن أقرّ المركز — `fetch` لا يرفض عند ردّ 502. */
+async function writeTheme(theme: ThemeChoice): Promise<boolean> {
+  try {
+    const res = await fetch("/api/appearance", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ theme }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * المظهر من الحساب (docs/naf-appearance.md في السجلّ):
+ * - لقطة الرمز (`initial`) قيمةٌ وقت الدخول لا مصدر: تُطبَّق لمتصفّحٍ لا نسخة
+ *   فيه فقط. تطبيقها عند كل تركيب كان يعيد اختياراً قديماً.
+ * - الحساب يُقرأ عند التركيب وعند العودة إلى الصفحة، ويمرّ على
+ *   `syncAccountAppearance`: ردٌّ ناقص يُهمل، واختيارٌ لم يقرّه الحساب بعد يبقى.
+ * - الاختيار الجديد: `commitTheme` يطبّقه فوراً ويعلّقه ثم يكتبه.
+ */
 function useAccountAppearance(initial: AppearancePrefs | null) {
   const [prefs, setPrefs] = useState<AppearancePrefs | null>(initial);
+  const prefsRef = useRef<AppearancePrefs | null>(initial);
+  prefsRef.current = prefs;
 
   useEffect(() => {
-    const start = initial ?? readCachedAppearance();
-    applyAppearance(start);
     /* ما في ذاكرة المتصفح لا يُقرأ في الخادم، فلا يصلح مهيّئاً للحالة دون
        اختلافٍ في الترطيب. يُكتب هنا مرّة عند التركيب. */
+    const start = applySnapshotAppearance(initial) ?? readCachedAppearance();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPrefs(start);
 
@@ -105,32 +129,23 @@ function useAccountAppearance(initial: AppearancePrefs | null) {
       if (document.visibilityState !== "visible") return;
       try {
         const res = await fetch("/api/appearance", { cache: "no-store" });
-        if (!res.ok) return;
-        const next = parseAppearance(await res.json());
-        applyAppearance(next);
-        setPrefs(next);
+        const next = res.ok ? syncAccountAppearance(await res.json(), writeTheme) : null;
+        if (next) setPrefs(next);
+        else void flushPendingTheme(writeTheme);
       } catch {
-        // تعذّر الحساب — يبقى ما في الصفحة.
+        // تعذّر الحساب — يبقى ما في الصفحة، ويُعاد إرسال المعلّق.
+        void flushPendingTheme(writeTheme);
       }
     };
+    void refresh();
     document.addEventListener("visibilitychange", refresh);
     return () => document.removeEventListener("visibilitychange", refresh);
     // يُطبَّق مرّة عند التركيب؛ ما يأتي بعده من الحساب لا من الخاصية.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // يُطبَّق فوراً ثم يُكتب: لا ينتظر القارئ الشبكة ليرى ما اختاره.
   function changeTheme(theme: ThemeChoice) {
-    const next = { ...(prefs ?? readCachedAppearance()), theme };
-    applyAppearance(next);
-    setPrefs(next);
-    void fetch("/api/appearance", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ theme }),
-    }).catch(() => {
-      // إن فشلت الكتابة يبقى الوضع في هذه الصفحة، والقراءة التالية تعيد ما في الحساب.
-    });
+    setPrefs(commitTheme(prefsRef.current ?? readCachedAppearance(), theme, writeTheme));
   }
 
   return { theme: prefs?.theme, changeTheme };
