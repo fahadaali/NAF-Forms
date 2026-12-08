@@ -64,7 +64,9 @@ export async function fetchAppearance(sub: string): Promise<AppearancePrefs | nu
       cache: "no-store",
     });
     if (!res.ok) return null;
-    return parseAppearance(await res.json());
+    // الردّ في غلاف { appearance } — السجلّ داخله (naf-appearance.md).
+    const body = (await res.json()) as { appearance?: unknown } | null;
+    return body && typeof body.appearance === "object" && body.appearance ? parseAppearance(body.appearance) : null;
   } catch {
     return null;
   }
